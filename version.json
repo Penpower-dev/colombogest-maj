@@ -1,8 +1,8 @@
 {
- "version": "1.13.0",
- "url": "https://buzzheavier.com/5x19h2vrhzzs",
- "notes": {
-  "fr": "Le logiciel s'appelle maintenant StamDuif. Vos pigeons, réglages et licence sont conservés.",
-  "en": "The software is now called StamDuif. Your pigeons, settings and licence are kept."
- }
+  "version": "1.14.0",
+  "url": "https://buzzheavier.com/5fweg5qdukx6",
+  "notes": {
+    "fr": "Police plus ronde et plus grande, visite guidée et page Tutoriels avec exemples, couleurs au choix pour les cases du pedigree.",
+    "en": "Rounder, larger font, guided tour and Tutorials page with examples, custom colours for pedigree boxes."
+  }
 }
