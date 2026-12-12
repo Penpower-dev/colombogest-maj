@@ -1,9 +1,16 @@
 {
   // Site public stamduif.com : fichiers statiques du dossier site/
+  // + /telecharger : installateur StamDuif stocké dans R2
   "name": "stamduif",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./site",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/telecharger", "/telecharger/"]
+  },
+  "r2_buckets": [
+    { "binding": "TELECHARGEMENTS", "bucket_name": "stamduif-telechargements" }
+  ]
 }
