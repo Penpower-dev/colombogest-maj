@@ -1,0 +1,9 @@
+{
+  // Site public stamduif.com : fichiers statiques du dossier site/
+  "name": "stamduif",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}
