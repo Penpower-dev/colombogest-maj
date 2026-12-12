@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StamDuif — program gołębiarski dla Windows: rodowody, loty, gołębnik</title>
+<meta name="description" content="Program dla hodowców gołębi pocztowych (Windows): skaner rodowodów, profesjonalne rodowody 5 pokoleń, hodowla, loty, zdrowie. 8 języków, 30 dni za darmo, licencja dożywotnia.">
+<link rel="canonical" href="https://stamduif.com/pl/">
+<link rel="alternate" hreflang="fr" href="https://stamduif.com/">
+<link rel="alternate" hreflang="en" href="https://stamduif.com/en/">
+<link rel="alternate" hreflang="nl" href="https://stamduif.com/nl/">
+<link rel="alternate" hreflang="de" href="https://stamduif.com/de/">
+<link rel="alternate" hreflang="es" href="https://stamduif.com/es/">
+<link rel="alternate" hreflang="pt" href="https://stamduif.com/pt/">
+<link rel="alternate" hreflang="it" href="https://stamduif.com/it/">
+<link rel="alternate" hreflang="pl" href="https://stamduif.com/pl/">
+<link rel="alternate" hreflang="x-default" href="https://stamduif.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StamDuif">
+<meta property="og:title" content="StamDuif — program gołębiarski dla Windows: rodowody, loty, gołębnik">
+<meta property="og:description" content="Program dla hodowców gołębi pocztowych (Windows): skaner rodowodów, profesjonalne rodowody 5 pokoleń, hodowla, loty, zdrowie. 8 języków, 30 dni za darmo, licencja dożywotnia.">
+<meta property="og:url" content="https://stamduif.com/pl/">
+<meta property="og:image" content="https://stamduif.com/img/partage.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="en_GB"><meta property="og:locale:alternate" content="nl_NL"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="es_ES"><meta property="og:locale:alternate" content="pt_PT"><meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1830">
+<link rel="apple-touch-icon" href="/img/logo.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "StamDuif", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Racing pigeon management", "url": "https://stamduif.com/pl/", "inLanguage": ["fr", "en", "nl", "de", "es", "pt", "it", "pl"], "description": "Program dla hodowców gołębi pocztowych (Windows): skaner rodowodów, profesjonalne rodowody 5 pokoleń, hodowla, loty, zdrowie. 8 języków, 30 dni za darmo, licencja dożywotnia.", "image": "https://stamduif.com/img/partage.png", "downloadUrl": "https://stamduif.com/telecharger", "offers": {"@type": "Offer", "price": "59", "priceCurrency": "EUR", "url": "https://stamduif.com/pl/#prix"}, "publisher": {"@type": "Organization", "name": "Isaac and Father", "email": "contact@stamduif.com", "url": "https://stamduif.com"}}</script>
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6fb,#0b1420);--ink:light-dark(#122033,#eaf0f7);--soft:light-dark(#56657a,#a2b0c2);
+--nuit:#0b1830;--nuit2:#13284a;--bleu:#2f80ed;--bleu2:light-dark(#1f6fdc,#5b9cf5);--vert:#22a565;
+--card:light-dark(#ffffff,#122033);--line:light-dark(#dfe6ef,#22344c);--alt:light-dark(#e9eef6,#0f1a29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.08;margin:0 0 .45em;font-weight:800;letter-spacing:-.015em}
+h1{font-size:clamp(36px,4.8vw,60px)}
+h2{font-size:clamp(28px,3.2vw,42px)}
+h3{font-size:20px;font-weight:600;letter-spacing:0}
+p{margin:0 0 1em}
+.band{padding-block:clamp(56px,8vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1200px;margin:0 auto}
+.centre{text-align:center}.centre .intro{margin-inline:auto}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:999px;padding:13px 26px;min-height:48px;cursor:pointer;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:background .15s,transform .15s,box-shadow .15s}
+.btn.p{background:var(--bleu);color:#fff;box-shadow:0 10px 24px -10px #2f80edaa}
+.btn.p:hover{background:#1f6fdc}
+.btn.s{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn.b{background:#fff;color:var(--nuit)}
+.btn:hover{transform:translateY(-1px)}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px}
+.sur{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--bleu2);margin-bottom:12px}
+.intro{max-width:44em;color:var(--soft);font-size:18px}
+/* barre nouveautés + navigation */
+.news{background:var(--bleu);color:#fff;font-size:14px;font-weight:500;text-align:center;padding:8px 16px}
+.news b{background:#fff;color:var(--bleu);border-radius:4px;padding:1px 7px;margin-inline-end:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+nav{position:sticky;top:0;z-index:20;background:#0b1830f0;backdrop-filter:blur(10px);border-bottom:1px solid #ffffff14;color:#eaf0f7}
+nav .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:21px;color:inherit;text-decoration:none}
+.logo img{width:38px;height:38px}
+.links{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap}
+.links button{background:none;padding:10px 12px;min-height:44px;color:#c0cbdb;font-weight:500;border-radius:8px}
+.links button:hover{color:#fff;background:#ffffff10}
+@media(max-width:900px){.links{display:none}nav .in{justify-content:space-between}}
+.dr{display:inline-block;width:24px;height:16px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px #0000002a;flex:none}
+.dr svg{display:block;width:100%;height:100%}
+.lg{position:relative}
+#lgb{background:#13284a;color:#eaf0f7;border:1px solid #ffffff2e;padding:10px 14px;min-height:44px;font-weight:500;gap:10px}
+#lgl{position:absolute;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#13284a;border:1px solid #ffffff2e;border-radius:12px;min-width:200px;box-shadow:0 20px 40px -10px #000a;z-index:30}
+#lgl li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;cursor:pointer;color:#eaf0f7;min-height:44px}
+#lgl li:hover,#lgl li[aria-selected=true]{background:#ffffff14}
+/* hero nuit étoilée */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 80% 0%,#1d3a66 0%,transparent 60%),linear-gradient(170deg,#08142a 0%,#0e2142 55%,#163463 100%);color:#eaf0f7;padding-bottom:clamp(150px,16vw,210px)}
+.hero::before{content:"";position:absolute;right:-4%;top:8%;width:min(50vw,640px);aspect-ratio:1;background:url(/img/pigeon_trait.png) center/contain no-repeat;opacity:.05;pointer-events:none}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,60px);align-items:center;position:relative;z-index:1}
+.hero .sur{color:#7fb2ff}
+.hero p.lead{font-size:clamp(18px,1.5vw,20px);color:#c0cbdb;max-width:33em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+.note{font-size:14px;color:var(--soft)}
+.hero .note{color:#8fa0b8}
+.vague{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,8vw,120px);display:block;z-index:1}
+#ciel{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#pause{position:absolute;right:max(2vw,12px);top:12px;z-index:2;background:#ffffff14;color:#c0cbdb;border:1px solid #ffffff26;width:44px;height:44px;padding:0;justify-content:center;font-size:13px}
+.mats{display:flex;flex-wrap:wrap;gap:4px 2px;margin:0 0 18px}
+.mat{background:none;border:0;padding:4px;min-height:44px;display:flex;flex-direction:column;align-items:center;cursor:pointer;border-radius:8px;opacity:.75;transition:opacity .2s}
+.mat canvas{width:48px;height:35px;display:block}@media(max-width:600px){.mat{padding:2px}.mat canvas{width:31px;height:23px}}
+.mat.on,.mat:hover{opacity:1}.mat.on{background:#ffffff14}
+@media(max-width:600px){.mats{margin-inline-end:48px}}
+.bientot{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 16px 8px 8px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff26;color:#eaf0f7;font-size:15px;font-weight:500}
+.bientot b{background:linear-gradient(135deg,#22a565,#2f80ed);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.prochain{margin-top:22px;border-radius:22px;padding:clamp(24px,3.5vw,36px);background:var(--card);box-shadow:0 0 0 1px var(--line);display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}
+.prochain .ic{display:flex;gap:12px}
+.prochain .ic i{width:56px;height:56px;border-radius:16px;background:light-dark(#e8f1fe,#1a3358);display:grid;place-items:center}
+.prochain svg{width:28px;height:28px;stroke:var(--bleu2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.prochain h3{margin:0 0 4px;font-size:22px;font-weight:800}.prochain p{margin:0;color:var(--soft)}
+.prochain .tag{background:linear-gradient(135deg,#22a565,#2f80ed);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:inline-block;margin-bottom:8px}
+/* ordinateur portable */
+.pc{position:relative;padding-bottom:4%}
+.pc .ecr{background:#0a0f18;border-radius:14px 14px 0 0;padding:2.2% 2.2% 2.6%;box-shadow:0 0 0 1px #ffffff26,0 40px 90px -30px #000c}
+.pc .ecr img{border-radius:3px;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top left;background:#fff}
+.pc .socle{height:clamp(10px,1.3vw,16px);margin:0 -7%;background:linear-gradient(#d9dee6,#9aa4b2);border-radius:0 0 14px 14px;position:relative}
+.pc .socle::before{content:"";position:absolute;left:42%;right:42%;top:0;height:40%;background:#7f8a99;border-radius:0 0 8px 8px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.pc .socle{margin:0 -4%}}
+/* carte à propos qui chevauche */
+.apropos{margin-top:clamp(-170px,-14vw,-120px);position:relative;z-index:2;padding-block:0 clamp(40px,6vw,72px)}
+.carte{background:var(--card);border-radius:22px;box-shadow:0 30px 70px -30px #0b183055,0 0 0 1px var(--line);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:clamp(24px,4vw,56px);align-items:center}
+.carte .intro{font-size:17px}
+.atouts{display:grid;gap:16px;margin-top:22px}
+.atouts div{display:flex;gap:14px;align-items:flex-start}
+.atouts i{flex:none;width:46px;height:46px;border-radius:12px;background:light-dark(#e8f1fe,#1a3358);display:grid;place-items:center}
+.atouts svg{width:24px;height:24px;stroke:var(--bleu2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.atouts b{display:block;font-size:17px}.atouts span{color:var(--soft);font-size:15px}
+video{width:100%;border-radius:14px;box-shadow:0 24px 50px -24px #0009;background:#000;display:block}
+.vleg{font-size:14px;color:var(--soft);margin:10px 0 0}
+@media(max-width:860px){.carte{grid-template-columns:minmax(0,1fr)}}
+/* chiffres */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(20px,3vw,36px)}
+.stats div{background:var(--card);border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 0 0 1px var(--line),0 14px 30px -24px #0b183044}
+.stats b{display:block;font-family:Archivo,Inter,sans-serif;font-size:clamp(36px,4vw,50px);font-weight:800;line-height:1;color:var(--bleu2);margin-bottom:8px}
+.stats span{color:var(--soft);font-size:15px;font-weight:500}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* offre interactive */
+.offre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:34px}
+.choix{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.choix button{width:100%;text-align:start;background:transparent;color:inherit;border-radius:14px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start;border:1px solid transparent;font-weight:400}
+.choix button:hover{background:var(--card)}
+.choix button[aria-pressed=true]{background:var(--card);border-color:var(--line);box-shadow:0 14px 30px -22px #0b183066}
+.choix .ok{flex:none;width:26px;height:26px;border-radius:50%;background:var(--vert) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:2px}
+.choix b{display:block;font-size:18px;font-family:Archivo,Inter,sans-serif;font-weight:600}
+.choix span.d{display:block;color:var(--soft);font-size:15px;line-height:1.5;margin-top:2px}
+.offre .pc .ecr{box-shadow:0 0 0 1px #0000001a,0 40px 80px -36px #0b1830aa}
+#ecrf{transition:opacity .25s}
+@media(max-width:860px){.offre{grid-template-columns:minmax(0,1fr)}.offre .pc{order:-1}}
+/* bandeaux CTA */
+.bandeaux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.bandeau{position:relative;overflow:hidden;border-radius:22px;padding:clamp(26px,3.5vw,40px);color:#fff;background:linear-gradient(135deg,#0e2142,#1d3a66);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.bandeau.v{background:linear-gradient(135deg,#1f6fdc,#2f80ed)}
+.bandeau::after{content:"";position:absolute;right:-30px;bottom:-40px;width:200px;aspect-ratio:1;background:url(/img/pigeon_trait.png) center/contain no-repeat;opacity:.12;filter:invert(1)}
+.bandeau h3{font-size:clamp(22px,2.2vw,28px);font-weight:800;margin:0}
+.bandeau p{color:#d6e2f3;margin:0 0 14px;max-width:26em}
+.bandeau .btn{position:relative;z-index:1}
+@media(max-width:760px){.bandeaux{grid-template-columns:minmax(0,1fr)}}
+/* pedigree */
+.ped .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.ped img{border-radius:6px;box-shadow:0 30px 60px -30px #0b183088,0 0 0 1px #0000000f;background:#fff}
+.liste{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:12px}
+.liste li{display:flex;gap:12px;align-items:flex-start}
+.liste li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--vert) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+@media(max-width:860px){.ped .in{grid-template-columns:minmax(0,1fr)}}
+/* étapes */
+.etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;margin-top:30px;counter-reset:e}
+.etapes div{padding:28px;background:var(--card);border-radius:18px;box-shadow:0 0 0 1px var(--line)}
+.etapes div::before{counter-increment:e;content:counter(e);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bleu);color:#fff;font-family:Archivo,sans-serif;font-weight:800;font-size:18px;margin-bottom:16px}
+.etapes p{color:var(--soft);margin:0}
+/* galerie */
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;margin-top:26px}
+.gal figure{flex:0 0 min(86%,760px);scroll-snap-align:center;margin:0}
+.gal img{border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 36px -22px #0b183055}
+.gal figcaption{font-weight:600;margin-top:10px;color:var(--soft)}
+.galnav{display:flex;gap:10px;justify-content:flex-end}
+.galnav button{background:var(--card);border:1px solid var(--line);color:var(--ink);width:48px;padding:0;justify-content:center}
+/* prix */
+.prix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:30px;align-items:stretch;max-width:860px;margin-inline:auto}
+.prix>div{border-radius:22px;padding:32px;background:var(--card);box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;gap:12px;text-align:start}
+.prix .top{background:linear-gradient(160deg,#0e2142,#1d3a66);color:#fff;box-shadow:0 30px 60px -30px #0b1830aa}
+.montant{font-family:Archivo,sans-serif;font-size:50px;font-weight:800;line-height:1}
+.montant small{font-size:17px;font-weight:700;opacity:.8}
+.prix .btn{margin-top:auto;justify-content:center}
+.demo{font-size:13px;opacity:.75}
+/* faq */
+.faq{background:var(--alt)}
+details{background:var(--card);border-radius:14px;padding:6px 20px;margin-bottom:10px;box-shadow:0 0 0 1px var(--line)}
+summary{font-weight:600;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:52px;align-items:center}
+summary::after{content:"+";font-size:28px;color:var(--bleu2);line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin:0 0 14px}
+.faq .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:860px){.faq .in{grid-template-columns:minmax(0,1fr)}}
+/* contact */
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+form{background:var(--card);color:var(--ink);border-radius:22px;padding:28px;display:grid;gap:14px;box-shadow:0 0 0 1px var(--line),0 24px 50px -30px #0b183055}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+textarea{min-height:120px;resize:vertical}
+#okf{display:none;font-weight:700;color:var(--bleu2)}
+@media(max-width:860px){.contact .in{grid-template-columns:minmax(0,1fr)}}
+/* pied de page en vagues */
+footer{position:relative;background:#08142a;color:#9fb0c6;font-size:15px;margin-top:clamp(40px,6vw,80px);padding:clamp(40px,5vw,64px) max(5vw,16px) 24px}
+footer .onde{position:absolute;left:0;right:0;top:calc(-1 * clamp(50px,7vw,100px) + 1px);width:100%;height:clamp(50px,7vw,100px);display:block}
+.cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:28px 40px}
+.cols h4{color:#fff;font-family:Archivo,Inter,sans-serif;font-size:16px;margin:0 0 12px;letter-spacing:.02em}
+.cols a,.cols button.lien{color:#c0cbdb;text-decoration:none;display:block;padding:5px 0;background:none;border:0;min-height:0;font-weight:400;font-size:15px;border-radius:0}
+.cols a:hover,.cols button.lien:hover{color:#fff}
+.cols p{margin:10px 0 0;max-width:24em}
+.cols a.logo{display:flex}
+.copy{border-top:1px solid #ffffff14;margin-top:34px;padding-top:20px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+@media(max-width:860px){.cols{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="news"><b data-t="newb">Nowość</b><span data-t="news">Wersja 1.16: wycieczka z przewodnikiem, kolorowe pola rodowodu i czytelniejszy tekst.</span></div>
+<nav>
+ <div class="in">
+  <a class="logo" href="#" data-go="top"><img src="/img/logo.png" alt="">StamDuif</a>
+  <div class="links">
+   <button data-go="fonctions" data-t="nav1">Funkcje</button>
+   <button data-go="galerie" data-t="nav2">Zrzuty</button>
+   <button data-go="video" data-t="nav3">O programie</button>
+   <button data-go="prix" data-t="nav4">Cena</button>
+   <button data-go="faq" data-t="nav5">Pytania</button>
+   <button data-go="contact" data-t="nav6">Kontakt</button>
+  </div>
+  <div class="lg" id="lg">
+   <button type="button" id="lgb" aria-haspopup="listbox" aria-expanded="false" aria-label="Langue"><span class="dr" id="lgf"></span><span id="lgn">Français</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+   <ul id="lgl" role="listbox" hidden></ul>
+  </div>
+ </div>
+</nav>
+
+<header class="band hero" id="top">
+ <canvas id="ciel" aria-hidden="true"></canvas>
+ <button type="button" id="pause" aria-label="Mettre l'animation en pause">❚❚</button>
+ <div class="in">
+  <div>
+   <div class="mats" id="mats"></div>
+   <div class="sur" data-t="eye">Profesjonalny menedżer gołębnika</div>
+   <h1 data-t="h1">Kompletny program dla hodowców gołębi</h1>
+   <p class="lead" data-t="lead">Skanuj rodowody, drukuj je jak profesjonalista i śledź hodowlę, loty oraz zdrowie swoich gołębi. Cały gołębnik w jednym prostym programie, bez abonamentu internetowego.</p>
+   <div class="cta">
+    <a class="btn p" href="#prix" data-go="prix" data-t="cta1">Darmowy test 30 dni</a>
+    <a class="btn s" href="#fonctions" data-go="fonctions" data-t="cta2">Zobacz funkcje</a>
+   </div>
+   <div class="note" data-t="note">Windows 10 i 11 · 8 języków · Twoje dane zostają u Ciebie</div>
+   <div class="bientot"><b>Coming soon</b><span data-t="soon">Aplikacja mobilna, chmura i macOS</span></div>
+  </div>
+  <div class="pc"><div class="ecr"><img src="/img/00_accueil.webp" alt="Écran d'accueil de StamDuif" width="1400" height="788"></div><div class="socle"></div></div>
+ </div>
+ <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 120 480 20 720 50s480 70 720 10V120H0z" fill="var(--bg)"/><path d="M0 90C260 40 520 120 760 80s440-50 680 0V120H0z" fill="var(--bg)" opacity=".5"/></svg>
+</header>
+
+<section class="band apropos" id="video">
+ <div class="in">
+  <div class="carte">
+   <div>
+    <div class="sur" data-t="a_s">O nas</div>
+    <h2 data-t="a_t">Czym jest StamDuif?</h2>
+    <p class="intro" data-t="a_i">StamDuif to program na Windows stworzony przez Isaac and Father, hodowców gołębi z Mont-de-Marsan (Francja). Łączy całą obsługę gołębnika: rodowody, hodowlę, loty, zdrowie i sprzedaż.</p>
+    <div class="atouts">
+     <div><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM2 19h20M9 9l2 2 4-4"/></svg></i><p style="margin:0"><b data-t="a1t">Offline</b><span data-t="a1">Twoje dane zostają na Twoim komputerze</span></p></div>
+     <div><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></i><p style="margin:0"><b data-t="a2t">8 języków</b><span data-t="a2">Program i rodowody w Twoim języku</span></p></div>
+     <div><i><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></i><p style="margin:0"><b data-t="a3t">Bez abonamentu</b><span data-t="a3">Licencja dożywotnia, płatna tylko raz</span></p></div>
+    </div>
+   </div>
+   <div>
+    <img src="/img/00_accueil.webp" alt="StamDuif" loading="lazy" style="width:100%;border-radius:14px;box-shadow:0 24px 50px -24px #0009;display:block">
+   </div>
+  </div>
+  <div class="stats">
+   <div><b>5</b><span data-t="c1">pokoleń w rodowodzie</span></div>
+   <div><b>8</b><span data-t="c2">języków</span></div>
+   <div><b>30</b><span data-t="c3">dni darmowego testu</span></div>
+   <div><b>0 €</b><span data-t="c4">abonamentu</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="fonctions" style="padding-top:clamp(30px,4vw,50px)">
+ <div class="in">
+  <div class="centre"><div class="sur" data-t="nav1">Funkcje</div><h2 data-t="o_t">Co oferuje StamDuif?</h2><p class="intro" data-t="o_i">Kliknij funkcję, aby zobaczyć ją na ekranie.</p></div>
+  <div class="offre">
+   <ul class="choix" id="choix"></ul>
+   <div class="pc"><div class="ecr"><img id="ecrf" src="/img/c_03_scanner.webp" alt="" width="900" height="522"></div><div class="socle"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-block:0">
+ <div class="in bandeaux">
+  <div class="bandeau v"><h3 data-t="b1t">Wypróbuj i oceń sam!</h3><p data-t="b1">Wszystkie funkcje przez 30 dni, za darmo.</p><a class="btn b" href="https://stamduif.com/telecharger" data-t="x1btn">Pobierz wersję testową</a></div>
+  <div class="bandeau"><h3 data-t="b2t">Cennik</h3><p data-t="b2">Licencja dożywotnia na Twój komputer, bez abonamentu.</p><a class="btn b" href="#prix" data-go="prix" data-t="b2btn">Zobacz ceny</a></div>
+ </div>
+ <div class="in prochain">
+  <div class="ic"><i><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></i><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></i></div>
+  <div style="flex:1 1 320px"><span class="tag">Coming soon</span><h3 data-t="s_t">Aplikacja mobilna, chmura i macOS</h3><p data-t="s_i">Wkrótce: StamDuif na Macu, gołębie w telefonie i gołębnik zapisany w internecie, aby mieć go zawsze przy sobie.</p></div>
+ </div>
+</section>
+
+<section class="band ped">
+ <div class="in">
+  <img src="/img/pedigree.webp" alt="Exemple de pedigree 5 générations imprimé par StamDuif" width="1000" height="1414" loading="lazy">
+  <div>
+   <div class="sur" data-t="ps">Rodowody</div>
+   <h2 data-t="p_t">Rodowody godne najlepszych hodowli</h2>
+   <p class="intro" data-t="p_i">Profesjonalny układ, gotowy do druku lub wysłania w PDF kupującym.</p>
+   <ul class="liste">
+    <li data-t="p1">4 lub 5 pokoleń, opisy i wyniki każdego przodka</li>
+    <li data-t="p2">Twoje dane, Twoje logo i elegancki znak wodny</li>
+    <li data-t="p3">Słynne gołębie w ramkach, kolory pól do wyboru</li>
+    <li data-t="p4">Rodowody seryjne, rodowód tymczasowy przyszłego młodego</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--alt)">
+ <div class="in">
+  <div class="centre"><h2 data-t="e_t">Gotowe w trzech krokach</h2></div>
+  <div class="etapes">
+   <div><h3 data-t="e1t">Zainstaluj</h3><p data-t="e1">Pobierz wersję testową i wybierz język: instalacja w kilka kliknięć, bez hasła administratora.</p></div>
+   <div><h3 data-t="e2t">Zeskanuj</h3><p data-t="e2">Otwórz rodowody w PDF lub ze zdjęcia: StamDuif sam uzupełni gołębie i ich przodków.</p></div>
+   <div><h3 data-t="e3t">Wydrukuj</h3><p data-t="e3">Sprawdź, pokoloruj, dodaj logo i drukuj profesjonalne rodowody jednym kliknięciem.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="galerie">
+ <div class="in">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap">
+   <h2 data-t="g_t" style="margin:0">Poznaj program</h2>
+   <div class="galnav"><button id="gp" aria-label="Précédent">←</button><button id="gn" aria-label="Suivant">→</button></div>
+  </div>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+
+<section class="band" id="prix" style="padding-top:0">
+ <div class="in centre">
+  <h2 data-t="x_t">Prosta cena, bez abonamentu</h2>
+  <p class="intro" data-t="x_i">Testuj za darmo przez 30 dni. Potem dożywotnia licencja na Twój komputer.</p>
+  <div class="prix">
+   <div>
+    <h3 data-t="x1t">Darmowy test</h3>
+    <div class="montant">0 €<small data-t="x1d"> · 30 dni</small></div>
+    <ul class="liste"><li data-t="x1a">Wszystkie funkcje</li><li data-t="x1b">Napis „Wersja testowa” na rodowodach</li><li data-t="x1c">Dane zachowane po zakupie</li></ul>
+    <a class="btn s" href="https://stamduif.com/telecharger" data-t="x1btn">Pobierz wersję testową</a>
+   </div>
+   <div class="top">
+    <span data-t="lanc" style="align-self:flex-start;background:linear-gradient(135deg,#22a565,#2f80ed);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Prix de lancement</span><h3 data-t="x2t">Licencja dożywotnia</h3>
+    <div class="montant">59 €<small data-t="x2d"> · jednorazowa płatność</small></div>
+    <ul class="liste"><li data-t="x2a">Wszystkie funkcje bez ograniczeń</li><li data-t="x2b">Darmowe aktualizacje poprawkowe</li><li data-t="x2c">Rodowody na Twoje nazwisko, bez napisu testowego</li><li data-t="x2e">Pomoc e-mailowa</li></ul>
+    <a class="btn p" href="#contact" data-go="contact" data-t="x2btn">Zamów licencję</a>
+   </div>
+  </div>
+  <p style="margin-top:20px;font-weight:600;color:var(--bleu2)" data-t="x_demo">Przykładowa cena w wersji demo, do ustalenia.</p>
+ </div>
+</section>
+
+<section class="band faq" id="faq">
+ <div class="in">
+  <h2 data-t="q_t">Twoje pytania</h2>
+  <div id="faql"></div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="in">
+  <div>
+   <h2 data-t="k_t">Porozmawiajmy o Twoim gołębniku</h2>
+   <p class="intro" data-t="k_i">Pytanie, zamówienie licencji lub prezentacja? Napisz do nas.</p>
+   <p><b>Isaac and Father</b><br>France<br><a href="mailto:contact@stamduif.com" style="color:inherit">contact@stamduif.com</a></p>
+  </div>
+  <form id="form">
+   <label><span data-t="k1">Imię i nazwisko</span><input id="nom" required autocomplete="name"></label>
+   <label><span data-t="k2">Twój e-mail</span><input id="mail" type="email" required autocomplete="email"></label>
+   <label><span data-t="k3">Twoja wiadomość</span><textarea id="msg" required></textarea></label>
+   <button class="btn p" type="submit" data-t="k4">Wyślij</button>
+   <p id="okf" data-t="k5">Demo: wysyłanie zadziała na prawdziwej stronie.</p>
+  </form>
+ </div>
+</section>
+
+<footer>
+ <svg class="onde" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C260 90 520 0 820 30s420 50 620 10V100H0z" fill="#2f80ed" opacity=".35"/><path d="M0 60C200 10 420 10 640 45s520 60 800 0V100H0z" fill="#08142a"/></svg>
+ <div class="in">
+  <div class="cols">
+   <div><a class="logo" href="#" data-go="top" style="color:#fff;padding:0"><img src="/img/logo.png" alt="">StamDuif</a><p data-t="y0">Kompletny program dla hodowców gołębi, stworzony przez Isaac and Father.</p></div>
+   <div><h4 data-t="y1">Program</h4><button class="lien" data-go="fonctions" data-t="nav1">Funkcje</button><button class="lien" data-go="galerie" data-t="nav2">Zrzuty</button><button class="lien" data-go="video" data-t="nav3">O programie</button><button class="lien" data-go="prix" data-t="nav4">Cena</button></div>
+   <div><h4 data-t="y2">Informacje</h4><a href="/legal.html#cgv" data-t="z2">Regulamin</a><a href="/legal.html#mentions" data-t="z3">Nota prawna</a><a href="/legal.html#confidentialite" data-t="z4">Prywatność</a><button class="lien" data-go="faq" data-t="nav5">Pytania</button></div>
+   <div><h4 data-t="y3">Kontakt</h4><p style="margin:0">Isaac and Father<br>France<br><a href="mailto:contact@stamduif.com" style="display:inline;padding:0">contact@stamduif.com</a></p></div>
+  </div>
+  <p style="font-size:14px;margin:0 0 14px;color:#c0cbdb"><a href="https://stamduif.com/" hreflang="fr" lang="fr" style="color:#c0cbdb">Français</a> · <a href="https://stamduif.com/en/" hreflang="en" lang="en" style="color:#c0cbdb">English</a> · <a href="https://stamduif.com/nl/" hreflang="nl" lang="nl" style="color:#c0cbdb">Nederlands</a> · <a href="https://stamduif.com/de/" hreflang="de" lang="de" style="color:#c0cbdb">Deutsch</a> · <a href="https://stamduif.com/es/" hreflang="es" lang="es" style="color:#c0cbdb">Español</a> · <a href="https://stamduif.com/pt/" hreflang="pt" lang="pt" style="color:#c0cbdb">Português</a> · <a href="https://stamduif.com/it/" hreflang="it" lang="it" style="color:#c0cbdb">Italiano</a> · <a href="https://stamduif.com/pl/" hreflang="pl" lang="pl" style="color:#c0cbdb">Polski</a></p>
+  <div class="copy"><span data-t="z1">© 2026 Isaac and Father. Wszelkie prawa zastrzeżone.</span><a href="mailto:contact@stamduif.com" style="color:#c0cbdb">contact@stamduif.com</a></div>
+ </div>
+</footer>
+
+<script>
+{
+const ICO={scan:'<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 12h10"/>',
+ped:'<path d="M4 6h5v4H4zM4 14h5v4H4zM15 3h5v3h-5zM15 9h5v3h-5zM15 13h5v3h-5zM15 18h5v3h-5zM9 8h3v-3h3M12 8v2.5h3M9 16h3v-1.5h3M12 16v3.5h3"/>',
+nid:'<path d="M3 13c0 4 4 7 9 7s9-3 9-7M3 13h18M8 13a4 4 0 0 1 8 0M12 5v3"/>',
+cup:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/>',
+sante:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10zM12 10v5M9.5 12.5h5"/>',
+lang:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'};
+const T={
+fr:{nav1:"Fonctions",nav2:"Captures",nav3:"À propos",nav4:"Prix",nav5:"Questions",nav6:"Contact",h1:"Le logiciel complet des colombophiles",lead:"Scannez vos pedigrees, imprimez-les comme un pro, suivez la reproduction, les concours et la santé de vos pigeons. Tout votre colombier dans un seul logiciel, simple et sans abonnement internet.",cta1:"Essai gratuit 30 jours",cta2:"Voir les fonctions",note:"Windows 10 et 11 · 8 langues · Vos données restent chez vous",c1:"générations par pedigree",c2:"langues",c3:"jours d'essai gratuit",f_t:"Tout pour gérer votre colombier",f_i:"Pensé avec des colombophiles, pour le travail de tous les jours au colombier comme pour la vente de vos pigeons.",
+F:[["scan","Scanner de pedigrees","PDF ou simple photo : bagues, noms et textes sont lus automatiquement, les 5 générations se remplissent seules.","03_scanner"],["ped","Pedigrees professionnels","Mise en page soignée, vos coordonnées et votre logo, cases colorées et pigeons célèbres mis en valeur.","02b_pedigree_couleurs"],["nid","Reproduction","Couples, pontes, éclosions et baguage calculés, jeunes reliés à leurs parents, stock de bagues.","04_couples"],["cup","Concours et palmarès","Programme, résultats, import des feuilles du club, vitesses, coefficients et classement de vos as.","06_concours"],["sante","Santé et carnet de bord","Vaccins, cures et rappels, entraînements, ventes et pertes, carnet d'adresses.","07_sante"],["lang","Simple et en 8 langues","Visite guidée, tutoriels avec pigeons d'exemple, gros caractères et thèmes au choix.","11_tutoriels"]],
+p_t:"Des pedigrees dignes des plus grands élevages",p_i:"Une mise en page professionnelle, prête à imprimer ou à envoyer en PDF à vos acheteurs.",p1:"4 ou 5 générations, textes et performances de chaque ancêtre",p2:"Vos coordonnées, votre logo et un filigrane élégant",p3:"Pigeons célèbres encadrés, couleurs de cases au choix",p4:"Pedigrees en série, pedigree provisoire d'un futur jeune",
+e_t:"Prêt en trois étapes",e1t:"Installez",e1:"Téléchargez l'essai, choisissez votre langue : l'installation se fait en quelques clics, sans mot de passe administrateur.",e2t:"Scannez",e2:"Ouvrez vos pedigrees PDF ou photographiés : StamDuif remplit vos pigeons et leurs ancêtres tout seul.",e3t:"Imprimez",e3:"Vérifiez, colorez, ajoutez votre logo, et imprimez des pedigrees professionnels en un clic.",
+g_t:"Découvrez le logiciel",G:["Accueil : votre colombier d'un coup d'œil","Tous vos pigeons et leurs ancêtres","Scanner un pedigree","Pedigree et couleurs des cases","Couples et nichées","Concours et résultats","Carnet de bord et rappels","Visite guidée","Réglages : langue, thème, taille du texte"],
+v_t:"StamDuif en 3 minutes",v_i:"Claire présente le logiciel à Marc, colombophile, qui se pose les mêmes questions que vous.",
+x_t:"Un prix simple, sans abonnement",x_i:"Essayez gratuitement pendant 30 jours. Ensuite, une licence pour votre ordinateur, à vie.",x1t:"Essai gratuit",x1d:" · 30 jours",x1a:"Toutes les fonctions",x1b:"Mention « Version d'essai » sur les pedigrees",x1c:"Vos données gardées après l'achat",x1btn:"Télécharger l'essai",x2t:"Licence à vie",x2d:" · paiement unique",x2a:"Toutes les fonctions, sans limite",x2b:"Mises à jour correctives gratuites",x2c:"Pedigrees à votre nom, sans mention d'essai",x2e:"Assistance par e-mail",x2btn:"Commander ma licence",x_demo:"Prix d'exemple pour la démo, à définir.",
+q_t:"Vos questions",Q:[["Faut-il une connexion internet ?","Non. StamDuif fonctionne hors ligne. Internet sert seulement à vous prévenir des mises à jour."],["Où sont mes données ?","Sur votre ordinateur uniquement, avec une sauvegarde automatique chaque jour. Personne d'autre n'y a accès."],["Fonctionne-t-il sur Mac ?","Pour l'instant, StamDuif fonctionne sur Windows 10 et 11 (64 bits). La version macOS arrive bientôt."],["Puis-je l'installer sur plusieurs ordinateurs ?","Une licence correspond à un ordinateur et à un éleveur. Pour un deuxième ordinateur, il faut une deuxième licence."],["Que se passe-t-il après les 30 jours ?","Vos données restent consultables. Il suffit d'activer une licence pour continuer à les modifier et imprimer."]],
+k_t:"Parlons de votre colombier",k_i:"Une question, une commande de licence ou une démonstration ? Écrivez-nous.",k1:"Votre nom",k2:"Votre e-mail",k3:"Votre message",k4:"Envoyer",k5:"Démo : l'envoi sera branché sur le vrai site.",z1:"© 2026 Isaac and Father. Tous droits réservés.",z2:"Conditions générales",z3:"Mentions légales",z4:"Confidentialité"},
+en:{nav1:"Features",nav2:"Screens",nav3:"About",nav4:"Pricing",nav5:"FAQ",nav6:"Contact",h1:"The complete software for pigeon fanciers",lead:"Scan your pedigrees, print them like a pro, and follow breeding, races and health of your pigeons. Your whole loft in one simple program, with no internet subscription.",cta1:"30-day free trial",cta2:"See the features",note:"Windows 10 and 11 · 8 languages · Your data stays with you",c1:"generations per pedigree",c2:"languages",c3:"days free trial",f_t:"Everything to run your loft",f_i:"Designed with fanciers, for daily work at the loft and for selling your pigeons.",
+F:[["scan","Pedigree scanner","PDF or a simple photo: rings, names and texts are read automatically, all 5 generations fill in by themselves.","03_scanner"],["ped","Professional pedigrees","Clean layout, your details and logo, coloured boxes and famous pigeons highlighted.","02b_pedigree_couleurs"],["nid","Breeding","Pairs, eggs, hatching and ringing dates calculated, youngsters linked to their parents, ring stock.","04_couples"],["cup","Races and rankings","Race calendar, results, club sheet import, speeds, coefficients and your best birds.","06_concours"],["sante","Health and logbook","Vaccines, treatments and reminders, training, sales and losses, address book.","07_sante"],["lang","Simple, in 8 languages","Guided tour, tutorials with example pigeons, large text and colour themes.","11_tutoriels"]],
+p_t:"Pedigrees worthy of the greatest lofts",p_i:"A professional layout, ready to print or to send as a PDF to your buyers.",p1:"4 or 5 generations, notes and results of every ancestor",p2:"Your details, your logo and an elegant watermark",p3:"Famous pigeons framed, box colours of your choice",p4:"Batch pedigrees, provisional pedigree of a future youngster",
+e_t:"Ready in three steps",e1t:"Install",e1:"Download the trial, choose your language: installation takes a few clicks, no administrator password.",e2t:"Scan",e2:"Open your PDF or photographed pedigrees: StamDuif fills in your pigeons and their ancestors.",e3t:"Print",e3:"Check, colour, add your logo and print professional pedigrees in one click.",
+g_t:"Discover the software",G:["Home: your loft at a glance","All your pigeons and their ancestors","Scan a pedigree","Pedigree and box colours","Pairs and nests","Races and results","Logbook and reminders","Guided tour","Settings: language, theme, text size"],
+v_t:"StamDuif in 3 minutes",v_i:"Claire shows the software to Marc, a fancier who asks the same questions as you (video in French).",
+x_t:"Simple pricing, no subscription",x_i:"Try it free for 30 days. Then one lifetime licence for your computer.",x1t:"Free trial",x1d:" · 30 days",x1a:"All features",x1b:"\"Trial version\" printed on pedigrees",x1c:"Your data kept after purchase",x1btn:"Download the trial",x2t:"Lifetime licence",x2d:" · one-time payment",x2a:"All features, no limits",x2b:"Free bug-fix updates",x2c:"Pedigrees in your name, no trial mention",x2e:"E-mail support",x2btn:"Order my licence",x_demo:"Sample price for this demo, to be decided.",
+q_t:"Your questions",Q:[["Do I need an internet connection?","No. StamDuif works offline. Internet is only used to tell you about updates."],["Where is my data?","Only on your computer, with an automatic backup every day. Nobody else can access it."],["Does it run on Mac?","For now, StamDuif runs on Windows 10 and 11 (64-bit). The macOS version is coming soon."],["Can I install it on several computers?","One licence is for one computer and one breeder. A second computer needs a second licence."],["What happens after 30 days?","You can still view your data. Just activate a licence to keep editing and printing."]],
+k_t:"Let's talk about your loft",k_i:"A question, a licence order or a demonstration? Write to us.",k1:"Your name",k2:"Your e-mail",k3:"Your message",k4:"Send",k5:"Demo: sending will work on the real website.",z1:"© 2026 Isaac and Father. All rights reserved.",z2:"Terms and conditions",z3:"Legal notice",z4:"Privacy"},
+nl:{nav1:"Functies",nav2:"Schermen",nav3:"Over",nav4:"Prijs",nav5:"Vragen",nav6:"Contact",h1:"De complete software voor duivenmelkers",lead:"Scan uw stambomen, druk ze professioneel af en volg kweek, wedvluchten en gezondheid van uw duiven. Uw hele hok in één eenvoudig programma, zonder internetabonnement.",cta1:"30 dagen gratis proberen",cta2:"Bekijk de functies",note:"Windows 10 en 11 · 8 talen · Uw gegevens blijven bij u",c1:"generaties per stamboom",c2:"talen",c3:"dagen gratis proberen",f_t:"Alles om uw hok te beheren",f_i:"Ontwikkeld met duivenmelkers, voor het dagelijkse werk op het hok en voor de verkoop van uw duiven.",
+F:[["scan","Stamboomscanner","PDF of gewone foto: ringen, namen en teksten worden automatisch gelezen, de 5 generaties vullen zich vanzelf.","03_scanner"],["ped","Professionele stambomen","Verzorgde opmaak, uw gegevens en logo, gekleurde vakken en topduiven in de kijker.","02b_pedigree_couleurs"],["nid","Kweek","Koppels, leggen, uitkomen en ringdatum berekend, jongen gekoppeld aan hun ouders, ringvoorraad.","04_couples"],["cup","Wedvluchten en prijzen","Kalender, uitslagen, import van clublijsten, snelheden, coëfficiënten en uw beste duiven.","06_concours"],["sante","Gezondheid en logboek","Vaccinaties, kuren en herinneringen, trainingen, verkoop en verliezen, adresboek.","07_sante"],["lang","Eenvoudig, in 8 talen","Rondleiding, handleidingen met voorbeeldduiven, grote letters en kleurthema's.","11_tutoriels"]],
+p_t:"Stambomen van topniveau",p_i:"Een professionele opmaak, klaar om af te drukken of als PDF naar uw kopers te sturen.",p1:"4 of 5 generaties, teksten en prestaties van elke voorouder",p2:"Uw gegevens, uw logo en een elegant watermerk",p3:"Topduiven omkaderd, vakkleuren naar keuze",p4:"Stambomen in reeks, voorlopige stamboom van een toekomstig jong",
+e_t:"Klaar in drie stappen",e1t:"Installeren",e1:"Download de proefversie, kies uw taal: installeren in een paar klikken, zonder beheerderswachtwoord.",e2t:"Scannen",e2:"Open uw PDF- of gefotografeerde stambomen: StamDuif vult uw duiven en hun voorouders zelf in.",e3t:"Afdrukken",e3:"Controleer, kleur, voeg uw logo toe en druk professionele stambomen af met één klik.",
+g_t:"Ontdek de software",G:["Start: uw hok in één oogopslag","Al uw duiven en hun voorouders","Een stamboom scannen","Stamboom en vakkleuren","Koppels en nesten","Wedvluchten en uitslagen","Logboek en herinneringen","Rondleiding","Instellingen: taal, thema, lettergrootte"],
+v_t:"StamDuif in 3 minuten",v_i:"Claire stelt de software voor aan Marc, een liefhebber met dezelfde vragen als u (video in het Frans).",
+x_t:"Eenvoudige prijs, geen abonnement",x_i:"Probeer 30 dagen gratis. Daarna één levenslange licentie voor uw computer.",x1t:"Gratis proefversie",x1d:" · 30 dagen",x1a:"Alle functies",x1b:"Vermelding „Proefversie” op de stambomen",x1c:"Uw gegevens blijven na aankoop",x1btn:"Proefversie downloaden",x2t:"Levenslange licentie",x2d:" · eenmalige betaling",x2a:"Alle functies, zonder limiet",x2b:"Gratis correctie-updates",x2c:"Stambomen op uw naam, zonder proefvermelding",x2e:"Hulp per e-mail",x2btn:"Mijn licentie bestellen",x_demo:"Voorbeeldprijs voor deze demo, nog te bepalen.",
+q_t:"Uw vragen",Q:[["Heb ik internet nodig?","Nee. StamDuif werkt offline. Internet dient alleen om u te melden dat er updates zijn."],["Waar staan mijn gegevens?","Alleen op uw computer, met elke dag een automatische back-up. Niemand anders heeft toegang."],["Werkt het op een Mac?","Voorlopig werkt StamDuif op Windows 10 en 11 (64-bit). De macOS-versie komt binnenkort."],["Kan ik het op meerdere computers installeren?","Eén licentie geldt voor één computer en één liefhebber. Een tweede computer vraagt een tweede licentie."],["Wat gebeurt er na 30 dagen?","U kunt uw gegevens nog bekijken. Activeer een licentie om verder te bewerken en af te drukken."]],
+k_t:"Laten we over uw hok praten",k_i:"Een vraag, een licentiebestelling of een demonstratie? Schrijf ons.",k1:"Uw naam",k2:"Uw e-mail",k3:"Uw bericht",k4:"Versturen",k5:"Demo: versturen werkt op de echte website.",z1:"© 2026 Isaac and Father. Alle rechten voorbehouden.",z2:"Algemene voorwaarden",z3:"Wettelijke vermeldingen",z4:"Privacy"},
+de:{nav1:"Funktionen",nav2:"Bilder",nav3:"Über uns",nav4:"Preis",nav5:"Fragen",nav6:"Kontakt",h1:"Die komplette Software für Brieftaubenzüchter",lead:"Scannen Sie Ihre Abstammungen, drucken Sie sie wie ein Profi und verfolgen Sie Zucht, Flüge und Gesundheit Ihrer Tauben. Ihr ganzer Schlag in einem einfachen Programm, ohne Internet-Abo.",cta1:"30 Tage kostenlos testen",cta2:"Funktionen ansehen",note:"Windows 10 und 11 · 8 Sprachen · Ihre Daten bleiben bei Ihnen",c1:"Generationen pro Abstammung",c2:"Sprachen",c3:"Tage kostenlos testen",f_t:"Alles für Ihren Schlag",f_i:"Mit Züchtern entwickelt, für die tägliche Arbeit am Schlag und den Verkauf Ihrer Tauben.",
+F:[["scan","Abstammungs-Scanner","PDF oder einfaches Foto: Ringe, Namen und Texte werden automatisch gelesen, alle 5 Generationen füllen sich selbst.","03_scanner"],["ped","Professionelle Abstammungen","Sauberes Layout, Ihre Daten und Ihr Logo, farbige Felder und berühmte Tauben hervorgehoben.","02b_pedigree_couleurs"],["nid","Zucht","Paare, Gelege, Schlupf- und Beringungsdatum berechnet, Jungtiere mit Eltern verknüpft, Ringvorrat.","04_couples"],["cup","Flüge und Ranglisten","Flugplan, Ergebnisse, Import von Vereinslisten, Geschwindigkeiten, Koeffizienten und Ihre Asse.","06_concours"],["sante","Gesundheit und Logbuch","Impfungen, Kuren und Erinnerungen, Training, Verkäufe und Verluste, Adressbuch.","07_sante"],["lang","Einfach, in 8 Sprachen","Geführte Tour, Anleitungen mit Beispieltauben, große Schrift und Farbthemen.","11_tutoriels"]],
+p_t:"Abstammungen wie von den besten Schlägen",p_i:"Ein professionelles Layout, druckfertig oder als PDF für Ihre Käufer.",p1:"4 oder 5 Generationen, Texte und Leistungen jedes Vorfahren",p2:"Ihre Daten, Ihr Logo und ein elegantes Wasserzeichen",p3:"Berühmte Tauben umrahmt, Feldfarben nach Wahl",p4:"Abstammungen in Serie, vorläufige Abstammung eines künftigen Jungtiers",
+e_t:"In drei Schritten bereit",e1t:"Installieren",e1:"Testversion herunterladen, Sprache wählen: Installation in wenigen Klicks, ohne Administratorpasswort.",e2t:"Scannen",e2:"Öffnen Sie Ihre PDF- oder fotografierten Abstammungen: StamDuif erfasst Ihre Tauben und ihre Vorfahren selbst.",e3t:"Drucken",e3:"Prüfen, einfärben, Logo hinzufügen und professionelle Abstammungen mit einem Klick drucken.",
+g_t:"Entdecken Sie die Software",G:["Start: Ihr Schlag auf einen Blick","Alle Tauben und ihre Vorfahren","Eine Abstammung scannen","Abstammung und Feldfarben","Paare und Nester","Flüge und Ergebnisse","Logbuch und Erinnerungen","Geführte Tour","Einstellungen: Sprache, Thema, Schriftgröße"],
+v_t:"StamDuif in 3 Minuten",v_i:"Claire stellt Marc, einem Züchter mit Ihren Fragen, die Software vor (Video auf Französisch).",
+x_t:"Einfacher Preis, kein Abo",x_i:"30 Tage kostenlos testen. Danach eine lebenslange Lizenz für Ihren Computer.",x1t:"Kostenloser Test",x1d:" · 30 Tage",x1a:"Alle Funktionen",x1b:"Vermerk „Testversion“ auf den Abstammungen",x1c:"Ihre Daten bleiben nach dem Kauf",x1btn:"Testversion herunterladen",x2t:"Lebenslange Lizenz",x2d:" · einmalige Zahlung",x2a:"Alle Funktionen ohne Grenzen",x2b:"Kostenlose Fehlerbehebungen",x2c:"Abstammungen auf Ihren Namen, ohne Testvermerk",x2e:"Hilfe per E-Mail",x2btn:"Meine Lizenz bestellen",x_demo:"Beispielpreis für diese Demo, noch festzulegen.",
+q_t:"Ihre Fragen",Q:[["Brauche ich Internet?","Nein. StamDuif funktioniert offline. Internet dient nur zur Meldung von Updates."],["Wo sind meine Daten?","Nur auf Ihrem Computer, mit täglicher automatischer Sicherung. Niemand sonst hat Zugriff."],["Läuft es auf dem Mac?","Derzeit läuft StamDuif unter Windows 10 und 11 (64 Bit). Die macOS-Version kommt bald."],["Kann ich es auf mehreren Computern installieren?","Eine Lizenz gilt für einen Computer und einen Züchter. Ein zweiter Computer braucht eine zweite Lizenz."],["Was passiert nach 30 Tagen?","Sie können Ihre Daten weiter ansehen. Aktivieren Sie eine Lizenz, um weiter zu bearbeiten und zu drucken."]],
+k_t:"Sprechen wir über Ihren Schlag",k_i:"Eine Frage, eine Lizenzbestellung oder eine Vorführung? Schreiben Sie uns.",k1:"Ihr Name",k2:"Ihre E-Mail",k3:"Ihre Nachricht",k4:"Senden",k5:"Demo: Das Senden funktioniert auf der echten Website.",z1:"© 2026 Isaac and Father. Alle Rechte vorbehalten.",z2:"AGB",z3:"Impressum",z4:"Datenschutz"},
+es:{nav1:"Funciones",nav2:"Capturas",nav3:"Acerca de",nav4:"Precio",nav5:"Preguntas",nav6:"Contacto",h1:"El programa completo para colombófilos",lead:"Escanee sus pedigrís, imprímalos como un profesional y siga la cría, los concursos y la salud de sus palomas. Todo su palomar en un solo programa sencillo, sin suscripción a internet.",cta1:"Prueba gratis 30 días",cta2:"Ver las funciones",note:"Windows 10 y 11 · 8 idiomas · Sus datos se quedan con usted",c1:"generaciones por pedigrí",c2:"idiomas",c3:"días de prueba gratis",f_t:"Todo para gestionar su palomar",f_i:"Pensado con colombófilos, para el trabajo diario en el palomar y para la venta de sus palomas.",
+F:[["scan","Escáner de pedigrís","PDF o simple foto: anillas, nombres y textos se leen automáticamente, las 5 generaciones se rellenan solas.","03_scanner"],["ped","Pedigrís profesionales","Diseño cuidado, sus datos y su logotipo, casillas de color y palomas célebres destacadas.","02b_pedigree_couleurs"],["nid","Cría","Parejas, puestas, nacimientos y anillado calculados, pichones unidos a sus padres, stock de anillas.","04_couples"],["cup","Concursos y palmarés","Calendario, resultados, importación de hojas del club, velocidades, coeficientes y sus ases.","06_concours"],["sante","Salud y diario","Vacunas, tratamientos y recordatorios, entrenamientos, ventas y pérdidas, agenda.","07_sante"],["lang","Sencillo y en 8 idiomas","Visita guiada, tutoriales con palomas de ejemplo, letra grande y temas de color.","11_tutoriels"]],
+p_t:"Pedigrís dignos de los mejores palomares",p_i:"Un diseño profesional, listo para imprimir o enviar en PDF a sus compradores.",p1:"4 o 5 generaciones, textos y resultados de cada antepasado",p2:"Sus datos, su logotipo y una elegante marca de agua",p3:"Palomas célebres enmarcadas, colores de casillas a elegir",p4:"Pedigrís en serie, pedigrí provisional de un futuro pichón",
+e_t:"Listo en tres pasos",e1t:"Instale",e1:"Descargue la prueba y elija su idioma: la instalación se hace en pocos clics, sin contraseña de administrador.",e2t:"Escanee",e2:"Abra sus pedigrís en PDF o fotografiados: StamDuif rellena sus palomas y sus antepasados.",e3t:"Imprima",e3:"Revise, coloree, añada su logotipo e imprima pedigrís profesionales con un clic.",
+g_t:"Descubra el programa",G:["Inicio: su palomar de un vistazo","Todas sus palomas y sus antepasados","Escanear un pedigrí","Pedigrí y colores de casillas","Parejas y nidadas","Concursos y resultados","Diario y recordatorios","Visita guiada","Ajustes: idioma, tema, tamaño del texto"],
+v_t:"StamDuif en 3 minutos",v_i:"Claire presenta el programa a Marc, colombófilo con las mismas preguntas que usted (vídeo en francés).",
+x_t:"Un precio sencillo, sin suscripción",x_i:"Pruébelo gratis 30 días. Después, una licencia de por vida para su ordenador.",x1t:"Prueba gratis",x1d:" · 30 días",x1a:"Todas las funciones",x1b:"Mención «Versión de prueba» en los pedigrís",x1c:"Sus datos se conservan tras la compra",x1btn:"Descargar la prueba",x2t:"Licencia de por vida",x2d:" · pago único",x2a:"Todas las funciones, sin límites",x2b:"Actualizaciones correctivas gratis",x2c:"Pedigrís a su nombre, sin mención de prueba",x2e:"Asistencia por correo",x2btn:"Pedir mi licencia",x_demo:"Precio de ejemplo para la demo, por definir.",
+q_t:"Sus preguntas",Q:[["¿Necesito internet?","No. StamDuif funciona sin conexión. Internet solo sirve para avisarle de las actualizaciones."],["¿Dónde están mis datos?","Solo en su ordenador, con una copia de seguridad automática cada día. Nadie más tiene acceso."],["¿Funciona en Mac?","Por ahora, StamDuif funciona en Windows 10 y 11 (64 bits). La versión para macOS llegará pronto."],["¿Puedo instalarlo en varios ordenadores?","Una licencia es para un ordenador y un colombófilo. Un segundo ordenador necesita una segunda licencia."],["¿Qué pasa después de 30 días?","Puede seguir consultando sus datos. Active una licencia para seguir editando e imprimiendo."]],
+k_t:"Hablemos de su palomar",k_i:"¿Una pregunta, un pedido de licencia o una demostración? Escríbanos.",k1:"Su nombre",k2:"Su correo",k3:"Su mensaje",k4:"Enviar",k5:"Demo: el envío funcionará en la web real.",z1:"© 2026 Isaac and Father. Todos los derechos reservados.",z2:"Condiciones generales",z3:"Aviso legal",z4:"Privacidad"},
+pt:{nav1:"Funções",nav2:"Ecrãs",nav3:"Sobre",nav4:"Preço",nav5:"Perguntas",nav6:"Contacto",h1:"O programa completo para columbófilos",lead:"Digitalize os seus pedigrees, imprima-os como um profissional e acompanhe a criação, os concursos e a saúde dos seus pombos. Todo o seu pombal num só programa simples, sem assinatura de internet.",cta1:"Teste grátis 30 dias",cta2:"Ver as funções",note:"Windows 10 e 11 · 8 línguas · Os seus dados ficam consigo",c1:"gerações por pedigree",c2:"línguas",c3:"dias de teste grátis",f_t:"Tudo para gerir o seu pombal",f_i:"Pensado com columbófilos, para o trabalho diário no pombal e para a venda dos seus pombos.",
+F:[["scan","Leitor de pedigrees","PDF ou simples foto: anilhas, nomes e textos lidos automaticamente, as 5 gerações preenchem-se sozinhas.","03_scanner"],["ped","Pedigrees profissionais","Paginação cuidada, os seus dados e logótipo, casas coloridas e pombos célebres em destaque.","02b_pedigree_couleurs"],["nid","Criação","Casais, posturas, eclosões e anilhagem calculadas, borrachos ligados aos pais, stock de anilhas.","04_couples"],["cup","Concursos e palmarés","Calendário, resultados, importação das folhas do clube, velocidades, coeficientes e os seus ases.","06_concours"],["sante","Saúde e diário","Vacinas, tratamentos e lembretes, treinos, vendas e perdas, agenda.","07_sante"],["lang","Simples e em 8 línguas","Visita guiada, tutoriais com pombos de exemplo, letra grande e temas de cor.","11_tutoriels"]],
+p_t:"Pedigrees dignos dos maiores pombais",p_i:"Uma paginação profissional, pronta a imprimir ou a enviar em PDF aos seus compradores.",p1:"4 ou 5 gerações, textos e resultados de cada antepassado",p2:"Os seus dados, o seu logótipo e uma marca de água elegante",p3:"Pombos célebres enquadrados, cores das casas à escolha",p4:"Pedigrees em série, pedigree provisório de um futuro borracho",
+e_t:"Pronto em três passos",e1t:"Instale",e1:"Descarregue o teste e escolha a sua língua: instalação em poucos cliques, sem palavra-passe de administrador.",e2t:"Digitalize",e2:"Abra os seus pedigrees em PDF ou fotografados: o StamDuif preenche os seus pombos e antepassados.",e3t:"Imprima",e3:"Verifique, colora, adicione o seu logótipo e imprima pedigrees profissionais num clique.",
+g_t:"Descubra o programa",G:["Início: o seu pombal num relance","Todos os seus pombos e antepassados","Digitalizar um pedigree","Pedigree e cores das casas","Casais e ninhadas","Concursos e resultados","Diário e lembretes","Visita guiada","Definições: língua, tema, tamanho do texto"],
+v_t:"StamDuif em 3 minutos",v_i:"Claire apresenta o programa ao Marc, columbófilo com as mesmas perguntas que você (vídeo em francês).",
+x_t:"Um preço simples, sem assinatura",x_i:"Experimente grátis durante 30 dias. Depois, uma licença vitalícia para o seu computador.",x1t:"Teste grátis",x1d:" · 30 dias",x1a:"Todas as funções",x1b:"Menção «Versão de teste» nos pedigrees",x1c:"Os seus dados mantidos após a compra",x1btn:"Descarregar o teste",x2t:"Licença vitalícia",x2d:" · pagamento único",x2a:"Todas as funções, sem limites",x2b:"Atualizações corretivas grátis",x2c:"Pedigrees em seu nome, sem menção de teste",x2e:"Apoio por e-mail",x2btn:"Encomendar a minha licença",x_demo:"Preço de exemplo para a demo, a definir.",
+q_t:"As suas perguntas",Q:[["Preciso de internet?","Não. O StamDuif funciona offline. A internet só serve para avisar das atualizações."],["Onde estão os meus dados?","Apenas no seu computador, com cópia de segurança automática todos os dias. Mais ninguém tem acesso."],["Funciona em Mac?","Por agora, o StamDuif funciona em Windows 10 e 11 (64 bits). A versão macOS chega em breve."],["Posso instalar em vários computadores?","Uma licença é para um computador e um columbófilo. Um segundo computador precisa de uma segunda licença."],["O que acontece após 30 dias?","Pode continuar a consultar os seus dados. Ative uma licença para continuar a editar e imprimir."]],
+k_t:"Falemos do seu pombal",k_i:"Uma pergunta, uma encomenda de licença ou uma demonstração? Escreva-nos.",k1:"O seu nome",k2:"O seu e-mail",k3:"A sua mensagem",k4:"Enviar",k5:"Demo: o envio funcionará no site real.",z1:"© 2026 Isaac and Father. Todos os direitos reservados.",z2:"Condições gerais",z3:"Aviso legal",z4:"Privacidade"},
+it:{nav1:"Funzioni",nav2:"Schermate",nav3:"Chi siamo",nav4:"Prezzo",nav5:"Domande",nav6:"Contatti",h1:"Il programma completo per i colombofili",lead:"Scansionate i vostri pedigree, stampateli come un professionista e seguite riproduzione, gare e salute dei vostri colombi. Tutta la colombaia in un solo programma semplice, senza abbonamento internet.",cta1:"Prova gratuita 30 giorni",cta2:"Scopri le funzioni",note:"Windows 10 e 11 · 8 lingue · I vostri dati restano a voi",c1:"generazioni per pedigree",c2:"lingue",c3:"giorni di prova gratuita",f_t:"Tutto per gestire la vostra colombaia",f_i:"Pensato con i colombofili, per il lavoro quotidiano in colombaia e per la vendita dei vostri colombi.",
+F:[["scan","Scanner di pedigree","PDF o semplice foto: anelli, nomi e testi letti automaticamente, le 5 generazioni si compilano da sole.","03_scanner"],["ped","Pedigree professionali","Impaginazione curata, i vostri dati e logo, caselle colorate e colombi famosi in evidenza.","02b_pedigree_couleurs"],["nid","Riproduzione","Coppie, deposizioni, schiuse e inanellamento calcolati, giovani collegati ai genitori, scorta di anelli.","04_couples"],["cup","Gare e classifiche","Calendario, risultati, importazione dei fogli del club, velocità, coefficienti e i vostri assi.","06_concours"],["sante","Salute e diario","Vaccini, cure e promemoria, allenamenti, vendite e perdite, rubrica.","07_sante"],["lang","Semplice e in 8 lingue","Visita guidata, tutorial con colombi di esempio, caratteri grandi e temi di colore.","11_tutoriels"]],
+p_t:"Pedigree degni dei migliori allevamenti",p_i:"Un'impaginazione professionale, pronta da stampare o da inviare in PDF ai vostri acquirenti.",p1:"4 o 5 generazioni, testi e risultati di ogni antenato",p2:"I vostri dati, il vostro logo e un'elegante filigrana",p3:"Colombi famosi incorniciati, colori delle caselle a scelta",p4:"Pedigree in serie, pedigree provvisorio di un futuro giovane",
+e_t:"Pronti in tre passi",e1t:"Installate",e1:"Scaricate la prova e scegliete la lingua: installazione in pochi clic, senza password di amministratore.",e2t:"Scansionate",e2:"Aprite i vostri pedigree in PDF o fotografati: StamDuif compila da solo i colombi e i loro antenati.",e3t:"Stampate",e3:"Controllate, colorate, aggiungete il logo e stampate pedigree professionali con un clic.",
+g_t:"Scoprite il programma",G:["Home: la vostra colombaia a colpo d'occhio","Tutti i colombi e i loro antenati","Scansionare un pedigree","Pedigree e colori delle caselle","Coppie e nidiate","Gare e risultati","Diario e promemoria","Visita guidata","Impostazioni: lingua, tema, dimensione del testo"],
+v_t:"StamDuif in 3 minuti",v_i:"Claire presenta il programma a Marc, colombofilo con le vostre stesse domande (video in francese).",
+x_t:"Un prezzo semplice, senza abbonamento",x_i:"Provatelo gratis per 30 giorni. Poi, una licenza a vita per il vostro computer.",x1t:"Prova gratuita",x1d:" · 30 giorni",x1a:"Tutte le funzioni",x1b:"Dicitura «Versione di prova» sui pedigree",x1c:"I vostri dati conservati dopo l'acquisto",x1btn:"Scarica la prova",x2t:"Licenza a vita",x2d:" · pagamento unico",x2a:"Tutte le funzioni, senza limiti",x2b:"Aggiornamenti correttivi gratuiti",x2c:"Pedigree a vostro nome, senza dicitura di prova",x2e:"Assistenza via e-mail",x2btn:"Ordina la mia licenza",x_demo:"Prezzo di esempio per la demo, da definire.",
+q_t:"Le vostre domande",Q:[["Serve internet?","No. StamDuif funziona offline. Internet serve solo per avvisarvi degli aggiornamenti."],["Dove sono i miei dati?","Solo sul vostro computer, con un backup automatico ogni giorno. Nessun altro vi ha accesso."],["Funziona su Mac?","Per ora StamDuif funziona su Windows 10 e 11 (64 bit). La versione macOS arriverà presto."],["Posso installarlo su più computer?","Una licenza vale per un computer e un colombofilo. Un secondo computer richiede una seconda licenza."],["Cosa succede dopo 30 giorni?","Potete ancora consultare i vostri dati. Attivate una licenza per continuare a modificare e stampare."]],
+k_t:"Parliamo della vostra colombaia",k_i:"Una domanda, un ordine di licenza o una dimostrazione? Scriveteci.",k1:"Il vostro nome",k2:"La vostra e-mail",k3:"Il vostro messaggio",k4:"Invia",k5:"Demo: l'invio funzionerà sul sito reale.",z1:"© 2026 Isaac and Father. Tutti i diritti riservati.",z2:"Condizioni generali",z3:"Note legali",z4:"Privacy"},
+pl:{nav1:"Funkcje",nav2:"Zrzuty",nav3:"O programie",nav4:"Cena",nav5:"Pytania",nav6:"Kontakt",h1:"Kompletny program dla hodowców gołębi",lead:"Skanuj rodowody, drukuj je jak profesjonalista i śledź hodowlę, loty oraz zdrowie swoich gołębi. Cały gołębnik w jednym prostym programie, bez abonamentu internetowego.",cta1:"Darmowy test 30 dni",cta2:"Zobacz funkcje",note:"Windows 10 i 11 · 8 języków · Twoje dane zostają u Ciebie",c1:"pokoleń w rodowodzie",c2:"języków",c3:"dni darmowego testu",f_t:"Wszystko do prowadzenia gołębnika",f_i:"Stworzony z hodowcami, do codziennej pracy w gołębniku i sprzedaży gołębi.",
+F:[["scan","Skaner rodowodów","PDF lub zwykłe zdjęcie: obrączki, nazwy i teksty odczytywane automatycznie, 5 pokoleń uzupełnia się samo.","03_scanner"],["ped","Profesjonalne rodowody","Staranny układ, Twoje dane i logo, kolorowe pola i wyróżnione słynne gołębie.","02b_pedigree_couleurs"],["nid","Hodowla","Pary, zniesienia, wyklucia i obrączkowanie obliczane, młode powiązane z rodzicami, zapas obrączek.","04_couples"],["cup","Loty i rankingi","Kalendarz, wyniki, import list klubowych, prędkości, współczynniki i Twoje asy.","06_concours"],["sante","Zdrowie i dziennik","Szczepienia, kuracje i przypomnienia, treningi, sprzedaż i straty, książka adresowa.","07_sante"],["lang","Prosty, w 8 językach","Wycieczka z przewodnikiem, samouczki z przykładowymi gołębiami, duża czcionka i motywy.","11_tutoriels"]],
+p_t:"Rodowody godne najlepszych hodowli",p_i:"Profesjonalny układ, gotowy do druku lub wysłania w PDF kupującym.",p1:"4 lub 5 pokoleń, opisy i wyniki każdego przodka",p2:"Twoje dane, Twoje logo i elegancki znak wodny",p3:"Słynne gołębie w ramkach, kolory pól do wyboru",p4:"Rodowody seryjne, rodowód tymczasowy przyszłego młodego",
+e_t:"Gotowe w trzech krokach",e1t:"Zainstaluj",e1:"Pobierz wersję testową i wybierz język: instalacja w kilka kliknięć, bez hasła administratora.",e2t:"Zeskanuj",e2:"Otwórz rodowody w PDF lub ze zdjęcia: StamDuif sam uzupełni gołębie i ich przodków.",e3t:"Wydrukuj",e3:"Sprawdź, pokoloruj, dodaj logo i drukuj profesjonalne rodowody jednym kliknięciem.",
+g_t:"Poznaj program",G:["Start: gołębnik w jednym spojrzeniu","Wszystkie gołębie i ich przodkowie","Skanowanie rodowodu","Rodowód i kolory pól","Pary i lęgi","Loty i wyniki","Dziennik i przypomnienia","Wycieczka z przewodnikiem","Ustawienia: język, motyw, rozmiar tekstu"],
+v_t:"StamDuif w 3 minuty",v_i:"Claire przedstawia program Markowi, hodowcy z takimi samymi pytaniami jak Twoje (wideo po francusku).",
+x_t:"Prosta cena, bez abonamentu",x_i:"Testuj za darmo przez 30 dni. Potem dożywotnia licencja na Twój komputer.",x1t:"Darmowy test",x1d:" · 30 dni",x1a:"Wszystkie funkcje",x1b:"Napis „Wersja testowa” na rodowodach",x1c:"Dane zachowane po zakupie",x1btn:"Pobierz wersję testową",x2t:"Licencja dożywotnia",x2d:" · jednorazowa płatność",x2a:"Wszystkie funkcje bez ograniczeń",x2b:"Darmowe aktualizacje poprawkowe",x2c:"Rodowody na Twoje nazwisko, bez napisu testowego",x2e:"Pomoc e-mailowa",x2btn:"Zamów licencję",x_demo:"Przykładowa cena w wersji demo, do ustalenia.",
+q_t:"Twoje pytania",Q:[["Czy potrzebuję internetu?","Nie. StamDuif działa offline. Internet służy tylko do powiadamiania o aktualizacjach."],["Gdzie są moje dane?","Tylko na Twoim komputerze, z automatyczną kopią zapasową codziennie. Nikt inny nie ma do nich dostępu."],["Czy działa na Macu?","Na razie StamDuif działa w systemie Windows 10 i 11 (64-bit). Wersja na macOS już wkrótce."],["Czy mogę zainstalować go na kilku komputerach?","Jedna licencja to jeden komputer i jeden hodowca. Drugi komputer wymaga drugiej licencji."],["Co się dzieje po 30 dniach?","Nadal możesz przeglądać dane. Aktywuj licencję, aby dalej edytować i drukować."]],
+k_t:"Porozmawiajmy o Twoim gołębniku",k_i:"Pytanie, zamówienie licencji lub prezentacja? Napisz do nas.",k1:"Imię i nazwisko",k2:"Twój e-mail",k3:"Twoja wiadomość",k4:"Wyślij",k5:"Demo: wysyłanie zadziała na prawdziwej stronie.",z1:"© 2026 Isaac and Father. Wszelkie prawa zastrzeżone.",z2:"Regulamin",z3:"Nota prawna",z4:"Prywatność"}};
+const T2={
+fr:{newb:"Nouveau",news:"Version 1.16 : nouveau logo, visite guidée, cases de pedigree en couleur et texte plus lisible.",eye:"Gestionnaire de colombier professionnel",a_s:"À propos",a_t:"Qu'est-ce que StamDuif ?",a_i:"StamDuif est un logiciel Windows créé par Isaac and Father, colombophiles à Mont-de-Marsan. Il réunit tout le suivi de votre colombier : pedigrees, reproduction, concours, santé et ventes.",a1t:"Hors ligne",a1:"Vos données restent sur votre ordinateur",a2t:"8 langues",a2:"Le logiciel et vos pedigrees dans votre langue",a3t:"Sans abonnement",a3:"Une licence à vie, payée une seule fois",c4:"d'abonnement",o_t:"Que propose StamDuif ?",o_i:"Cliquez sur une fonction pour la voir à l'écran.",b1t:"Testez et jugez par vous-même !",b1:"Toutes les fonctions pendant 30 jours, gratuitement.",b2t:"Tarifs",b2:"Une licence à vie pour votre ordinateur, sans abonnement.",b2btn:"Voir les prix",ps:"Pedigrees",y0:"Le logiciel complet des colombophiles, créé par Isaac and Father.",y1:"Le logiciel",y2:"Informations",y3:"Contact",zd:"Site de démonstration"},
+en:{newb:"New",news:"Version 1.16: guided tour, coloured pedigree boxes and easier-to-read text.",eye:"Professional loft manager",a_s:"About",a_t:"What is StamDuif?",a_i:"StamDuif is Windows software made by Isaac and Father, pigeon fanciers in Mont-de-Marsan, France. It brings together everything about your loft: pedigrees, breeding, races, health and sales.",a1t:"Offline",a1:"Your data stays on your computer",a2t:"8 languages",a2:"The software and your pedigrees in your language",a3t:"No subscription",a3:"A lifetime licence, paid only once",c4:"subscription",o_t:"What does StamDuif offer?",o_i:"Click a feature to see it on screen.",b1t:"Try it and see for yourself!",b1:"All features for 30 days, free of charge.",b2t:"Pricing",b2:"A lifetime licence for your computer, no subscription.",b2btn:"See prices",ps:"Pedigrees",y0:"The complete software for pigeon fanciers, made by Isaac and Father.",y1:"The software",y2:"Information",y3:"Contact",zd:"Demo website"},
+nl:{newb:"Nieuw",news:"Versie 1.16: rondleiding, gekleurde stamboomvakken en beter leesbare tekst.",eye:"Professioneel hokbeheer",a_s:"Over ons",a_t:"Wat is StamDuif?",a_i:"StamDuif is Windows-software van Isaac and Father, duivenmelkers in Mont-de-Marsan (Frankrijk). Alles over uw hok op één plek: stambomen, kweek, wedvluchten, gezondheid en verkoop.",a1t:"Offline",a1:"Uw gegevens blijven op uw computer",a2t:"8 talen",a2:"De software en uw stambomen in uw taal",a3t:"Geen abonnement",a3:"Een levenslange licentie, één keer betaald",c4:"abonnement",o_t:"Wat biedt StamDuif?",o_i:"Klik op een functie om ze op het scherm te zien.",b1t:"Probeer het zelf!",b1:"Alle functies 30 dagen lang, gratis.",b2t:"Prijzen",b2:"Een levenslange licentie voor uw computer, zonder abonnement.",b2btn:"Prijzen bekijken",ps:"Stambomen",y0:"De complete software voor duivenmelkers, gemaakt door Isaac and Father.",y1:"De software",y2:"Informatie",y3:"Contact",zd:"Demowebsite"},
+de:{newb:"Neu",news:"Version 1.16: geführte Tour, farbige Abstammungsfelder und besser lesbarer Text.",eye:"Professionelle Schlagverwaltung",a_s:"Über uns",a_t:"Was ist StamDuif?",a_i:"StamDuif ist eine Windows-Software von Isaac and Father, Brieftaubenzüchter in Mont-de-Marsan (Frankreich). Alles rund um Ihren Schlag an einem Ort: Abstammungen, Zucht, Flüge, Gesundheit und Verkauf.",a1t:"Offline",a1:"Ihre Daten bleiben auf Ihrem Computer",a2t:"8 Sprachen",a2:"Software und Abstammungen in Ihrer Sprache",a3t:"Kein Abo",a3:"Eine lebenslange Lizenz, einmal bezahlt",c4:"Abo-Kosten",o_t:"Was bietet StamDuif?",o_i:"Klicken Sie auf eine Funktion, um sie am Bildschirm zu sehen.",b1t:"Testen Sie selbst!",b1:"Alle Funktionen 30 Tage lang kostenlos.",b2t:"Preise",b2:"Eine lebenslange Lizenz für Ihren Computer, ohne Abo.",b2btn:"Preise ansehen",ps:"Abstammungen",y0:"Die komplette Software für Brieftaubenzüchter, von Isaac and Father.",y1:"Die Software",y2:"Informationen",y3:"Kontakt",zd:"Demo-Website"},
+es:{newb:"Nuevo",news:"Versión 1.16: visita guiada, casillas de pedigrí en color y texto más legible.",eye:"Gestor de palomar profesional",a_s:"Quiénes somos",a_t:"¿Qué es StamDuif?",a_i:"StamDuif es un programa para Windows creado por Isaac and Father, colombófilos en Mont-de-Marsan (Francia). Reúne todo el seguimiento de su palomar: pedigrís, cría, concursos, salud y ventas.",a1t:"Sin conexión",a1:"Sus datos se quedan en su ordenador",a2t:"8 idiomas",a2:"El programa y sus pedigrís en su idioma",a3t:"Sin suscripción",a3:"Una licencia de por vida, pagada una sola vez",c4:"de suscripción",o_t:"¿Qué ofrece StamDuif?",o_i:"Haga clic en una función para verla en pantalla.",b1t:"¡Pruébelo y juzgue usted mismo!",b1:"Todas las funciones durante 30 días, gratis.",b2t:"Precios",b2:"Una licencia de por vida para su ordenador, sin suscripción.",b2btn:"Ver precios",ps:"Pedigrís",y0:"El programa completo para colombófilos, creado por Isaac and Father.",y1:"El programa",y2:"Información",y3:"Contacto",zd:"Sitio de demostración"},
+pt:{newb:"Novo",news:"Versão 1.16: visita guiada, casas do pedigree a cores e texto mais legível.",eye:"Gestor de pombal profissional",a_s:"Sobre nós",a_t:"O que é o StamDuif?",a_i:"O StamDuif é um programa Windows criado por Isaac and Father, columbófilos em Mont-de-Marsan (França). Reúne todo o acompanhamento do seu pombal: pedigrees, criação, concursos, saúde e vendas.",a1t:"Offline",a1:"Os seus dados ficam no seu computador",a2t:"8 línguas",a2:"O programa e os seus pedigrees na sua língua",a3t:"Sem assinatura",a3:"Uma licença vitalícia, paga uma única vez",c4:"de assinatura",o_t:"O que oferece o StamDuif?",o_i:"Clique numa função para a ver no ecrã.",b1t:"Experimente e julgue por si!",b1:"Todas as funções durante 30 dias, grátis.",b2t:"Preços",b2:"Uma licença vitalícia para o seu computador, sem assinatura.",b2btn:"Ver preços",ps:"Pedigrees",y0:"O programa completo para columbófilos, criado por Isaac and Father.",y1:"O programa",y2:"Informações",y3:"Contacto",zd:"Site de demonstração"},
+it:{newb:"Novità",news:"Versione 1.16: visita guidata, caselle del pedigree a colori e testo più leggibile.",eye:"Gestionale professionale per colombaia",a_s:"Chi siamo",a_t:"Che cos'è StamDuif?",a_i:"StamDuif è un programma per Windows creato da Isaac and Father, colombofili a Mont-de-Marsan (Francia). Riunisce tutta la gestione della colombaia: pedigree, riproduzione, gare, salute e vendite.",a1t:"Offline",a1:"I vostri dati restano sul vostro computer",a2t:"8 lingue",a2:"Il programma e i pedigree nella vostra lingua",a3t:"Senza abbonamento",a3:"Una licenza a vita, pagata una sola volta",c4:"di abbonamento",o_t:"Cosa offre StamDuif?",o_i:"Cliccate su una funzione per vederla sullo schermo.",b1t:"Provate e giudicate voi stessi!",b1:"Tutte le funzioni per 30 giorni, gratis.",b2t:"Prezzi",b2:"Una licenza a vita per il vostro computer, senza abbonamento.",b2btn:"Vedi i prezzi",ps:"Pedigree",y0:"Il programma completo per i colombofili, creato da Isaac and Father.",y1:"Il programma",y2:"Informazioni",y3:"Contatti",zd:"Sito dimostrativo"},
+pl:{newb:"Nowość",news:"Wersja 1.16: wycieczka z przewodnikiem, kolorowe pola rodowodu i czytelniejszy tekst.",eye:"Profesjonalny menedżer gołębnika",a_s:"O nas",a_t:"Czym jest StamDuif?",a_i:"StamDuif to program na Windows stworzony przez Isaac and Father, hodowców gołębi z Mont-de-Marsan (Francja). Łączy całą obsługę gołębnika: rodowody, hodowlę, loty, zdrowie i sprzedaż.",a1t:"Offline",a1:"Twoje dane zostają na Twoim komputerze",a2t:"8 języków",a2:"Program i rodowody w Twoim języku",a3t:"Bez abonamentu",a3:"Licencja dożywotnia, płatna tylko raz",c4:"abonamentu",o_t:"Co oferuje StamDuif?",o_i:"Kliknij funkcję, aby zobaczyć ją na ekranie.",b1t:"Wypróbuj i oceń sam!",b1:"Wszystkie funkcje przez 30 dni, za darmo.",b2t:"Cennik",b2:"Licencja dożywotnia na Twój komputer, bez abonamentu.",b2btn:"Zobacz ceny",ps:"Rodowody",y0:"Kompletny program dla hodowców gołębi, stworzony przez Isaac and Father.",y1:"Program",y2:"Informacje",y3:"Kontakt",zd:"Strona demonstracyjna"}};
+for(const l in T2)Object.assign(T[l],T2[l]);
+const T3={"fr": {"soon": "App mobile, cloud et macOS", "s_t": "Application mobile, cloud et macOS", "s_i": "Bientôt, StamDuif sur Mac, vos pigeons sur votre téléphone et votre colombier sauvegardé en ligne, pour l'avoir partout avec vous."}, "en": {"soon": "Mobile app, cloud and macOS", "s_t": "Mobile app, cloud and macOS", "s_i": "Soon: StamDuif on Mac, your pigeons on your phone and your loft backed up online, so it is with you everywhere."}, "nl": {"soon": "Mobiele app, cloud en macOS", "s_t": "Mobiele app, cloud en macOS", "s_i": "Binnenkort: StamDuif op Mac, uw duiven op uw telefoon en uw hok online bewaard, zodat u het overal bij u hebt."}, "de": {"soon": "Mobile App, Cloud und macOS", "s_t": "Mobile App, Cloud und macOS", "s_i": "Bald: StamDuif auf dem Mac, Ihre Tauben auf dem Handy und Ihr Schlag online gesichert, damit Sie ihn überall dabeihaben."}, "es": {"soon": "App móvil, nube y macOS", "s_t": "App móvil, nube y macOS", "s_i": "Pronto: StamDuif en Mac, sus palomas en su teléfono y su palomar guardado en línea, para llevarlo siempre consigo."}, "pt": {"soon": "App móvel, cloud e macOS", "s_t": "App móvel, cloud e macOS", "s_i": "Em breve: StamDuif no Mac, os seus pombos no telemóvel e o seu pombal guardado online, para o ter sempre consigo."}, "it": {"soon": "App mobile, cloud e macOS", "s_t": "App mobile, cloud e macOS", "s_i": "Presto: StamDuif su Mac, i vostri colombi sul telefono e la colombaia salvata online, per averla sempre con voi."}, "pl": {"soon": "Aplikacja mobilna, chmura i macOS", "s_t": "Aplikacja mobilna, chmura i macOS", "s_i": "Wkrótce: StamDuif na Macu, gołębie w telefonie i gołębnik zapisany w internecie, aby mieć go zawsze przy sobie."}};for(const l in T3)Object.assign(T[l],T3[l]);
+const T5={"fr": {"k5": "Votre messagerie s'ouvre avec le message prêt : il ne reste qu'à l'envoyer.", "lanc": "Prix de lancement", "x_demo": "Prix de lancement : profitez-en maintenant, il augmentera prochainement."}, "en": {"k5": "Your e-mail program opens with the message ready: just send it.", "lanc": "Launch price", "x_demo": "Launch price: take advantage of it now, it will go up soon."}, "nl": {"k5": "Uw e-mailprogramma opent met het bericht klaar: u hoeft het alleen te versturen.", "lanc": "Introductieprijs", "x_demo": "Introductieprijs: profiteer er nu van, binnenkort gaat de prijs omhoog."}, "de": {"k5": "Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht: Sie müssen sie nur senden.", "lanc": "Einführungspreis", "x_demo": "Einführungspreis: Jetzt zugreifen, der Preis steigt bald."}, "es": {"k5": "Su programa de correo se abre con el mensaje listo: solo tiene que enviarlo.", "lanc": "Precio de lanzamiento", "x_demo": "Precio de lanzamiento: aprovéchelo ahora, pronto subirá."}, "pt": {"k5": "O seu programa de e-mail abre com a mensagem pronta: basta enviá-la.", "lanc": "Preço de lançamento", "x_demo": "Preço de lançamento: aproveite agora, em breve vai aumentar."}, "it": {"k5": "Il vostro programma di posta si apre con il messaggio pronto: basta inviarlo.", "lanc": "Prezzo di lancio", "x_demo": "Prezzo di lancio: approfittatene ora, presto aumenterà."}, "pl": {"k5": "Otworzy się program pocztowy z gotową wiadomością: wystarczy ją wysłać.", "lanc": "Cena na start", "x_demo": "Cena na start: skorzystaj teraz, wkrótce wzrośnie."}};for(const l in T5)Object.assign(T[l],T5[l]);
+const GI=["00_accueil","01_pigeons","03_scanner","02b_pedigree_couleurs","04_couples","06_concours","09_journal","visite2","12_reglages"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FL={"fr": "<rect width=\"3\" height=\"2\" fill=\"#ED2939\"/><rect width=\"2\" height=\"2\" fill=\"#fff\"/><rect width=\"1\" height=\"2\" fill=\"#002395\"/>", "en": "<clipPath id=\"uk\"><rect width=\"60\" height=\"40\"/></clipPath><g clip-path=\"url(#uk)\" transform=\"scale(.05)\"><rect width=\"60\" height=\"40\" fill=\"#012169\"/><path d=\"M0 0L60 40M60 0L0 40\" stroke=\"#fff\" stroke-width=\"8\"/><path d=\"M0 0L60 40M60 0L0 40\" stroke=\"#C8102E\" stroke-width=\"3\"/><path d=\"M30 0V40M0 20H60\" stroke=\"#fff\" stroke-width=\"12\"/><path d=\"M30 0V40M0 20H60\" stroke=\"#C8102E\" stroke-width=\"7\"/></g>", "nl": "<rect width=\"3\" height=\"2\" fill=\"#21468B\"/><rect width=\"3\" height=\"1.333\" fill=\"#fff\"/><rect width=\"3\" height=\".667\" fill=\"#AE1C28\"/>", "de": "<rect width=\"3\" height=\"2\" fill=\"#FFCE00\"/><rect width=\"3\" height=\"1.333\" fill=\"#DD0000\"/><rect width=\"3\" height=\".667\" fill=\"#000\"/>", "es": "<rect width=\"3\" height=\"2\" fill=\"#AA151B\"/><rect y=\".5\" width=\"3\" height=\"1\" fill=\"#F1BF00\"/>", "pt": "<rect width=\"3\" height=\"2\" fill=\"#FF0000\"/><rect width=\"1.2\" height=\"2\" fill=\"#006600\"/><circle cx=\"1.2\" cy=\"1\" r=\".42\" fill=\"#FFCC00\"/><circle cx=\"1.2\" cy=\"1\" r=\".28\" fill=\"#fff\" stroke=\"#FF0000\" stroke-width=\".08\"/>", "it": "<rect width=\"3\" height=\"2\" fill=\"#CE2B37\"/><rect width=\"2\" height=\"2\" fill=\"#fff\"/><rect width=\"1\" height=\"2\" fill=\"#009246\"/>", "pl": "<rect width=\"3\" height=\"2\" fill=\"#DC143C\"/><rect width=\"3\" height=\"1\" fill=\"#fff\"/>"};const NOMS={"fr": "Français", "en": "English", "nl": "Nederlands", "de": "Deutsch", "es": "Español", "pt": "Português", "it": "Italiano", "pl": "Polski"};
+const dr=l=>`<span class="dr"><svg viewBox="0 0 3 2" preserveAspectRatio="none">${FL[l]}</svg></span>`;
+const lgb=document.getElementById("lgb"),lgl=document.getElementById("lgl");
+lgl.innerHTML=Object.keys(NOMS).map(l=>`<li role="option" data-l="${l}" tabindex="-1">${dr(l)}${NOMS[l]}</li>`).join("");
+document.getElementById("mats").innerHTML=Object.keys(NOMS).map(l=>`<button type="button" class="mat" data-l="${l}" aria-label="${NOMS[l]}" title="${NOMS[l]}"><canvas width="116" height="84"></canvas></button>`).join("");
+const ouvrir=o=>{lgl.hidden=!o;lgb.setAttribute("aria-expanded",o)};
+lgb.addEventListener("click",e=>{e.stopPropagation();ouvrir(lgl.hidden);if(!lgl.hidden)(lgl.querySelector("[aria-selected=true]")||lgl.firstChild).focus()});
+document.addEventListener("click",e=>{const li=e.target.closest("[data-l]");if(li){aller(li.dataset.l);return}if(!e.target.closest("#lg"))ouvrir(false)});
+lgl.addEventListener("keydown",e=>{const it=[...lgl.children],i=it.indexOf(document.activeElement);if(e.key==="ArrowDown"){e.preventDefault();it[(i+1)%it.length].focus()}if(e.key==="ArrowUp"){e.preventDefault();it[(i-1+it.length)%it.length].focus()}if(e.key==="Enter"&&i>=0){aller(it[i].dataset.l)}if(e.key==="Escape"){ouvrir(false);lgb.focus()}});
+let sel=0;
+function appliquer(l){
+ if(!T[l])l="fr";const d=T[l];document.documentElement.lang=l;
+ document.querySelectorAll("[data-t]").forEach(e=>{if(d[e.dataset.t]!=null)e.textContent=d[e.dataset.t]});
+ document.getElementById("choix").innerHTML=d.F.map(([i,t,p,img],k)=>`<li><button type="button" data-img="${img}" aria-pressed="${k===sel}"><span class="ok"></span><span><b>${esc(t)}</b><span class="d">${esc(p)}</span></span></button></li>`).join("");
+ document.getElementById("ecrf").alt=d.F[sel][1];
+ document.getElementById("gal").innerHTML=GI.map((g,k)=>`<figure><img src="/img/${g}.webp" alt="${esc(d.G[k])}" loading="lazy" width="1400" height="788"><figcaption>${esc(d.G[k])}</figcaption></figure>`).join("");
+ document.getElementById("faql").innerHTML=d.Q.map(([q,r],k)=>`<details${k?"":" open"}><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join("");
+ document.getElementById("lgf").outerHTML=`<span class="dr" id="lgf"><svg viewBox="0 0 3 2" preserveAspectRatio="none">${FL[l]}</svg></span>`;document.getElementById("lgn").textContent=NOMS[l];[...lgl.children].forEach(li=>li.setAttribute("aria-selected",li.dataset.l===l));document.querySelectorAll(".mat").forEach(b=>b.classList.toggle("on",b.dataset.l===l));try{localStorage.setItem("stamduif-langue",l)}catch(e){}
+}
+const LANGUE="pl";let l0=LANGUE;
+function aller(x){if(x===LANGUE){ouvrir(false);return}try{localStorage.setItem("stamduif-langue",x)}catch(e){}location.href=x==="fr"?"/":"/"+x+"/"}
+appliquer(l0);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;e.preventDefault();const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+const gal=document.getElementById("gal");
+const pas=s=>{const f=gal.querySelector("figure");gal.scrollBy({left:s*(f?f.offsetWidth+18:600),behavior:"smooth"})};
+document.getElementById("gp").addEventListener("click",()=>pas(-1));
+document.getElementById("gn").addEventListener("click",()=>pas(1));
+gal.tabIndex=0;gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();pas(1)}if(e.key==="ArrowLeft"){e.preventDefault();pas(-1)}});
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();const n=document.getElementById("nom").value,m=document.getElementById("mail").value,t=document.getElementById("msg").value;location.href="mailto:contact@stamduif.com?subject="+encodeURIComponent("StamDuif - "+n)+"&body="+encodeURIComponent(t+"\n\n"+n+" <"+m+">");document.getElementById("okf").style.display="block"});
+document.getElementById("choix").addEventListener("click",e=>{const b=e.target.closest("button[data-img]");if(!b)return;const bs=[...document.querySelectorAll("#choix button")];sel=bs.indexOf(b);bs.forEach(x=>x.setAttribute("aria-pressed",x===b));const im=document.getElementById("ecrf");im.style.opacity=0;setTimeout(()=>{im.src="/img/c_"+b.dataset.img+".webp";im.alt=b.querySelector("b").textContent;im.onload=()=>im.style.opacity=1},180)});
+/* ---- animation : drapeaux au vent + pigeons en vol ---- */
+let pause=false;
+const imgs={};
+Object.keys(FL).forEach(l=>{const im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 2" width="300" height="200" preserveAspectRatio="none">${FL[l]}</svg>`);imgs[l]=im});
+const mats=[...document.querySelectorAll(".mat canvas")].map((c,i)=>({c,x:c.getContext("2d"),l:c.parentNode.dataset.l,ph:i*.7}));
+function drapeau(m,t){
+ const g=m.x,W=116,H=84,im=imgs[m.l];g.clearRect(0,0,W,H);
+ if(!im.complete||!im.naturalWidth)return;
+ const fw=96,fh=62,x0=8,top=11,n=64,sw=fw/n;
+ for(let i=0;i<n;i++){
+  const u=i/n,k=.25+u*.75;
+  const ph=u*6.5-t*3.6+m.ph;
+  const dy=Math.sin(ph)*5*k,sh=Math.cos(ph)*k;
+  const sx=u*im.naturalWidth,sw2=im.naturalWidth/n+1,h=fh*(1-.05*u);
+  g.drawImage(im,sx,0,sw2,im.naturalHeight,x0+i*sw,top+dy+(fh-h)/2,sw+.8,h);
+  g.fillStyle=sh>0?`rgba(255,255,255,${.25*sh})`:`rgba(0,0,0,${-.3*sh})`;
+  g.fillRect(x0+i*sw,top+dy+(fh-h)/2,sw,h);
+ }
+}
+// pigeons
+const cv=document.getElementById("ciel"),cx=cv.getContext("2d");let CW=0,CH=0,dpr=1;
+function taille(){dpr=Math.min(devicePixelRatio||1,2);CW=cv.clientWidth;CH=cv.clientHeight;cv.width=CW*dpr;cv.height=CH*dpr}
+const rz=new ResizeObserver(()=>{const w=CW;taille();if(Math.abs(CW-w)>80&&typeof peupler=="function"&&vol.length)peupler()});rz.observe(cv);taille();
+const R=(a,b)=>a+Math.random()*(b-a);
+function nouveau(debut){const z=R(.35,1);return{x:debut?R(-.1,1.1)*CW:R(-260,-80),y:R(.08,.75)*CH,z,v:R(70,130)*z,ph:R(0,6.3),fr:R(7,10),plane:0,alt:R(0,6.3),amp:R(10,40)}}
+let vol=[],etoiles=[];
+function peupler(){if(!CW)taille();etoiles=Array.from({length:Math.round(CW*CH/9000)},()=>({x:Math.random(),y:Math.random()*.8,r:R(.4,1.4),p:R(0,6.3),v:R(.5,2)}));vol=[]}
+peupler();
+function pigeon(b,t){
+ const s=b.z*(CW<700?1.25:1.5),g=cx;
+ const f=b.plane>0?.12+Math.sin(t*2)*.04:Math.sin(b.ph), f2=b.plane>0?f:Math.sin(b.ph-.7);
+ const pente=Math.cos(b.alt)*.1;
+ g.save();g.translate(b.x,b.y);g.rotate(-pente);g.scale(s,s);
+ const clair=`rgba(228,235,241,${.6+.38*b.z})`,ombre=`rgba(150,166,182,${.55+.4*b.z})`,trait=`rgba(120,136,152,${.5+.4*b.z})`;
+ const aile=(col,dx,ech)=>{
+  const a1=(-.35-f*.95), a2=a1+(-.25-f2*.55);            // angle bras, angle main
+  const Sx=8+dx,Sy=-3, Ex=Sx+Math.cos(a1)*-20*ech, Ey=Sy+Math.sin(a1)*20*ech;
+  const Tx=Ex+Math.cos(a2)*-30*ech, Ty=Ey+Math.sin(a2)*30*ech;
+  const nx=Math.sin(a2),ny=Math.cos(a2);                // perpendiculaire à la main
+  g.fillStyle=col;g.beginPath();g.moveTo(Sx,Sy);
+  g.quadraticCurveTo((Sx+Ex)/2,(Sy+Ey)/2-3,Ex,Ey);g.lineTo(Tx,Ty);
+  for(let k=1;k<=4;k++){const q=k/5;const px=Tx+(Ex-Tx)*q,py=Ty+(Ey-Ty)*q;
+   g.lineTo(px+nx*(6+k*1.5)*ech,py+ny*(6+k*1.5)*ech);g.lineTo(px+nx*(3+k)*ech*.6,py+ny*(3+k)*ech*.6)}
+  g.quadraticCurveTo(Ex+nx*14*ech,Ey+ny*14*ech,-12+dx,4);g.closePath();g.fill()};
+ aile(ombre,7,.85);
+ // queue en éventail
+ g.fillStyle=ombre;g.beginPath();g.moveTo(-26,3);g.lineTo(-48,-2);g.quadraticCurveTo(-52,5,-48,12);g.lineTo(-26,8);g.fill();
+ // corps, tête, bec
+ g.fillStyle=clair;g.beginPath();g.moveTo(-30,3);g.quadraticCurveTo(-8,-5,14,-3);g.quadraticCurveTo(24,-3,29,-7);
+ g.quadraticCurveTo(35,-11,40,-8);g.lineTo(46,-6);g.lineTo(40,-4);g.quadraticCurveTo(36,0,30,2);
+ g.quadraticCurveTo(12,12,-12,10);g.quadraticCurveTo(-24,9,-30,3);g.fill();
+ g.fillStyle=trait;g.beginPath();g.arc(37,-7.5,1.1,0,7);g.fill();
+ aile(clair,0,1);
+ g.restore();
+}
+let t0=performance.now(),last=t0;
+function frame(now){
+ if(pause){last=now;t0+=0;requestAnimationFrame(frame);return}
+ const t=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;
+ mats.forEach(m=>drapeau(m,t));
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,CW,CH);
+ etoiles.forEach(s=>{cx.fillStyle=`rgba(255,255,255,${.25+.45*(.5+.5*Math.sin(t*s.v+s.p))})`;cx.beginPath();cx.arc(s.x*CW,s.y*CH,s.r,0,7);cx.fill()});
+ vol.forEach((b,i)=>{
+  if(b.plane>0)b.plane-=dt;else{b.ph+=dt*b.fr;if(Math.random()<.004)b.plane=R(.6,1.6)}
+  b.alt+=dt*R(.6,1);b.x+=b.v*dt;b.y+=Math.cos(b.alt)*b.amp*dt*(b.plane>0?.4:1)-(b.plane>0?-8*dt:4*dt);
+  if(b.y<20)b.y=20;if(b.y>CH-40)b.y=CH-40;
+  if(b.x>CW+120)vol[i]=nouveau(false);
+  pigeon(b,t);
+ });
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+const bp=document.getElementById("pause");bp.addEventListener("click",()=>{pause=!pause;bp.textContent=pause?"▶":"❚❚";bp.setAttribute("aria-label",pause?"Reprendre l'animation":"Mettre l'animation en pause")});
+
+}
+</script>
+</body>
+</html>
