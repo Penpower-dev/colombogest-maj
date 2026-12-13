@@ -3,30 +3,31 @@
 // Source 2 (secours) : fichier StamDuif-Installation.exe dans R2.
 const FICHIER = "StamDuif-Installation.exe";
 
-async function compter(env) {
-  // compteur simple stocké dans R2 : compteur_telechargements.txt
+async function compter(env, fichier = "compteur_telechargements.txt") {
+  // compteur simple stocké dans R2
   try {
-    const o = await env.TELECHARGEMENTS.get("compteur_telechargements.txt");
+    const o = await env.TELECHARGEMENTS.get(fichier);
     const n = (o ? parseInt(await o.text(), 10) || 0 : 0) + 1;
-    await env.TELECHARGEMENTS.put("compteur_telechargements.txt", String(n), { httpMetadata: { contentType: "text/plain" } });
+    await env.TELECHARGEMENTS.put(fichier, String(n), { httpMetadata: { contentType: "text/plain" } });
   } catch (e) {}
 }
 
-function entetes(taille) {
+function entetes(taille, nom = FICHIER) {
   const h = new Headers();
   h.set("content-type", "application/octet-stream");
-  h.set("content-disposition", `attachment; filename="${FICHIER}"`);
+  h.set("content-disposition", `attachment; filename="${nom}"`);
   h.set("content-length", String(taille));
   h.set("cache-control", "no-cache");
   return h;
 }
 
-async function depuisMorceaux(request, env, ctx) {
-  const r = await env.ASSETS.fetch(new URL("/dl/manifest.json", request.url));
+async function depuisMorceaux(request, env, ctx, manifeste = "/dl/manifest.json") {
+  const r = await env.ASSETS.fetch(new URL(manifeste, request.url));
   if (!r.ok) return null;
   const m = await r.json();
   if (!m.parts || !m.parts.length) return null;
-  if (request.method === "HEAD") return new Response(null, { headers: entetes(m.taille) });
+  const nom = m.nom || FICHIER;
+  if (request.method === "HEAD") return new Response(null, { headers: entetes(m.taille, nom) });
   const { readable, writable } = new FixedLengthStream(m.taille);
   ctx.waitUntil((async () => {
     try {
@@ -37,7 +38,7 @@ async function depuisMorceaux(request, env, ctx) {
       }
     } catch (e) { try { await writable.abort(e); } catch (_) {} }
   })());
-  return new Response(readable, { headers: entetes(m.taille) });
+  return new Response(readable, { headers: entetes(m.taille, nom) });
 }
 
 async function depuisR2(env) {
@@ -97,6 +98,13 @@ export default {
       if (!rep) rep = await depuisR2(env);
       if (!rep) return new Response("Téléchargement bientôt disponible.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
       return rep;
+    }
+    if (url.pathname === "/telecharger-mac" || url.pathname === "/telecharger-mac/") {
+      // version Mac (puces Apple M1, M2, M3, M4) : morceaux dans dl-mac/
+      if (request.method === "GET") ctx.waitUntil(compter(env, "compteur_telechargements_mac.txt"));
+      let rep = null;
+      try { rep = await depuisMorceaux(request, env, ctx, "/dl-mac/manifest.json"); } catch (e) { rep = null; }
+      return rep || new Response("Version Mac bientôt disponible.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
     }
     if (url.pathname === "/contact") {
       if (request.method !== "POST") return json({ ok: false }, 405);
