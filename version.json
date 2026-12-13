@@ -1,8 +1,8 @@
 {
-  "version": "1.17.4",
+  "version": "1.17.5",
   "url": "https://stamduif.com/telecharger",
   "notes": {
-    "fr": "Demande de licence : envoi par e-mail en un clic et vérification des coordonnées avant l'envoi. Confirmation avant de quitter.",
-    "en": "Licence request: one-click email and a check of your details before sending. Confirmation before quitting."
+    "fr": "Commande de licence : informations d'acheteur, choix de ce qui s'imprime sur vos pedigrees avec aperçu, et vérification avant l'envoi.",
+    "en": "Licence ordering: buyer details, choice of what is printed on your pedigrees with a preview, and a check before sending."
   }
 }
