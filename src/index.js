@@ -47,6 +47,46 @@ async function depuisR2(env) {
   return new Response(obj.body, { headers: h });
 }
 
+// Formulaire de contact : POST /contact {nom, mail, msg, site(piège), langue}
+// 1. copie gardée dans R2 (contact/...json) pour ne jamais perdre un message
+// 2. e-mail envoyé à l'adresse du secret CONTACT_DEST (adresse vérifiée dans Email Routing)
+function json(o, status = 200) {
+  return new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+}
+
+async function contact(request, env) {
+  let d;
+  try { d = await request.json(); } catch (e) { return json({ ok: false }, 400); }
+  const nom = String(d.nom || "").trim().slice(0, 200);
+  const mail = String(d.mail || "").trim().slice(0, 200);
+  const msg = String(d.msg || "").trim().slice(0, 10000);
+  const langue = String(d.langue || "").slice(0, 5);
+  if (d.site) return json({ ok: true });                       // robot (champ caché rempli)
+  if (!nom || !msg || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(mail)) return json({ ok: false }, 400);
+  const quand = new Date().toISOString();
+  let garde = false, envoye = false;
+  try {
+    await env.TELECHARGEMENTS.put(`contact/${quand.replace(/[:.]/g, "-")}_${crypto.randomUUID().slice(0, 8)}.json`,
+      JSON.stringify({ quand, nom, mail, msg, langue, pays: request.cf && request.cf.country }, null, 1),
+      { httpMetadata: { contentType: "application/json" } });
+    garde = true;
+  } catch (e) {}
+  if (env.EMAIL && env.CONTACT_DEST) {
+    try {
+      await env.EMAIL.send({
+        from: { email: "formulaire@stamduif.com", name: "Site StamDuif" },
+        to: env.CONTACT_DEST,
+        replyTo: { email: mail, name: nom },
+        subject: `StamDuif - message de ${nom}`,
+        text: `${msg}\n\n---\nNom : ${nom}\nE-mail : ${mail}\nLangue du site : ${langue}\nDate : ${quand}\n\nRépondez simplement à cet e-mail pour écrire au client.`,
+      });
+      envoye = true;
+    } catch (e) { console.log("contact: envoi impossible", e && e.message); }
+  }
+  if (!garde && !envoye) return json({ ok: false }, 500);
+  return json({ ok: true });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -57,6 +97,10 @@ export default {
       if (!rep) rep = await depuisR2(env);
       if (!rep) return new Response("Téléchargement bientôt disponible.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
       return rep;
+    }
+    if (url.pathname === "/contact") {
+      if (request.method !== "POST") return json({ ok: false }, 405);
+      return contact(request, env);
     }
     return env.ASSETS.fetch(request);
   },

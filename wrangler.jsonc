@@ -8,8 +8,10 @@
     "directory": "./site",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/telecharger", "/telecharger/"]
+    "run_worker_first": ["/telecharger", "/telecharger/", "/contact"]
   },
+  // e-mails du formulaire de contact (destinataire = secret CONTACT_DEST, réglé dans le tableau de bord)
+  "send_email": [{ "name": "EMAIL" }],
   "r2_buckets": [
     { "binding": "TELECHARGEMENTS", "bucket_name": "stamduif-telechargements" }
   ]
