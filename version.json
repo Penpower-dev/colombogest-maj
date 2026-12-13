@@ -1,8 +1,8 @@
 {
-  "version": "1.17.1",
+  "version": "1.17.2",
   "url": "https://stamduif.com/telecharger",
   "notes": {
-    "fr": "Nouveau nom de l'éditeur (JSDIA Solutions Tech), contact contact@stamduif.com, menu « Couples & pontes ».",
-    "en": "New publisher name (JSDIA Solutions Tech), contact contact@stamduif.com, menu renamed \"Pairs & laying\"."
+    "fr": "Scanner : lecture des pedigrees Pigeonix (bagues écrites « 366509/2016/F », nom au-dessus de la bague).",
+    "en": "Scanner: reads Pigeonix pedigrees (rings written \"366509/2016/F\", name above the ring)."
   }
 }
