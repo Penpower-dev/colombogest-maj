@@ -1,8 +1,8 @@
 {
-  "version": "1.17.3",
+  "version": "1.17.4",
   "url": "https://stamduif.com/telecharger",
   "notes": {
-    "fr": "Confirmation avant de quitter le logiciel. Scanner : lecture des pedigrees Pigeonix (bagues « 366509/2016/F »).",
-    "en": "Confirmation before quitting. Scanner: reads Pigeonix pedigrees (rings \"366509/2016/F\")."
+    "fr": "Demande de licence : envoi par e-mail en un clic et vérification des coordonnées avant l'envoi. Confirmation avant de quitter.",
+    "en": "Licence request: one-click email and a check of your details before sending. Confirmation before quitting."
   }
 }
