@@ -1,8 +1,8 @@
 {
-  "version": "1.17.5",
+  "version": "1.17.6",
   "url": "https://stamduif.com/telecharger",
   "notes": {
-    "fr": "Commande de licence : informations d'acheteur, choix de ce qui s'imprime sur vos pedigrees avec aperçu, et vérification avant l'envoi.",
-    "en": "Licence ordering: buyer details, choice of what is printed on your pedigrees with a preview, and a check before sending."
+    "fr": "Modèles de pedigree : aperçu même sans pigeon choisi, et nouveau bouton « Voir les modèles » avec tous les modèles en image.",
+    "en": "Pedigree layouts: preview even with no pigeon selected, and a new \"See layouts\" button showing all layouts as pictures."
   }
 }
