@@ -1,10 +1,10 @@
 {
-  "version": "1.18.0",
+  "version": "1.18.1",
   "url": "https://stamduif.com/telecharger",
-  "sha256": "2bb9fc7a9086ee6bcbe87d58053a652739f1d96d1d430fcf4252710b0545c235",
-  "taille": 117499520,
+  "sha256": "75ef26bece0b7269c8de5b0ab2ed32bd8ebf0c693466d04dbad9b11517bf5a2b",
+  "taille": 117489151,
   "notes": {
-    "fr": "Mise à jour en 1 clic, sauvegarde sur clé USB, licence par fichier, « Vérifier et réparer mes données », déclaration de vaccination en 3 exemplaires.",
-    "en": "One-click updates, USB stick backup, licence file, \"Check and repair my data\", vaccination list in 3 copies."
+    "fr": "Nouveau bouton « Payer ma licence en ligne » dans Aide > Licence (paiement sécurisé par carte avec Stripe).",
+    "en": "New \"Pay for my licence online\" button in Help > Licence (secure card payment with Stripe)."
   }
 }
