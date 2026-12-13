@@ -1,8 +1,8 @@
 {
  "version": "1.18.1",
  "nom": "StamDuif-Installation-1.18.1-mac.dmg",
- "taille": 274951098,
- "sha256": "dc482ee7076d0a590b2d56f22b3b5e01f93b9035587dc0cd184c1f30e3bbb703",
+ "taille": 276091169,
+ "sha256": "6d256066d55295f64e1ddd6c9f7baf15e7e401351dacb7c41a8840954bccdac0",
  "parts": [
   "/dl-mac/1.18.1/part00.bin",
   "/dl-mac/1.18.1/part01.bin",

@@ -99,11 +99,13 @@ export default {
       if (!rep) return new Response("Téléchargement bientôt disponible.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
       return rep;
     }
-    if (url.pathname === "/telecharger-mac" || url.pathname === "/telecharger-mac/") {
-      // version Mac (puces Apple M1, M2, M3, M4) : morceaux dans dl-mac/
-      if (request.method === "GET") ctx.waitUntil(compter(env, "compteur_telechargements_mac.txt"));
+    const MAC = { "/telecharger-mac": "dl-mac", "/telecharger-mac-intel": "dl-mac-intel" };
+    const chemin = url.pathname.replace(/\/$/, "");
+    if (MAC[chemin]) {
+      // version Mac : puces Apple (dl-mac/) ou Intel (dl-mac-intel/), en morceaux
+      if (request.method === "GET") ctx.waitUntil(compter(env, `compteur_telechargements_${MAC[chemin].replace(/-/g, "_")}.txt`));
       let rep = null;
-      try { rep = await depuisMorceaux(request, env, ctx, "/dl-mac/manifest.json"); } catch (e) { rep = null; }
+      try { rep = await depuisMorceaux(request, env, ctx, `/${MAC[chemin]}/manifest.json`); } catch (e) { rep = null; }
       return rep || new Response("Version Mac bientôt disponible.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
     }
     if (url.pathname === "/contact") {

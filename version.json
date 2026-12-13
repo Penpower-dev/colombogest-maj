@@ -6,5 +6,25 @@
   "notes": {
     "fr": "Nouveau bouton « Payer ma licence en ligne » dans Aide > Licence (paiement sécurisé par carte avec Stripe).",
     "en": "New \"Pay for my licence online\" button in Help > Licence (secure card payment with Stripe)."
+  },
+  "mac_arm64": {
+    "version": "1.18.1",
+    "url": "https://stamduif.com/telecharger-mac",
+    "sha256": "6d256066d55295f64e1ddd6c9f7baf15e7e401351dacb7c41a8840954bccdac0",
+    "taille": 276091169,
+    "notes": {
+      "fr": "Première version pour Mac.",
+      "en": "First version for Mac."
+    }
+  },
+  "mac_x86_64": {
+    "version": "1.18.1",
+    "url": "https://stamduif.com/telecharger-mac-intel",
+    "sha256": "cfb48f667d827eb9dfc70cc1fd9f7fb098634cf2b2281772518f8b13ed478dcd",
+    "taille": 321071821,
+    "notes": {
+      "fr": "Première version pour Mac.",
+      "en": "First version for Mac."
+    }
   }
 }
