@@ -1,8 +1,10 @@
 {
-  "version": "1.17.6",
+  "version": "1.18.0",
   "url": "https://stamduif.com/telecharger",
+  "sha256": "2bb9fc7a9086ee6bcbe87d58053a652739f1d96d1d430fcf4252710b0545c235",
+  "taille": 117499520,
   "notes": {
-    "fr": "Modèles de pedigree : aperçu même sans pigeon choisi, et nouveau bouton « Voir les modèles » avec tous les modèles en image.",
-    "en": "Pedigree layouts: preview even with no pigeon selected, and a new \"See layouts\" button showing all layouts as pictures."
+    "fr": "Mise à jour en 1 clic, sauvegarde sur clé USB, licence par fichier, « Vérifier et réparer mes données », déclaration de vaccination en 3 exemplaires.",
+    "en": "One-click updates, USB stick backup, licence file, \"Check and repair my data\", vaccination list in 3 copies."
   }
 }
