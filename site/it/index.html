@@ -204,12 +204,36 @@ footer .onde{position:absolute;left:0;right:0;top:calc(-1 * clamp(50px,7vw,100px
 @media(max-width:860px){.cols{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* menu de gauche */
+#menub{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;background:#ffffff10;color:#fff;padding:0;flex:none}
+#menub:hover{background:#ffffff22}
+#menug{position:fixed;z-index:40;top:0;bottom:0;left:0;width:min(290px,84vw);background:#0b1830;color:#eaf0f7;display:flex;flex-direction:column;gap:2px;padding:14px 12px 20px;overflow-y:auto;transform:translateX(-105%);transition:transform .25s ease;box-shadow:12px 0 40px #0006}
+#menug.ouvert{transform:none}
+#menug .mtete{display:flex;align-items:center;justify-content:space-between;padding:4px 8px 12px;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:18px;color:#fff;border-bottom:1px solid #ffffff1a;margin-bottom:8px}
+#menuf{background:none;color:#c0cbdb;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center}
+#menug [data-sec]{display:flex;align-items:center;gap:14px;background:none;color:#c0cbdb;text-align:start;padding:11px 12px;min-height:46px;border-radius:10px;font-weight:500;font-size:16px;width:100%}
+#menug [data-sec]:hover{background:#ffffff10;color:#fff}
+#menug [data-sec].actif{background:#2f80ed;color:#fff}
+#menug .mdl{margin-top:14px;text-align:center;background:#22a565;color:#fff;border-radius:10px;padding:12px;font-weight:700;text-decoration:none}
+#menuv{position:fixed;inset:0;z-index:39;background:#0b183080}
+@media(min-width:1600px){
+ #menub,#menuf,#menuv{display:none!important}
+ #menug{transform:none;top:50%;bottom:auto;left:16px;width:190px;transform:translateY(-50%);border-radius:16px;padding:10px;box-shadow:0 20px 50px -20px #0b183088;transition:none}
+ #menug .mtete{display:none}
+ #menug [data-sec]{font-size:14px;min-height:40px;padding:8px 10px;gap:10px}
+ #menug .mdl{margin-top:8px;padding:10px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#menug{transition:none}}
+.logo img{flex:none}
+@media(max-width:440px){nav .in{gap:10px}#lgn{display:none}.logo{font-size:19px}}
+
 </style>
 </head>
 <body>
 <div class="news"><b data-t="newb">Novità</b><span data-t="news">Versione 1.17: 6 modelli di pedigree a scelta, editor libero, foto dei colombi, e lo scanner ora legge i pedigree Pigeonix.</span></div>
 <nav>
  <div class="in">
+  <button type="button" id="menub" aria-label="Menu" aria-controls="menug" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="logo" href="#" data-go="top"><img src="/img/logo.png" alt="">StamDuif</a>
   <div class="links">
    <button data-go="fonctions" data-t="nav1">Funzioni</button>
@@ -225,6 +249,20 @@ footer .onde{position:absolute;left:0;right:0;top:calc(-1 * clamp(50px,7vw,100px
   </div>
  </div>
 </nav>
+<aside id="menug" aria-label="Menu">
+ <div class="mtete"><span data-t="m_menu">Menu</span><button type="button" id="menuf" aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <button data-go="top" data-sec="top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="m_top">Home</span></button>
+  <button data-go="video" data-sec="video"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span data-t="nav3">Chi siamo</span></button>
+  <button data-go="fonctions" data-sec="fonctions"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-t="nav1">Funzioni</span></button>
+  <button data-go="pedigree" data-sec="pedigree"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h5M4 18h5M9 6v12M9 12h6M15 8h5M15 16h5M15 8v8"/></svg><span data-t="m_ped">Pedigree</span></button>
+  <button data-go="etapes" data-sec="etapes"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3M4 12h3M4 17h3M10 7h10M10 12h10M10 17h10"/></svg><span data-t="m_eta">In 3 passi</span></button>
+  <button data-go="galerie" data-sec="galerie"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg><span data-t="nav2">Schermate</span></button>
+  <button data-go="prix" data-sec="prix"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><span data-t="nav4">Prezzo</span></button>
+  <button data-go="faq" data-sec="faq"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg><span data-t="nav5">Domande</span></button>
+  <button data-go="contact" data-sec="contact"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-t="nav6">Contatti</span></button>
+ <a class="mdl" href="https://stamduif.com/telecharger" data-t="x1btn">Scarica la prova</a>
+</aside>
+<div id="menuv" hidden></div>
 
 <header class="band hero" id="top">
  <canvas id="ciel" aria-hidden="true"></canvas>
@@ -294,7 +332,7 @@ footer .onde{position:absolute;left:0;right:0;top:calc(-1 * clamp(50px,7vw,100px
  </div>
 </section>
 
-<section class="band ped">
+<section class="band ped" id="pedigree">
  <div class="in">
   <img src="/img/pedigree.webp" alt="Exemple de pedigree 5 générations imprimé par StamDuif" width="1000" height="1414" loading="lazy">
   <div>
@@ -311,7 +349,7 @@ footer .onde{position:absolute;left:0;right:0;top:calc(-1 * clamp(50px,7vw,100px
  </div>
 </section>
 
-<section class="band" style="background:var(--alt)">
+<section class="band" id="etapes" style="background:var(--alt)">
  <div class="in">
   <div class="centre"><h2 data-t="e_t">Pronti in tre passi</h2></div>
   <div class="etapes">
@@ -483,7 +521,7 @@ pt:{newb:"Novo",news:"Versão 1.17: 6 modelos de pedigree à escolha, editor liv
 it:{newb:"Novità",news:"Versione 1.17: 6 modelli di pedigree a scelta, editor libero, foto dei colombi, e lo scanner ora legge i pedigree Pigeonix.",eye:"Gestionale professionale per colombaia",a_s:"Chi siamo",a_t:"Che cos'è StamDuif?",a_i:"StamDuif è un programma per Windows creato da JSDIA Solutions Tech a Mont-de-Marsan (Francia) e pensato da colombofili. Riunisce tutta la gestione della colombaia: pedigree, riproduzione, gare, salute e vendite.",a1t:"Offline",a1:"I vostri dati restano sul vostro computer",a2t:"8 lingue",a2:"Il programma e i pedigree nella vostra lingua",a3t:"Senza abbonamento",a3:"Una licenza a vita, pagata una sola volta",c4:"di abbonamento",o_t:"Cosa offre StamDuif?",o_i:"Cliccate su una funzione per vederla sullo schermo.",b1t:"Provate e giudicate voi stessi!",b1:"Tutte le funzioni per 30 giorni, gratis.",b2t:"Prezzi",b2:"Una licenza a vita per il vostro computer, senza abbonamento.",b2btn:"Vedi i prezzi",ps:"Pedigree",y0:"Il programma completo per i colombofili, creato da JSDIA Solutions Tech.",y1:"Il programma",y2:"Informazioni",y3:"Contatti",zd:"Sito dimostrativo"},
 pl:{newb:"Nowość",news:"Wersja 1.17: 6 wzorów rodowodu do wyboru, swobodny edytor, zdjęcia gołębi, a skaner czyta teraz rodowody Pigeonix.",eye:"Profesjonalny menedżer gołębnika",a_s:"O nas",a_t:"Czym jest StamDuif?",a_i:"StamDuif to program na Windows stworzony przez JSDIA Solutions Tech z Mont-de-Marsan (Francja) i zaprojektowany przez hodowców gołębi. Łączy całą obsługę gołębnika: rodowody, hodowlę, loty, zdrowie i sprzedaż.",a1t:"Offline",a1:"Twoje dane zostają na Twoim komputerze",a2t:"8 języków",a2:"Program i rodowody w Twoim języku",a3t:"Bez abonamentu",a3:"Licencja dożywotnia, płatna tylko raz",c4:"abonamentu",o_t:"Co oferuje StamDuif?",o_i:"Kliknij funkcję, aby zobaczyć ją na ekranie.",b1t:"Wypróbuj i oceń sam!",b1:"Wszystkie funkcje przez 30 dni, za darmo.",b2t:"Cennik",b2:"Licencja dożywotnia na Twój komputer, bez abonamentu.",b2btn:"Zobacz ceny",ps:"Rodowody",y0:"Kompletny program dla hodowców gołębi, stworzony przez JSDIA Solutions Tech.",y1:"Program",y2:"Informacje",y3:"Kontakt",zd:"Strona demonstracyjna"}};
 for(const l in T2)Object.assign(T[l],T2[l]);
-const T3={"fr": {"soon": "App mobile, cloud et macOS", "s_t": "Application mobile, cloud et macOS", "s_i": "Bientôt, StamDuif sur Mac, vos pigeons sur votre téléphone et votre colombier sauvegardé en ligne, pour l'avoir partout avec vous."}, "en": {"soon": "Mobile app, cloud and macOS", "s_t": "Mobile app, cloud and macOS", "s_i": "Soon: StamDuif on Mac, your pigeons on your phone and your loft backed up online, so it is with you everywhere."}, "nl": {"soon": "Mobiele app, cloud en macOS", "s_t": "Mobiele app, cloud en macOS", "s_i": "Binnenkort: StamDuif op Mac, uw duiven op uw telefoon en uw hok online bewaard, zodat u het overal bij u hebt."}, "de": {"soon": "Mobile App, Cloud und macOS", "s_t": "Mobile App, Cloud und macOS", "s_i": "Bald: StamDuif auf dem Mac, Ihre Tauben auf dem Handy und Ihr Schlag online gesichert, damit Sie ihn überall dabeihaben."}, "es": {"soon": "App móvil, nube y macOS", "s_t": "App móvil, nube y macOS", "s_i": "Pronto: StamDuif en Mac, sus palomas en su teléfono y su palomar guardado en línea, para llevarlo siempre consigo."}, "pt": {"soon": "App móvel, cloud e macOS", "s_t": "App móvel, cloud e macOS", "s_i": "Em breve: StamDuif no Mac, os seus pombos no telemóvel e o seu pombal guardado online, para o ter sempre consigo."}, "it": {"soon": "App mobile, cloud e macOS", "s_t": "App mobile, cloud e macOS", "s_i": "Presto: StamDuif su Mac, i vostri colombi sul telefono e la colombaia salvata online, per averla sempre con voi."}, "pl": {"soon": "Aplikacja mobilna, chmura i macOS", "s_t": "Aplikacja mobilna, chmura i macOS", "s_i": "Wkrótce: StamDuif na Macu, gołębie w telefonie i gołębnik zapisany w internecie, aby mieć go zawsze przy sobie."}};for(const l in T3)Object.assign(T[l],T3[l]);
+const T3={"fr": {"soon": "App mobile, cloud et macOS", "s_t": "Application mobile, cloud et macOS", "s_i": "Bientôt, StamDuif sur Mac, vos pigeons sur votre téléphone et votre colombier sauvegardé en ligne, pour l'avoir partout avec vous.", "m_menu": "Menu", "m_top": "Accueil", "m_ped": "Pedigree", "m_eta": "En 3 étapes"}, "en": {"soon": "Mobile app, cloud and macOS", "s_t": "Mobile app, cloud and macOS", "s_i": "Soon: StamDuif on Mac, your pigeons on your phone and your loft backed up online, so it is with you everywhere.", "m_menu": "Menu", "m_top": "Home", "m_ped": "Pedigree", "m_eta": "3 easy steps"}, "nl": {"soon": "Mobiele app, cloud en macOS", "s_t": "Mobiele app, cloud en macOS", "s_i": "Binnenkort: StamDuif op Mac, uw duiven op uw telefoon en uw hok online bewaard, zodat u het overal bij u hebt.", "m_menu": "Menu", "m_top": "Home", "m_ped": "Stamboom", "m_eta": "In 3 stappen"}, "de": {"soon": "Mobile App, Cloud und macOS", "s_t": "Mobile App, Cloud und macOS", "s_i": "Bald: StamDuif auf dem Mac, Ihre Tauben auf dem Handy und Ihr Schlag online gesichert, damit Sie ihn überall dabeihaben.", "m_menu": "Menü", "m_top": "Start", "m_ped": "Abstammung", "m_eta": "In 3 Schritten"}, "es": {"soon": "App móvil, nube y macOS", "s_t": "App móvil, nube y macOS", "s_i": "Pronto: StamDuif en Mac, sus palomas en su teléfono y su palomar guardado en línea, para llevarlo siempre consigo.", "m_menu": "Menú", "m_top": "Inicio", "m_ped": "Pedigrí", "m_eta": "En 3 pasos"}, "pt": {"soon": "App móvel, cloud e macOS", "s_t": "App móvel, cloud e macOS", "s_i": "Em breve: StamDuif no Mac, os seus pombos no telemóvel e o seu pombal guardado online, para o ter sempre consigo.", "m_menu": "Menu", "m_top": "Início", "m_ped": "Pedigree", "m_eta": "Em 3 passos"}, "it": {"soon": "App mobile, cloud e macOS", "s_t": "App mobile, cloud e macOS", "s_i": "Presto: StamDuif su Mac, i vostri colombi sul telefono e la colombaia salvata online, per averla sempre con voi.", "m_menu": "Menu", "m_top": "Home", "m_ped": "Pedigree", "m_eta": "In 3 passi"}, "pl": {"soon": "Aplikacja mobilna, chmura i macOS", "s_t": "Aplikacja mobilna, chmura i macOS", "s_i": "Wkrótce: StamDuif na Macu, gołębie w telefonie i gołębnik zapisany w internecie, aby mieć go zawsze przy sobie.", "m_menu": "Menu", "m_top": "Start", "m_ped": "Rodowód", "m_eta": "W 3 krokach"}};for(const l in T3)Object.assign(T[l],T3[l]);
 const T5={"fr": {"k5": "Votre messagerie s'ouvre avec le message prêt : il ne reste qu'à l'envoyer.", "lanc": "Prix de lancement", "x_demo": "Prix de lancement : profitez-en maintenant, il augmentera prochainement."}, "en": {"k5": "Your e-mail program opens with the message ready: just send it.", "lanc": "Launch price", "x_demo": "Launch price: take advantage of it now, it will go up soon."}, "nl": {"k5": "Uw e-mailprogramma opent met het bericht klaar: u hoeft het alleen te versturen.", "lanc": "Introductieprijs", "x_demo": "Introductieprijs: profiteer er nu van, binnenkort gaat de prijs omhoog."}, "de": {"k5": "Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht: Sie müssen sie nur senden.", "lanc": "Einführungspreis", "x_demo": "Einführungspreis: Jetzt zugreifen, der Preis steigt bald."}, "es": {"k5": "Su programa de correo se abre con el mensaje listo: solo tiene que enviarlo.", "lanc": "Precio de lanzamiento", "x_demo": "Precio de lanzamiento: aprovéchelo ahora, pronto subirá."}, "pt": {"k5": "O seu programa de e-mail abre com a mensagem pronta: basta enviá-la.", "lanc": "Preço de lançamento", "x_demo": "Preço de lançamento: aproveite agora, em breve vai aumentar."}, "it": {"k5": "Il vostro programma di posta si apre con il messaggio pronto: basta inviarlo.", "lanc": "Prezzo di lancio", "x_demo": "Prezzo di lancio: approfittatene ora, presto aumenterà."}, "pl": {"k5": "Otworzy się program pocztowy z gotową wiadomością: wystarczy ją wysłać.", "lanc": "Cena na start", "x_demo": "Cena na start: skorzystaj teraz, wkrótce wzrośnie."}};for(const l in T5)Object.assign(T[l],T5[l]);
 const GI=["00_accueil","01_pigeons","03_scanner","02b_pedigree_couleurs","04_couples","06_concours","09_journal","visite2","12_reglages"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -509,6 +547,15 @@ function appliquer(l){
 const LANGUE="it";let l0=LANGUE;
 function aller(x){if(x===LANGUE){ouvrir(false);return}try{localStorage.setItem("stamduif-langue",x)}catch(e){}location.href=x==="fr"?"/":"/"+x+"/"}
 appliquer(l0);
+(()=>{const m=document.getElementById("menug"),b=document.getElementById("menub"),v=document.getElementById("menuv");
+const ouvrir=o=>{m.classList.toggle("ouvert",o);v.hidden=!o;b.setAttribute("aria-expanded",o)};
+b.addEventListener("click",()=>ouvrir(!m.classList.contains("ouvert")));
+document.getElementById("menuf").addEventListener("click",()=>ouvrir(false));v.addEventListener("click",()=>ouvrir(false));
+m.addEventListener("click",e=>{if(e.target.closest("[data-go],a"))ouvrir(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")ouvrir(false)});
+const bt=[...m.querySelectorAll("[data-sec]")],secs=bt.map(x=>document.getElementById(x.dataset.sec)).filter(Boolean);
+const maj=()=>{let c=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<innerHeight*0.35)c=s}bt.forEach(x=>x.classList.toggle("actif",x.dataset.sec===c.id))};
+addEventListener("scroll",maj,{passive:true});maj();})();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;e.preventDefault();const t=document.getElementById(b.dataset.go);if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 const gal=document.getElementById("gal");
 const pas=s=>{const f=gal.querySelector("figure");gal.scrollBy({left:s*(f?f.offsetWidth+18:600),behavior:"smooth"})};
