@@ -1,3 +1,4 @@
+import { api } from "./cloud.js";
 // StamDuif : site statique + téléchargement de l'installateur.
 // Source 1 : morceaux dans les fichiers du site (dl/manifest.json), publiés avec git.
 // Source 2 (secours) : fichier StamDuif-Installation.exe dans R2.
@@ -108,6 +109,7 @@ export default {
       try { rep = await depuisMorceaux(request, env, ctx, `/${MAC[chemin]}/manifest.json`); } catch (e) { rep = null; }
       return rep || new Response("Version Mac bientôt disponible.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
     }
+    if (url.pathname.startsWith("/api/")) return api(request, env, url);
     if (url.pathname === "/contact") {
       if (request.method !== "POST") return json({ ok: false }, 405);
       return contact(request, env);
