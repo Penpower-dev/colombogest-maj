@@ -559,13 +559,36 @@ async function ecranPlus() {
 
 function ecranAccueil() {
   vue().innerHTML = `<div class="accueil"><img src="icone-192.png" alt="" width="96" height="96">
-    <h1>${t("bienvenue")}</h1><p>${t("relier")}</p>
-    <form id="f" class="form"><label class="champ"><span>${t("coller")}</span><input id="lien" type="url" autocomplete="off" placeholder="https://stamduif.com/app/#cle=…"></label>
-    <button class="bouton" type="submit">${t("valider")}</button></form>
-    <div class="carte">${selection("langue", Object.entries(LANGUES), LANGUE)}</div></div>`;
+    <h1>${t("bienvenue")}</h1><p>${t("code_aide")}</p>
+    <form id="fc" class="form"><label class="champ"><span>${t("code_titre")}</span>
+      <input id="code" class="code" type="text" inputmode="text" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" maxlength="12" placeholder="ABCD-EFGH"></label>
+      <button class="bouton" type="submit">${t("valider")}</button></form>
+    <p class="aide">${t("relier")}</p>
+    <details class="carte"><summary>${t("coller")}</summary>
+      <form id="f" class="form"><input id="lien" type="url" autocomplete="off" placeholder="https://stamduif.com/app/#cle=…">
+      <button class="bouton second" type="submit">${t("valider")}</button></form></details>
+    <div class="carte" style="margin-top:12px">${selection("langue", Object.entries(LANGUES), LANGUE)}</div></div>`;
+  const relie = () => { location.hash = "#/pigeons"; rafraichir(); demarrerSync(); };
+  $("#code").oninput = (e) => {
+    let x = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+    e.target.value = x.length > 4 ? x.slice(0, 4) + "-" + x.slice(4) : x;
+  };
+  $("#fc").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const code = v("code");
+    if (code.replace(/[^A-Z0-9]/gi, "").length !== 8) { message(t("code_invalide")); return; }
+    const b = ev.target.querySelector("button"); b.disabled = true;
+    try {
+      const rep = await fetch(API + "/code/utiliser", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code }) });
+      const r = await rep.json().catch(() => ({}));
+      if (r.ok && r.cle && await lireCleDansLien("cle=" + r.cle)) relie();
+      else message(t("code_invalide"));
+    } catch (e) { message(t("erreur_reseau")); }
+    b.disabled = false;
+  };
   $("#f").onsubmit = async (ev) => {
     ev.preventDefault();
-    if (await lireCleDansLien(v("lien"))) { location.hash = "#/pigeons"; demarrerSync(); }
+    if (await lireCleDansLien(v("lien"))) relie();
     else message(t("lien_invalide"));
   };
   $("#langue").onchange = () => { LANGUE = $("#langue").value; localStorage.setItem("sd_langue", LANGUE); ecranAccueil(); };

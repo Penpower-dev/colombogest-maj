@@ -17,3 +17,5 @@ CREATE TABLE IF NOT EXISTS enreg(
   PRIMARY KEY(compte, t, u)
 );
 CREATE INDEX IF NOT EXISTS ix_enreg_seq ON enreg(compte, seq);
+-- codes courts pour relier un téléphone (10 minutes, usage unique ; créée aussi par le Worker si absente)
+CREATE TABLE IF NOT EXISTS codes_appairage(code TEXT PRIMARY KEY, compte TEXT NOT NULL, cle TEXT NOT NULL, expire INTEGER NOT NULL);

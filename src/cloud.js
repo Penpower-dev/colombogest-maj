@@ -94,15 +94,53 @@ async function synchroniser(request, env, compte) {
   });
 }
 
+// ---- Code court pour relier un téléphone sans taper le long lien (valable 10 minutes, usage unique)
+const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";  // sans 0/O, 1/I/L
+const DUREE_CODE = 10 * 60 * 1000;
+
+async function tableCodes(env) {
+  await env.CLOUD.prepare(
+    "CREATE TABLE IF NOT EXISTS codes_appairage(code TEXT PRIMARY KEY, compte TEXT NOT NULL, cle TEXT NOT NULL, expire INTEGER NOT NULL)").run();
+}
+
+async function creerCode(request, env, compte) {
+  await tableCodes(env);
+  const cle = (request.headers.get("authorization") || "").slice(7);
+  const maintenant = Date.now();
+  await env.CLOUD.batch([
+    env.CLOUD.prepare("DELETE FROM codes_appairage WHERE expire < ? OR compte = ?").bind(maintenant, compte),
+  ]);
+  const b = new Uint8Array(8);
+  crypto.getRandomValues(b);
+  const code = [...b].map((x) => ALPHABET[x % ALPHABET.length]).join("");
+  await env.CLOUD.prepare("INSERT INTO codes_appairage(code, compte, cle, expire) VALUES(?, ?, ?, ?)")
+    .bind(code, compte, cle, maintenant + DUREE_CODE).run();
+  return json({ ok: true, code: code.slice(0, 4) + "-" + code.slice(4), expire: maintenant + DUREE_CODE });
+}
+
+async function utiliserCode(request, env) {
+  let corps;
+  try { corps = await request.json(); } catch (e) { return json({ ok: false, erreur: "json" }, 400); }
+  const code = String(corps.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.length !== 8) return json({ ok: false, erreur: "code" }, 400);
+  await tableCodes(env);
+  const r = await env.CLOUD.prepare("DELETE FROM codes_appairage WHERE code = ? AND expire >= ? RETURNING cle")
+    .bind(code, Date.now()).first();
+  if (!r) return json({ ok: false, erreur: "code" }, 404);
+  return json({ ok: true, cle: r.cle });
+}
+
 export async function api(request, env, url) {
   if (!env.CLOUD) return json({ ok: false, erreur: "cloud indisponible" }, 503);
   if (request.method !== "POST" && request.method !== "DELETE") return json({ ok: false }, 405);
   const route = url.pathname.replace(/\/$/, "");
   try {
     if (route === "/api/compte" && request.method === "POST") return await creerCompte(env);
+    if (route === "/api/code/utiliser") return await utiliserCode(request, env);
     const compte = await authentifier(request, env);
     if (!compte) return json({ ok: false, erreur: "cle" }, 401);
     if (route === "/api/sync") return await synchroniser(request, env, compte);
+    if (route === "/api/code") return await creerCode(request, env, compte);
     if (route === "/api/etat") {
       const r = await env.CLOUD.prepare("SELECT COUNT(*) AS n FROM enreg WHERE compte = ? AND s = 0").bind(compte).first();
       return json({ ok: true, compte, fiches: r ? r.n : 0 });
@@ -110,12 +148,16 @@ export async function api(request, env, url) {
     if (route === "/api/cle") {  // nouvelle clé : les anciens appareils sont déconnectés
       const secret = aleatoire(32);
       await env.CLOUD.prepare("UPDATE comptes SET secret_hash = ? WHERE id = ?").bind(await empreinte(secret), compte).run();
+      await tableCodes(env);
+      await env.CLOUD.prepare("DELETE FROM codes_appairage WHERE compte = ?").bind(compte).run();
       return json({ ok: true, compte, secret, cle: `${compte}.${secret}` });
     }
     if (route === "/api/compte" && request.method === "DELETE") {  // effacement complet (RGPD)
       await env.CLOUD.batch([
         env.CLOUD.prepare("DELETE FROM enreg WHERE compte = ?").bind(compte),
         env.CLOUD.prepare("DELETE FROM comptes WHERE id = ?").bind(compte),
+        env.CLOUD.prepare("CREATE TABLE IF NOT EXISTS codes_appairage(code TEXT PRIMARY KEY, compte TEXT NOT NULL, cle TEXT NOT NULL, expire INTEGER NOT NULL)"),
+        env.CLOUD.prepare("DELETE FROM codes_appairage WHERE compte = ?").bind(compte),
       ]);
       return json({ ok: true });
     }

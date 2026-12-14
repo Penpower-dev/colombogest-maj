@@ -1,11 +1,11 @@
 {
-  "version": "1.19.1",
+  "version": "1.19.2",
   "url": "https://stamduif.com/telecharger",
-  "sha256": "2efcde1f85426987dfc84430269e947613d4f07372a4cd61605be7e2832961c6",
-  "taille": 117660576,
+  "sha256": "d5d9f5dab12d983f7a5a58669fb1b0e50bc55b93c958f829fa2265be2e97bef1",
+  "taille": 117661632,
   "notes": {
-    "fr": "Visite guidée et tutoriel « Relier mon téléphone » pour l'application mobile.",
-    "en": "Guided tour and “Link my phone” tutorial for the mobile app."
+    "fr": "Reliez votre téléphone en tapant un code de 8 caractères (pratique sur iPhone). Fenêtre « Application mobile » adaptée aux petits écrans.",
+    "en": "Link your phone by typing an 8-character code (handy on iPhone). “Mobile app” window fits small screens."
   },
   "mac_arm64": {
     "version": "1.19.1",

@@ -1,5 +1,5 @@
 // StamDuif mobile : fonctionne hors ligne (coquille de l'application en cache, données dans IndexedDB)
-const CACHE = "stamduif-app-1";
+const CACHE = "stamduif-app-2";
 const FICHIERS = ["./", "index.html", "app.js", "i18n.js", "manifest.webmanifest", "icone-180.png", "icone-192.png", "icone-512.png"];
 
 self.addEventListener("install", (e) => {
