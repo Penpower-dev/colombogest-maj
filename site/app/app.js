@@ -3,7 +3,7 @@
 
 const API = (localStorage.getItem("sd_api") || (location.origin + "/api")).replace(/\/$/, "");
 const TABLES = ["pigeons", "couples", "nichees", "bagues", "concours", "lieux", "resultats", "sante",
-  "mouvements", "codes", "journal", "contacts"];
+  "mouvements", "codes", "journal", "contacts", "profil"];
 const STATUTS = ["actif", "externe", "vendu", "perdu", "mort", "donne"];
 const CATEGORIES = [["Entraînement", "c_entrainement"], ["Vaccination", "c_vaccination"], ["Cure", "c_cure"],
   ["Soins", "c_soins"], ["Alimentation", "c_alimentation"], ["Accouplement", "c_accouplement"],
@@ -301,6 +301,7 @@ function ecranPigeon(u) {
   const res = [...D.resultats.values()].filter((r) => r.d.pigeon_id === u)
     .map((r) => ({ r, c: concours.get(r.d.concours_id) })).sort((a, b) => ((b.c?.d.date) || "").localeCompare((a.c?.d.date) || ""));
   const sante = [...D.sante.values()].filter((s) => s.d.pigeon_id === u).sort((a, b) => (b.d.date || "").localeCompare(a.d.date || ""));
+  const mouv = [...D.mouvements.values()].filter((m) => m.d.pigeon_id === u).sort((a, b) => (b.d.date || "").localeCompare(a.d.date || ""));
   const info = [[t("sexe"), d.sexe === "M" ? t("male") : d.sexe === "F" ? t("femelle") : t("inconnu")],
     [t("couleur"), d.couleur], [t("annee"), d.annee], [t("eclosion"), d.date_eclosion], [t("souche"), d.souche],
     [t("eleveur"), d.eleveur], [t("statut"), t("st_" + (d.statut || "actif"))]].filter((x) => x[1]);
@@ -308,12 +309,14 @@ function ecranPigeon(u) {
     <div class="carte">${info.map(([a, b]) => `<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}
       <div class="kv"><span>${t("pere")}</span><b>${lienPigeon(d.pere_id)}</b></div>
       <div class="kv"><span>${t("mere")}</span><b>${lienPigeon(d.mere_id)}</b></div></div>
-    <div class="actions"><a class="bouton" href="#/pedigree/${u}">🌳 ${t("pedigree")}</a><a class="bouton second" href="#/pigeon-modif/${u}">✏️ ${t("modifier")}</a></div>
+    <div class="actions"><a class="bouton" href="#/pedigree/${u}">🌳 ${t("pedigree")}</a><a class="bouton" href="#/partage/${u}">📤 ${t("partager")}</a></div>
+    <div class="actions"><a class="bouton second" href="#/pigeon-modif/${u}">✏️ ${t("modifier")}</a><a class="bouton second" href="#/soin-nouveau?pigeon=${u}">💉 ${t("sante")}</a><a class="bouton second" href="#/mouvement-nouveau?pigeon=${u}">🤝 ${t("vente")}</a></div>
     ${d.texte_pedigree ? `<h2>${t("texte_pedigree")}</h2><div class="carte pre">${esc(d.texte_pedigree)}</div>` : ""}
     ${d.notes ? `<h2>${t("notes")}</h2><div class="carte pre">${esc(d.notes)}</div>` : ""}
     ${enfants.length ? `<h2>${t("enfants")} (${enfants.length})</h2><div class="liste">${enfants.map((e) => `<a class="ligne" href="#/pigeon/${e.u}">${sexeIcone(e.d.sexe)}<span class="txt">${nomPigeon(e)}</span><span class="chev">›</span></a>`).join("")}</div>` : ""}
-    ${res.length ? `<h2>${t("resultats")} (${res.length})</h2><div class="carte">${res.map(({ r, c }) => `<div class="kv"><span>${esc(c ? `${c.d.date || ""} ${c.d.lieu || ""}` : "")}</span><b>${r.d.place ? `${esc(r.d.place)}${r.d.nb_pigeons ? ` ${t("sur")} ${esc(r.d.nb_pigeons)}` : ""}` : ""}</b></div>`).join("")}</div>` : ""}
-    ${sante.length ? `<h2>${t("sante")}</h2><div class="carte">${sante.map((s) => `<div class="kv"><span>${esc(s.d.date)}</span><b>${esc([s.d.type, s.d.produit].filter(Boolean).join(" · "))}</b></div>`).join("")}</div>` : ""}`;
+    ${res.length ? `<h2>${t("resultats")} (${res.length})</h2><div class="liste">${res.map(({ r, c }) => `<a class="ligne" href="#/resultat/${r.u}"><span class="txt"><b>${esc(c ? c.d.lieu || "" : "")}</b><small>${esc(c ? c.d.date || "" : "")}</small></span><b>${r.d.place ? `${esc(r.d.place)}${r.d.nb_pigeons ? ` ${t("sur")} ${esc(r.d.nb_pigeons)}` : ""}` : ""}</b></a>`).join("")}</div>` : ""}
+    ${sante.length ? `<h2>${t("sante")}</h2><div class="liste">${sante.map((s) => `<a class="ligne" href="#/soin/${s.u}"><span class="txt"><b>${esc(tv("ts_", s.d.type))}${s.d.produit ? " · " + esc(s.d.produit) : ""}</b><small>${esc(s.d.date)}${s.d.rappel ? ` · ${t("rappel")} ${esc(s.d.rappel)}` : ""}</small></span><span class="chev">›</span></a>`).join("")}</div>` : ""}
+    ${mouv.length ? `<h2>${t("mouvements")}</h2><div class="liste">${mouv.map((m) => `<a class="ligne" href="#/mouvement/${m.u}"><span class="txt"><b>${esc(tv("tm_", m.d.type))}</b><small>${esc([m.d.date, m.d.tiers, m.d.prix != null ? m.d.prix + " €" : ""].filter(Boolean).join(" · "))}</small></span><span class="chev">›</span></a>`).join("")}</div>` : ""}`;
 }
 
 function formPigeon(u) {
@@ -339,6 +342,7 @@ function formPigeon(u) {
     ${p ? `<button class="bouton danger" type="button" id="suppr">${t("supprimer")}</button>` : ""}</div></form>`;
   $("#f").onsubmit = async (ev) => {
     ev.preventDefault();
+    if (lectureSeuleBloque()) return;
     const bague = normaliserBague(v("bague"));
     if (!bague) { message(t("bague_requise")); return; }
     const autre = pigeonParBague(bague);
@@ -392,6 +396,7 @@ function ecranPedigree(u) {
     return `<a class="boite g${g} ${f.d.sexe === "F" ? "f" : "m"}" href="#/pedigree/${f.u}"><b>${esc(f.d.bague || "?")}</b>${f.d.nom ? `<i>${esc(f.d.nom)}</i>` : ""}${f.d.couleur ? `<small>${esc(f.d.couleur)}</small>` : ""}${texte ? `<span>${esc(texte)}</span>` : ""}</a>`;
   };
   vue().innerHTML = titre(`${t("pedigree")} · ${esc(p.d.bague)}`, true) + `
+    <div class="actions"><a class="bouton" href="#/partage/${u}">📤 ${t("partager")}</a></div>
     <p class="aide">${t("generations")} <a href="#/pigeon/${u}">${t("retour")} : ${esc(p.d.bague)}</a></p>
     <div class="arbre">${gens.map((col, g) => `<div class="col">${col.map((x) => boite(x, g)).join("")}</div>`).join("")}</div>`;
 }
@@ -420,6 +425,7 @@ function ecranCouple(u) {
       ${[[t("case_nid"), c.d.case_nid], [t("debut"), c.d.date_debut], [t("fin"), c.d.date_fin]].filter((x) => x[1]).map(([a, b]) => `<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}
       ${c.d.notes ? `<div class="pre">${esc(c.d.notes)}</div>` : ""}</div>
     <div class="actions"><a class="bouton second" href="#/couple-modif/${u}">✏️ ${t("modifier")}</a><a class="bouton" href="#/nichee-nouvelle/${u}">+ ${t("nouvelle_nichee")}</a></div>
+    <div class="actions"><a class="bouton second" href="#/jeune-nouveau?couple=${u}">🐣 ${t("nouveau_jeune")}</a></div>
     <h2>${t("nichees")}</h2><div class="liste">${n.map((x) => `<a class="ligne" href="#/nichee/${x.u}"><span class="sx">🥚</span><span class="txt"><b>${esc(x.d.date_ponte || "?")}</b><small>${t("oeufs")} ${esc(x.d.nb_oeufs ?? "–")} · ${t("eclos")} ${esc(x.d.nb_eclos ?? "–")}${x.d.date_eclosion ? ` (${esc(x.d.date_eclosion)})` : ""}</small></span><span class="chev">›</span></a>`).join("") || `<p class="vide">${t("aucun")}</p>`}</div>
     ${jeunes.length ? `<h2>${t("enfants")} (${jeunes.length})</h2><div class="liste">${jeunes.map((e) => `<a class="ligne" href="#/pigeon/${e.u}">${sexeIcone(e.d.sexe)}<span class="txt">${nomPigeon(e)}</span><span class="chev">›</span></a>`).join("")}</div>` : ""}`;
 }
@@ -442,6 +448,7 @@ function formCouple(u) {
     ${c ? `<button class="bouton danger" type="button" id="suppr">${t("supprimer")}</button>` : ""}</div></form>`;
   $("#f").onsubmit = async (ev) => {
     ev.preventDefault();
+    if (lectureSeuleBloque()) return;
     const pm = pigeonParBague(v("male")), pf = pigeonParBague(v("femelle"));
     if (!pm || !pf) { message(t("couple_incomplet")); return; }
     const nd = Object.assign({}, d, { male_id: pm.u, femelle_id: pf.u, saison: nombre("saison"), case_nid: v("case_nid"),
@@ -472,6 +479,7 @@ function formNichee(u, coupleUid) {
     ${n ? `<button class="bouton danger" type="button" id="suppr">${t("supprimer")}</button>` : ""}</div></form>`;
   $("#f").onsubmit = async (ev) => {
     ev.preventDefault();
+    if (lectureSeuleBloque()) return;
     const nd = Object.assign({}, d, { date_ponte: v("date_ponte"), nb_oeufs: nombre("nb_oeufs"), date_eclosion: v("date_eclosion"),
       nb_eclos: nombre("nb_eclos"), notes: $("#notes").value });
     await enregistrer("nichees", u || nouvelUid(), nd);
@@ -494,6 +502,7 @@ function ecranCarnet() {
     <a class="fab" href="#/note-nouvelle" aria-label="${esc(t("nouvelle_note"))}">+</a>`;
   document.querySelectorAll(".coche").forEach((b) => {
     b.onclick = async () => {
+      if (lectureSeuleBloque()) return;
       const j = D.journal.get(b.dataset.u);
       await enregistrer("journal", j.u, Object.assign({}, j.d, { fait: j.d.fait ? 0 : 1 }));
       ecranCarnet();
@@ -518,6 +527,7 @@ function formNote(u) {
     ${j ? `<button class="bouton danger" type="button" id="suppr">${t("supprimer")}</button>` : ""}</div></form>`;
   $("#f").onsubmit = async (ev) => {
     ev.preventDefault();
+    if (lectureSeuleBloque()) return;
     const nd = Object.assign({}, d, { date: v("date"), categorie: v("categorie"), titre: v("titre"), pigeons: v("pigeons"),
       details: $("#details").value, fait: $("#fait").checked ? 1 : 0 });
     await enregistrer("journal", u || nouvelUid(), nd);
@@ -534,7 +544,7 @@ async function ecranPlus() {
   const derniere = await lireMeta("derniere");
   const nb = TABLES.reduce((s, x) => s + D[x].size, 0);
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  vue().innerHTML = titre(t("plus")) + `
+  vue().innerHTML = titre(t("reglages"), true) + `
     <h2>${t("synchro")}</h2><div class="carte">
       <div class="kv"><span>${t("derniere")}</span><b>${derniere ? new Date(derniere).toLocaleString(LANGUE) : t("jamais")}</b></div>
       <div class="kv"><span>${t("en_attente")}</span><b>${nbAttente}</b></div>
@@ -595,10 +605,12 @@ function ecranAccueil() {
 }
 
 // ------------------------------------------------------------------ navigation
-const ONGLETS = [["pigeons", "🕊️"], ["couples", "💞"], ["carnet", "📒"], ["plus", "⚙️"]];
+const ONGLETS = [["pigeons", "🕊️"], ["couples", "💞"], ["scanner", "📷"], ["carnet", "📒"], ["plus", "☰"]];
 function dessinerOnglets() {
-  const actif = (location.hash.split("/")[1] || "pigeons").replace(/-.*/, "");
-  const groupe = { pigeon: "pigeons", pedigree: "pigeons", couple: "couples", nichee: "couples", note: "carnet" }[actif] || actif;
+  const actif = (location.hash.split("?")[0].split("/")[1] || "pigeons").replace(/-.*/, "");
+  const groupe = { pigeon: "pigeons", pedigree: "pigeons", partage: "pigeons", couple: "couples", nichee: "couples", note: "carnet",
+    jeunes: "plus", jeune: "plus", bagues: "plus", concours: "plus", resultat: "plus", sante: "plus", soin: "plus",
+    contacts: "plus", contact: "plus", mouvements: "plus", mouvement: "plus", reglages: "plus" }[actif] || actif;
   $("#onglets").innerHTML = ONGLETS.map(([k, ic]) => `<a href="#/${k}" class="${groupe === k ? "on" : ""}"><span>${ic}</span>${t(k)}</a>`).join("");
   $("#onglets").hidden = !cleSync();
 }
@@ -617,7 +629,7 @@ function rafraichir() {
   document.documentElement.lang = LANGUE;
   dessinerOnglets();
   if (!cleSync()) { ecranAccueil(); return; }
-  const [, ecran, arg] = location.hash.split("/");
+  const [, ecran, arg] = location.hash.split("?")[0].split("/");
   window.scrollTo(0, 0);
   switch (ecran) {
     case "pigeon": return ecranPigeon(arg);
@@ -633,7 +645,28 @@ function rafraichir() {
     case "carnet": return ecranCarnet();
     case "note": return formNote(arg);
     case "note-nouvelle": return formNote(null);
-    case "plus": return ecranPlus();
+    case "plus": return ecranMenu();
+    case "reglages": return ecranPlus();
+    case "partage": return ecranPartage(arg);
+    case "scanner": return ecranScanner();
+    case "jeunes": return ecranJeunes();
+    case "jeune-nouveau": return formJeune();
+    case "bagues-ajout": return formBagues();
+    case "concours": return ecranConcours();
+    case "concours-fiche": return ecranUnConcours(arg);
+    case "concours-nouveau": return formConcours(null);
+    case "concours-modif": return formConcours(arg);
+    case "resultat": return formResultat(arg, null);
+    case "resultat-nouveau": return formResultat(null, arg);
+    case "sante": return ecranSante();
+    case "soin": return formSoin(arg);
+    case "soin-nouveau": return formSoin(null);
+    case "mouvements": return ecranMouvements();
+    case "mouvement": return formMouvement(arg);
+    case "mouvement-nouveau": return formMouvement(null);
+    case "contacts": return ecranContacts();
+    case "contact": return formContact(arg);
+    case "contact-nouveau": return formContact(null);
     default: return ecranPigeons();
   }
 }
@@ -663,4 +696,4 @@ async function demarrer() {
   if (cleSync()) demarrerSync();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
-demarrer();
+window.addEventListener("load", demarrer);
