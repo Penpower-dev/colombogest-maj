@@ -8,23 +8,23 @@
     "en": "Link your phone by typing an 8-character code (handy on iPhone). “Mobile app” window fits small screens."
   },
   "mac_arm64": {
-    "version": "1.19.1",
+    "version": "1.19.2",
     "url": "https://stamduif.com/telecharger-mac",
-    "sha256": "23a889bfadd889b07dbc230309976ccfaa38b4bfe12b47742c405c5e7ca28492",
-    "taille": 280809564,
+    "sha256": "23376935b3acdfed683df174e224a68e4f9ce0ae7b589a616e99af1128e449a1",
+    "taille": 280753464,
     "notes": {
-      "fr": "Visite guidée et tutoriel « Relier mon téléphone » pour l'application mobile.",
-      "en": "Guided tour and “Link my phone” tutorial for the mobile app."
+      "fr": "Reliez votre téléphone en tapant un code de 8 caractères (pratique sur iPhone).",
+      "en": "Link your phone by typing an 8-character code (handy on iPhone)."
     }
   },
   "mac_x86_64": {
-    "version": "1.19.1",
+    "version": "1.19.2",
     "url": "https://stamduif.com/telecharger-mac-intel",
-    "sha256": "991ae8ca275a2029edc79d048b1250a02d3c48e91227cd20f60b34e788cd6940",
-    "taille": 319152099,
+    "sha256": "b00fd48889e1762812ec336cec57061a663f0ee1b915cd513284e57db0311288",
+    "taille": 320113655,
     "notes": {
-      "fr": "Visite guidée et tutoriel « Relier mon téléphone » pour l'application mobile.",
-      "en": "Guided tour and “Link my phone” tutorial for the mobile app."
+      "fr": "Reliez votre téléphone en tapant un code de 8 caractères (pratique sur iPhone).",
+      "en": "Link your phone by typing an 8-character code (handy on iPhone)."
     }
   }
 }

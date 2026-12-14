@@ -1,20 +1,20 @@
 {
- "version": "1.19.1",
- "nom": "StamDuif-Installation-1.19.1-mac.dmg",
- "taille": 280809564,
- "sha256": "23a889bfadd889b07dbc230309976ccfaa38b4bfe12b47742c405c5e7ca28492",
+ "version": "1.19.2",
+ "nom": "StamDuif-Installation-1.19.2-mac.dmg",
+ "taille": 280753464,
+ "sha256": "23376935b3acdfed683df174e224a68e4f9ce0ae7b589a616e99af1128e449a1",
  "parts": [
-  "/dl-mac/1.19.1/part00.bin",
-  "/dl-mac/1.19.1/part01.bin",
-  "/dl-mac/1.19.1/part02.bin",
-  "/dl-mac/1.19.1/part03.bin",
-  "/dl-mac/1.19.1/part04.bin",
-  "/dl-mac/1.19.1/part05.bin",
-  "/dl-mac/1.19.1/part06.bin",
-  "/dl-mac/1.19.1/part07.bin",
-  "/dl-mac/1.19.1/part08.bin",
-  "/dl-mac/1.19.1/part09.bin",
-  "/dl-mac/1.19.1/part10.bin",
-  "/dl-mac/1.19.1/part11.bin"
+  "/dl-mac/1.19.2/part00.bin",
+  "/dl-mac/1.19.2/part01.bin",
+  "/dl-mac/1.19.2/part02.bin",
+  "/dl-mac/1.19.2/part03.bin",
+  "/dl-mac/1.19.2/part04.bin",
+  "/dl-mac/1.19.2/part05.bin",
+  "/dl-mac/1.19.2/part06.bin",
+  "/dl-mac/1.19.2/part07.bin",
+  "/dl-mac/1.19.2/part08.bin",
+  "/dl-mac/1.19.2/part09.bin",
+  "/dl-mac/1.19.2/part10.bin",
+  "/dl-mac/1.19.2/part11.bin"
  ]
 }
