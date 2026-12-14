@@ -408,6 +408,8 @@ async function lireImage(fichier) {
     lecteurOCR.terminate();
     lecteurOCR = null;
     localStorage.setItem("sd_ocr_pret", "1");
+    // scripts du moteur gardés aussi sur le téléphone : le scan marche ensuite sans internet
+    caches.open("stamduif-ocr-1").then((c) => c.addAll(["ocr/moteur.js", "ocr/ort.wasm.min.mjs", "ocr/ort-wasm-simd-threaded.mjs"])).catch(() => {});
     const cases = analyserPedigree(r.lignes, r.largeur, r.hauteur);
     if (!Object.keys(cases).length) {
       montrer("scan_rien", null);
