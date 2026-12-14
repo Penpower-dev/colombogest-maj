@@ -1,11 +1,11 @@
 {
-  "version": "1.19.0",
+  "version": "1.19.1",
   "url": "https://stamduif.com/telecharger",
-  "sha256": "f7f3f5e2c0e4844f341ac36abd8e701a7767b0c73b421f51e85c8cfb203c7ebd",
-  "taille": 117652395,
+  "sha256": "2efcde1f85426987dfc84430269e947613d4f07372a4cd61605be7e2832961c6",
+  "taille": 117660576,
   "notes": {
-    "fr": "Nouvelle application mobile : vos pigeons, pedigrees, couples et carnet de bord sur votre téléphone, synchronisés avec le logiciel (menu « 📱 Application mobile »).",
-    "en": "New mobile app: your pigeons, pedigrees, pairs and logbook on your phone, synced with the software (“📱 Mobile app” menu)."
+    "fr": "Visite guidée et tutoriel « Relier mon téléphone » pour l'application mobile.",
+    "en": "Guided tour and “Link my phone” tutorial for the mobile app."
   },
   "mac_arm64": {
     "version": "1.19.0",
