@@ -1,11 +1,11 @@
 {
-  "version": "1.20.0",
+  "version": "1.20.1",
   "url": "https://stamduif.com/telecharger",
-  "sha256": "5855d103405d2b82f413beae83b1d479d11a49a9f75a0340df44d8dbe8eb907f",
-  "taille": 117668713,
+  "sha256": "4c4ce6e66cae2e7b8c278e5b1139054afe356eba6045d775cd8ba6b45a9a4058",
+  "taille": 117680662,
   "notes": {
-    "fr": "Application mobile : partage des pedigrees (WhatsApp, e-mail…) avec vos coordonnées, jeunes et bagues, concours, santé, ventes et carnet d'adresses.",
-    "en": "Mobile app: share pedigrees (WhatsApp, e-mail…) with your details, youngsters and rings, races, health, sales and address book."
+    "fr": "Le téléphone dessine vos pedigrees exactement comme le logiciel (modèle choisi, logo, filigrane). Scan amélioré.",
+    "en": "The phone draws your pedigrees exactly like the software (chosen template, logo, watermark). Improved scan."
   },
   "mac_arm64": {
     "version": "1.20.0",

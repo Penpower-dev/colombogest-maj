@@ -1,7 +1,7 @@
 // StamDuif mobile : dessin du pedigree (A4 paysage) et partage en PDF ou en image.
 "use strict";
 
-const PED_L = 2339, PED_H = 1654;  // A4 paysage à 200 points par pouce
+const PED_L = 2067, PED_H = 2923;  // A4 portrait à 250 points par pouce (comme le logiciel)
 
 function profil() {
   const p = D.profil && D.profil.get("profil0000");
@@ -33,138 +33,377 @@ function marquesRepetees(ids) {
   return marques;
 }
 
-function couleurSombre(hex) {
-  const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
-  if (!m) return false;
-  const n = parseInt(m[1], 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
-  return 0.299 * r + 0.587 * g + 0.114 * b < 140;
+// ------------------------------------------------------------------ dessin identique au logiciel
+// Port de colombo/pedigree_pdf.py : modèle « classique » (generer) et modèles libres (generer_modele).
+// Coordonnées en points A4 portrait (595 x 842), mesurées depuis le haut, comme sur le PC.
+const PT = PED_L / 595.28;
+const POLICES = { Mono: "PedMono", Sans: "PedSans", SansBold: "PedSansBold", ArialBold: "PedArialBold" };
+let policesPretes = null;
+function chargerPolices() {
+  if (policesPretes) return policesPretes;
+  const f = [["PedMono", "Inconsolata-Regular"], ["PedSans", "DejaVuSans"], ["PedSansBold", "DejaVuSans-Bold"], ["PedArialBold", "LiberationSans-Bold"]];
+  policesPretes = Promise.all(f.map(([n, fichier]) => {
+    const ff = new FontFace(n, `url(polices/${fichier}.woff2)`);
+    return ff.load().then((x) => document.fonts.add(x)).catch(() => null);
+  }));
+  return policesPretes;
 }
-
-function coupeLignes(ctx, texte, largeur) {
-  const res = [];
-  for (const brut of String(texte || "").split("\n")) {
-    let ligne = "";
-    for (const mot of brut.split(/\s+/)) {
-      if (!mot) continue;
-      const essai = ligne ? ligne + " " + mot : mot;
-      if (ctx.measureText(essai).width <= largeur || !ligne) ligne = essai;
-      else { res.push(ligne); ligne = mot; }
-    }
-    res.push(ligne);
+function rgb(c) { return /^#?[0-9a-f]{6}$/i.test(c || "") ? "#" + String(c).replace("#", "") : null; }
+function clair(hex) { const n = parseInt(hex.slice(1), 16); return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) >= 127.5; }
+function assombrir(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  return "#" + [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v * f).toString(16).padStart(2, "0")).join("");
+}
+function chargerImage(src) {
+  return new Promise((ok) => { if (!src) return ok(null); const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+}
+// textwrap.wrap de Python (coupure aux espaces, mots trop longs coupés, traits d'union entre lettres)
+const RE_TIRET = (() => { try { return new RegExp("(?<=[A-Za-zÀ-ÿ]-)(?=[A-Za-zÀ-ÿ])"); } catch (e) { return null; } })();
+function envelopper(texte, largeur) {
+  const morceaux = [];
+  for (const m of String(texte).split(/(\s+)/)) {
+    if (!m) continue;
+    if (/^\s/.test(m) || !RE_TIRET) morceaux.push(m); else morceaux.push(...m.split(RE_TIRET));
   }
-  return res;
+  const ch = morceaux.reverse(), lignes = [];
+  while (ch.length) {
+    let cur = [], n = 0;
+    if (lignes.length && ch[ch.length - 1].trim() === "") ch.pop();
+    while (ch.length) {
+      const l = ch[ch.length - 1].length;
+      if (n + l <= largeur) { cur.push(ch.pop()); n += l; } else break;
+    }
+    if (ch.length && ch[ch.length - 1].length > largeur) {
+      const reste = Math.max(1, largeur - n);
+      const c = ch.pop();
+      cur.push(c.slice(0, reste)); n += reste;
+      ch.push(c.slice(reste));
+    }
+    if (cur.length && cur[cur.length - 1].trim() === "") { n -= cur[cur.length - 1].length; cur.pop(); }
+    if (cur.length) lignes.push(cur.join(""));
+  }
+  return lignes;
+}
+function decouper(texte, largeur) {
+  let l = [];
+  for (const ligne of String(texte || "").split("\n")) { const w = envelopper(ligne, Math.max(largeur, 4)); l = l.concat(w.length ? w : [""]); }
+  while (l.length && !l[l.length - 1].trim()) l.pop();
+  return l;
 }
 
-let IMG_FILIGRANE = null;
-function chargerFiligrane() {
-  if (IMG_FILIGRANE) return Promise.resolve(IMG_FILIGRANE);
-  return new Promise((ok) => {
-    const i = new Image();
-    i.onload = () => { IMG_FILIGRANE = i; ok(i); };
-    i.onerror = () => ok(null);
-    i.src = "filigrane.png";
-  });
+class PagePed {
+  constructor(ctx, ajuster = true) { this.x = ctx; this.ajuster = ajuster; this.encre = "#000"; }
+  largeur(s, police, taille) { this.x.font = `${taille}px ${POLICES[police]}`; return this.x.measureText(s).width; }
+  texte(x, y, s, police, taille, espace = 0) {
+    const c = this.x;
+    c.fillStyle = this.encre;
+    c.font = `${taille}px ${POLICES[police]}`;
+    if (espace && "letterSpacing" in c) c.letterSpacing = espace + "px";
+    c.fillText(s, x, y);
+    if (espace && "letterSpacing" in c) c.letterSpacing = "0px";
+  }
+  symbole(sexe, ox, oy, e = 1) {
+    const sym = PED_SYMBOLES[sexe === "F" ? "female" : "male"], c = this.x;
+    c.beginPath();
+    for (const sub of sym.subpaths) {
+      for (const [op, p] of sub) {
+        if (op === "m") c.moveTo(ox + p[0] * e, oy + p[1] * e);
+        else if (op === "l") c.lineTo(ox + p[0] * e, oy + p[1] * e);
+        else c.bezierCurveTo(ox + p[0] * e, oy + p[1] * e, ox + p[2] * e, oy + p[3] * e, ox + p[4] * e, oy + p[5] * e);
+      }
+      c.closePath();
+    }
+    c.fillStyle = this.encre;
+    c.fill("nonzero");
+  }
+  arrondi(x, y, w, h, r) {
+    const c = this.x;
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    c.beginPath();
+    c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.arcTo(x + w, y, x + w, y + r, r);
+    c.lineTo(x + w, y + h - r); c.arcTo(x + w, y + h, x + w - r, y + h, r);
+    c.lineTo(x + r, y + h); c.arcTo(x, y + h, x, y + h - r, r);
+    c.lineTo(x, y + r); c.arcTo(x, y, x + r, y, r); c.closePath();
+  }
+  rogner(x, y, w, h) { const c = this.x; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); }
+  image(img, x, y, w, h, cadre = false) {
+    if (!img) return false;
+    const e = Math.min(w / img.width, h / img.height), dw = img.width * e, dh = img.height * e;
+    const dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
+    this.x.drawImage(img, dx, dy, dw, dh);
+    if (cadre) { this.x.strokeStyle = "#666"; this.x.lineWidth = 0.8; this.x.strokeRect(dx, dy, dw, dh); }
+    return true;
+  }
+  // ---- modèle classique
+  caseClassique(x, y, w, h, pig, dxSym = 0, dxNom = 5, dxTxt = 3, dyTxt = 34, trait = true) {
+    const c = this.x, vedette = !!(pig && pig.vedette);
+    const fond = rgb(pig && pig.couleur) || (vedette ? "#e6e6e6" : "#ffffff");
+    const sombre = !clair(fond), encre = sombre ? "#ffffff" : "#000000";
+    c.fillStyle = fond; c.strokeStyle = "#666666"; c.lineWidth = 1;
+    this.arrondi(x + 0.5, y + 0.5, w - 1, h - 1, 2.5); c.fill(); c.stroke();
+    c.fillStyle = vedette && !sombre ? "#000000" : sombre ? encre : "#666666";
+    if (trait) c.fillRect(x + 1, y + 25, w - 2, 1);
+    if (!pig) return;
+    this.encre = encre;
+    this.rogner(x + 1, y + 1, w - 2, h - 2);
+    if (pig.sexe === "M" || pig.sexe === "F") this.symbole(pig.sexe, x + dxSym, y);
+    this.texte(x + 5, y + 11, pig.bague || "", "ArialBold", 9);
+    const nom = pig.nom || "";
+    this.texte(x + dxNom, y + 22, nom, "Mono", 8);
+    this.texte(x + dxNom - 0.5, y + 22, nom, "Mono", 8);
+    let lignes = [], debut = 0, pas = 0, taille = 8;
+    for (taille of [8, 7.5, 7, 6.5, 6, 5.5, 5]) {
+      lignes = decouper(pig.texte || "", Math.max(Math.floor((w - 6) / (taille / 2)), 8));
+      debut = dyTxt - (8 - taille); pas = taille * 1.125;
+      if (!this.ajuster || debut + (lignes.length - 1) * pas + 2 <= h - 1) break;
+    }
+    let yy = y + debut;
+    for (const m of lignes) { if (yy > y + h + pas) break; this.texte(x + dxTxt, yy, m, "Mono", taille); yy += pas; }
+    this.x.restore();
+    this.encre = "#000";
+    if (vedette) { c.strokeStyle = "#000"; c.lineWidth = 2; this.arrondi(x + 1, y + 1, w - 2, h - 2, 2); c.stroke(); }
+  }
+  entete(pig, largeurMax) {
+    const bague = (pig.bague || "") + " ";
+    let t1 = 22, t2 = 18;
+    if (largeurMax) {
+      const tw = this.largeur(bague, "SansBold", 22) + 18;
+      if (tw > largeurMax) t1 = 22 * largeurMax / tw;
+      const tn = this.largeur(pig.nom || "", "SansBold", 18);
+      if (tn > largeurMax) t2 = 18 * largeurMax / tn;
+    }
+    this.texte(36, 52, bague, "SansBold", t1);
+    if (pig.sexe === "M" || pig.sexe === "F") {
+      const tw = this.largeur(bague, "SansBold", t1), e = 1.375 * t1 / 22;
+      this.symbole(pig.sexe, 36 + tw + 2.64 * t1 / 22 - 114 * e, 52 - 8.258 * t1 / 22 - 12 * e, e);
+    }
+    this.texte(36, 76, pig.nom || "", "SansBold", t2);
+  }
+  coordonnees(coord) {
+    const lignes = coord.lignes || [];
+    let y = 683 - 13 * (lignes.length - 1);
+    if (coord.titre) this.texte(36, y - 15, coord.titre, "ArialBold", 11);
+    for (const l of lignes) { this.texte(36, y, l, "Mono", 10, 0.375); y += 13; }
+  }
+  filigrane(img) {
+    if (!img) return;
+    let w = 420, h = w * img.height / img.width;
+    if (h > 600) { h = 600; w = 600 * img.width / img.height; }
+    this.x.drawImage(img, (28 + 566) / 2 - w / 2, (28 + 670) / 2 - h / 2, w, h);
+  }
+  logo(img, coord, xMax) {
+    if (!img) return;
+    const lignes = coord.lignes || [];
+    const hautBloc = 683 - 13 * (lignes.length - 1) - (coord.titre ? 15 : 0);
+    const bas = hautBloc - 14, dh = Math.min(bas - 458, 110), dw = xMax - 6 - 36;
+    if (dh < 20 || dw < 20) return;
+    const e = Math.min(dw / img.width, dh / img.height);
+    this.x.drawImage(img, 36, bas - img.height * e, img.width * e, img.height * e);
+  }
+  pied(s) { this.texte(566 - this.largeur(s, "Sans", 8), 683, s, "Sans", 8); }
+  // ---- modèles libres
+  caseLibre(x, y, w, h, pig, st, cle) {
+    const c = this.x, vedette = !!(pig && pig.vedette);
+    let fond = rgb(pig && pig.couleur);
+    if (!fond) {
+      if (st.branches && cle !== "sujet") fond = chemin(cle)[0] === "p" ? "#e8f0fb" : "#fbebf2";
+      else fond = rgb(st.fond) || "#ffffff";
+      if (vedette) fond = assombrir(fond, 0.9);
+    }
+    const sombre = !clair(fond), encre = sombre ? "#ffffff" : "#000000";
+    const r = parseFloat(st.rayon != null ? st.rayon : 2.5), bord = rgb(st.bord) || "#666666";
+    if (st.ombre) { c.fillStyle = "#b8b8b8"; this.arrondi(x + 2.5, y + 2.5, w, h, r); c.fill(); }
+    c.fillStyle = fond; c.strokeStyle = bord; c.lineWidth = 0.9;
+    this.arrondi(x + 0.5, y + 0.5, w - 1, h - 1, r); c.fill(); c.stroke();
+    const petit = h < 30, ht = petit ? 7 : Math.min(9, Math.max(7, h / 6)), haut = petit ? ht + 3 : ht + 15;
+    const bandeau = rgb(st.bandeau);
+    if (bandeau && !petit && !(pig && pig.couleur)) { c.fillStyle = bandeau; c.fillRect(x + 1, y + 1, w - 2, Math.min(haut, h - 1) - 1); }
+    if (!petit && h > haut + 4) { c.fillStyle = vedette ? "#000" : bord; c.fillRect(x + 1, y + haut - 0.8, w - 2, 0.8); }
+    if (pig) {
+      this.rogner(x + 1, y + 1, w - 2, h - 2);
+      this.encre = encre;
+      const e = petit ? Math.min(1, Math.max(0.55, h / 34)) : 1;
+      if (pig.sexe === "M" || pig.sexe === "F") this.symbole(pig.sexe, x + w - 3 - 126 * e, y + (petit ? 0 : 0.5) - 2 * e, e);
+      this.encre = sombre ? encre : (rgb(st.bague) || "#000000");
+      const bague = pig.bague || "";
+      let tb = ht;
+      while (tb > 5 && this.largeur(bague, "ArialBold", tb) > w - 8 - 14 * e) tb -= 0.5;
+      this.texte(x + 4, y + tb + 2, bague, "ArialBold", tb);
+      this.encre = encre;
+      const nom = pig.nom || "";
+      if (petit) {
+        if (h >= 17) { const tn = Math.min(6.5, h / 3); this.texte(x + 4, y + tb + 3 + tn, nom, "Mono", tn); this.texte(x + 3.6, y + tb + 3 + tn, nom, "Mono", tn); }
+      } else {
+        this.texte(x + 4, y + ht + 12, nom, "Mono", ht - 1);
+        this.texte(x + 3.5, y + ht + 12, nom, "Mono", ht - 1);
+        const base = parseFloat(st.taille || 8);
+        const tailles = [base, base - 0.5, base - 1, base - 1.5, base - 2, base - 2.5, 5.5, 5].filter((t) => t >= 5);
+        let lignes = [], pas = 0, debut = 0, taille = 5;
+        for (taille of (tailles.length ? tailles : [5])) {
+          lignes = decouper(pig.texte || "", Math.floor((w - 6) / (taille / 2)));
+          pas = taille * 1.125; debut = haut + taille + 1;
+          if (debut + (lignes.length - 1) * pas + 2 <= h - 1) break;
+        }
+        let yy = y + debut;
+        for (const m of lignes) { if (yy > y + h + pas) break; this.texte(x + 3, yy, m, "Mono", taille); yy += pas; }
+      }
+      c.restore();
+      this.encre = "#000";
+    }
+    if (vedette) { c.strokeStyle = "#000"; c.lineWidth = 1.8; this.arrondi(x + 1, y + 1, w - 2, h - 2, r); c.stroke(); }
+  }
+  liaisons(cases, couleur) {
+    const c = this.x;
+    c.strokeStyle = rgb(couleur) || "#666666"; c.lineWidth = 0.8;
+    for (const [k, [x, y, w, h]] of Object.entries(cases)) {
+      const ch = chemin(k), pa = cases[cle(ch + "p")], pb = cases[cle(ch + "m")];
+      if (!pa || !pb) continue;
+      const x0 = x + w, y0 = y + h / 2, xp = Math.min(pa[0], pb[0]), xm = x0 + (xp - x0) / 2;
+      const ya = pa[1] + pa[3] / 2, yb = pb[1] + pb[3] / 2;
+      c.beginPath();
+      c.moveTo(x0, y0); c.lineTo(xm, y0); c.moveTo(xm, ya); c.lineTo(xm, yb);
+      c.moveTo(xm, ya); c.lineTo(pa[0], ya); c.moveTo(xm, yb); c.lineTo(pb[0], yb);
+      c.stroke();
+    }
+  }
+  enteteLibre(x, y, pig, largeurMax) {
+    const bague = (pig.bague || "") + " ";
+    let t1 = 22;
+    const tw = this.largeur(bague, "SansBold", t1) + 18;
+    if (tw > largeurMax) t1 = Math.max(10, 22 * largeurMax / tw);
+    const tn = this.largeur(pig.nom || "", "SansBold", 18);
+    const t2 = tn ? Math.max(9, 18 * Math.min(1, largeurMax / tn)) : 18;
+    this.texte(x, y, bague, "SansBold", t1);
+    if (pig.sexe === "M" || pig.sexe === "F") {
+      const w2 = this.largeur(bague, "SansBold", t1), e = 1.375 * t1 / 22;
+      this.symbole(pig.sexe, x + w2 + 2.64 * t1 / 22 - 114 * e, y - 8.258 * t1 / 22 - 12 * e, e);
+    }
+    this.texte(x, y + 24 * t1 / 22, pig.nom || "", "SansBold", t2);
+  }
+  coordLibre(x, y, coord) {
+    if (coord.titre) { this.texte(x, y, coord.titre, "ArialBold", 11); y += 15; }
+    for (const l of coord.lignes || []) { this.texte(x, y, l, "Mono", 10, 0.375); y += 13; }
+  }
+  texteLibre(t) {
+    const taille = parseFloat(t.taille || 12);
+    this.encre = rgb(t.couleur) || "#000000";
+    let y = parseFloat(t.y || 0);
+    for (const l of String(t.texte || "").split("\n")) { this.texte(parseFloat(t.x || 0), y + taille, l, t.gras ? "SansBold" : "Sans", taille); y += taille * 1.25; }
+    this.encre = "#000";
+  }
 }
 
-async function dessinerPedigree(u, gens) {
+function cle(ch) { return { "": "sujet", p: "pere", m: "mere" }[ch] != null ? { "": "sujet", p: "pere", m: "mere" }[ch] : ch; }
+function chemin(k) { return { sujet: "", pere: "p", mere: "m" }[k] != null ? { sujet: "", pere: "p", mere: "m" }[k] : k; }
+function estCase(k) { return k === "sujet" || k === "pere" || k === "mere" || /^[pm]{2,}$/.test(k); }
+function repetes(donnees) {
+  // pigeons (même bague) et couples (même père + même mère) présents plusieurs fois
+  const marque = new Set(), vus = {}, couples = {};
+  for (const [k, p] of Object.entries(donnees)) {
+    if (!estCase(k) || k === "sujet" || !p) continue;
+    const b = (p.bague || "").replace(/ /g, "").toUpperCase();
+    if (b && !/^[.\-_]+$/.test(b)) (vus[b] = vus[b] || []).push(k);
+  }
+  for (const k of Object.keys(donnees).filter(estCase)) {
+    const a = cle(chemin(k) + "p"), b = cle(chemin(k) + "m");
+    const pa = donnees[a], pb = donnees[b];
+    const c = [(pa && pa.bague || "").trim().toUpperCase(), (pb && pb.bague || "").trim().toUpperCase()];
+    if (c[0] && c[1]) (couples[c.join("|")] = couples[c.join("|")] || []).push(a, b);
+  }
+  Object.values(vus).forEach((l) => { if (l.length > 1) l.forEach((k) => marque.add(k)); });
+  Object.values(couples).forEach((l) => { if (l.length > 2) l.forEach((k) => marque.add(k)); });
+  return marque;
+}
+
+// données au format du logiciel (arbre.construire) pour n générations
+function donneesArbre(u, gens) {
+  const d = {};
+  const ids = { sujet: u };
+  const chemins = [""];
+  let niveau = [""];
+  for (let g = 1; g < gens; g++) { niveau = niveau.flatMap((c) => [c + "p", c + "m"]); chemins.push(...niveau); }
+  for (const c of chemins.slice(1)) {
+    const parent = ids[cle(c.slice(0, -1))], f = parent && D.pigeons.get(parent);
+    ids[cle(c)] = f ? (c.slice(-1) === "p" ? f.d.pere_id : f.d.mere_id) || null : null;
+  }
+  for (const [k, id] of Object.entries(ids)) {
+    const f = id && D.pigeons.get(id);
+    d[k] = f ? { bague: f.d.bague || "", nom: f.d.nom || "", sexe: f.d.sexe || null, texte: f.d.texte_pedigree || "",
+      vedette: !!f.d.vedette, couleur: f.d.couleur_case || "" } : null;
+  }
+  return d;
+}
+function cinquiemeConnue(u) { return idsArbre(u, 5).slice(15).some(Boolean); }
+
+// Modèle à utiliser : celui choisi dans le logiciel (envoyé avec le profil), sinon le classique
+function modelePedigree(gens) {
+  const p = profil() || {}, ms = p.modeles || {};
+  const cles_ = Object.keys(ms);
+  if (!cles_.length) return { id: "classique", generations: gens };
+  if (ms[String(gens)] && (ms[String(gens)].id === "classique" || ms[String(gens)].id === "arbre")) return ms[String(gens)];
+  return ms[cles_[0]];
+}
+function generationsModele(m) { return m && m.id !== "classique" && m.id !== "arbre" ? m.generations : null; }
+
+async function dessinerPedigree(u, gensVoulues) {
+  await chargerPolices();
+  const prof = profil() || {};
+  let m = modelePedigree(gensVoulues);
+  let gens = generationsModele(m) || gensVoulues;
+  if (!generationsModele(m)) {
+    if (gens === 5 && !cinquiemeConnue(u)) gens = 4;  // 5e génération inconnue : 4 colonnes
+    m = modelePedigree(gens);
+  }
+  const donnees = donneesArbre(u, gens);
+  for (const k of repetes(donnees)) donnees[k] = Object.assign({}, donnees[k], { vedette: true });
+  const coord = { titre: prof.titre || "", lignes: prof.lignes || [] };
+  let pied = prof.pied || "";
+  if (prof.etat !== "licence") pied = (pied ? pied + "   —   " : "") + t("version_essai");
+  const imgFili = prof.filigrane === false ? null : await chargerImage(imageProfil("profilfili") || "filigrane.png");
+  const imgLogo = await chargerImage(imageProfil("profillogo"));
+
   const c = document.createElement("canvas");
   c.width = PED_L; c.height = PED_H;
   const x = c.getContext("2d");
   x.fillStyle = "#fff"; x.fillRect(0, 0, PED_L, PED_H);
-  const prof = profil() || {};
-  if (prof.filigrane !== false) {
-    const f = await chargerFiligrane();
-    if (f) {
-      x.globalAlpha = 0.1;
-      const h = PED_H * 0.62, l = f.width * h / f.height;
-      x.drawImage(f, (PED_L - l) / 2 + PED_L * 0.08, (PED_H - h) / 2, l, h);
-      x.globalAlpha = 1;
+  x.setTransform(PT, 0, 0, PT, 0, 0);
+  x.textBaseline = "alphabetic";
+  const pg = new PagePed(x);
+  if (!m || m.id === "classique") {
+    const cinq = gens === 5;
+    const cases = cinq ? PED_CASES5 : PED_CASES, decal = cinq ? PED_DECAL5 : PED_DECAL;
+    for (const [k, [cx, cy, cw, ch]] of Object.entries(cases)) pg.caseClassique(cx, cy, cw, ch, donnees[k], ...decal[k]);
+    pg.entete(donnees.sujet || {}, cinq ? 243 - 36 - 6 : null);
+    pg.coordonnees(coord);
+    pg.logo(imgLogo, coord, cases.mere[0]);
+    pg.filigrane(imgFili);
+    if (pied) pg.pied(pied);
+  } else {
+    const st = m.style || {};
+    const cases = Object.fromEntries(Object.entries(m.cases || {}).filter(([, v]) => v));
+    if (m.filigrane && imgFili) pg.image(imgFili, ...m.filigrane);
+    if (st.liaisons) pg.liaisons(cases, st.bord);
+    for (const [k, [cx, cy, cw, ch]] of Object.entries(cases)) pg.caseLibre(cx, cy, cw, ch, donnees[k], st, k);
+    const sujet = donnees.sujet || {};
+    if (m.entete) {
+      const [ex, ey] = m.entete;
+      const hautes = Object.values(cases).filter((v) => v[1] < ey + 30 && v[0] > ex);
+      const lim = (hautes.length ? Math.min(...hautes.map((v) => v[0])) : 595.28 - 28) - ex - 6;
+      pg.enteteLibre(ex, ey, sujet, Math.max(lim, 80));
     }
+    if (m.logo && imgLogo) pg.image(imgLogo, ...m.logo);
+    if (m.coord) pg.coordLibre(m.coord[0], m.coord[1], coord);
+    for (const tx of m.textes || []) pg.texteLibre(tx);
+    if (m.pied && pied) { const [xr, py] = m.pied; pg.texte(xr - pg.largeur(pied, "Sans", 8), py, pied, "Sans", 8); }
   }
-  const ids = idsArbre(u, gens);
-  const marques = marquesRepetees(ids);
-  const M = 60, haut = 70, bas = 70;
-  const largeurs = gens === 5 ? [0.2, 0.2, 0.2, 0.2, 0.2] : [0.25, 0.25, 0.25, 0.25];
-  const zoneL = PED_L - 2 * M, gap = 26;
-  const colX = []; let cx = M;
-  largeurs.forEach((w) => { colX.push(cx); cx += w * zoneL; });
-  const colW = largeurs.map((w) => w * zoneL - gap);
-  const zoneH = PED_H - haut - bas;
-  const police = (taille, gras) => `${gras ? "700" : "400"} ${taille}px Helvetica, Arial, sans-serif`;
-  const boites = [];
-  for (let g = 0; g < gens; g++) {
-    const n = Math.pow(2, g), debut = n - 1;
-    const pas = zoneH / n;
-    for (let k = 0; k < n; k++) {
-      const i = debut + k;
-      let hBoite = pas - (g >= 3 ? 10 : 18), y = haut + k * pas + (pas - hBoite) / 2;
-      if (g === 0) { hBoite = zoneH * 0.42; y = haut + zoneH * 0.12; }
-      boites[i] = { x: colX[g], y, l: colW[g], h: hBoite, g };
-    }
-  }
-  // traits entre les générations
-  x.strokeStyle = "#555"; x.lineWidth = 2;
-  for (let i = 0; 2 * i + 2 < boites.length; i++) {
-    const a = boites[i], p = boites[2 * i + 1], m = boites[2 * i + 2];
-    const xa = a.x + a.l, xm = p.x - gap / 2, ya = a.y + a.h / 2;
-    x.beginPath(); x.moveTo(xa, ya); x.lineTo(xm, ya);
-    x.moveTo(xm, p.y + p.h / 2); x.lineTo(xm, m.y + m.h / 2);
-    x.moveTo(xm, p.y + p.h / 2); x.lineTo(p.x, p.y + p.h / 2);
-    x.moveTo(xm, m.y + m.h / 2); x.lineTo(m.x, m.y + m.h / 2);
-    x.stroke();
-  }
-  boites.forEach((b, i) => {
-    const f = ids[i] && D.pigeons.get(ids[i]);
-    const vedette = !!(f && (f.d.vedette || marques.has(i)));
-    const fond = (f && /^#[0-9a-f]{6}$/i.test(f.d.couleur_case || "")) ? f.d.couleur_case : vedette ? "#e6e6e6" : "#ffffff";
-    const sombre = couleurSombre(fond);
-    x.fillStyle = fond; x.fillRect(b.x, b.y, b.l, b.h);
-    x.strokeStyle = vedette ? "#000" : "#9a9a9a"; x.lineWidth = vedette ? 6 : 2;
-    x.strokeRect(b.x, b.y, b.l, b.h);
-    if (!f) return;
-    const encre = sombre ? "#fff" : "#111";
-    const t1 = b.g === 0 ? 40 : b.g === 1 ? 32 : b.g === 2 ? 27 : b.g === 3 ? 22 : 17;
-    const pad = b.g >= 4 ? 6 : 12;
-    x.save(); x.beginPath(); x.rect(b.x + 2, b.y + 2, b.l - 4, b.h - 4); x.clip();
-    let y = b.y + pad + t1;
-    x.fillStyle = encre; x.font = police(t1, true);
-    const sexe = f.d.sexe === "M" ? " ♂" : f.d.sexe === "F" ? " ♀" : "";
-    x.fillText((f.d.bague || "?") + sexe, b.x + pad, y);
-    const t2 = Math.round(t1 * 0.82);
-    if (f.d.nom) { y += t2 * 1.25; x.font = police(t2, true); x.fillStyle = sombre ? "#fff" : "#16294a"; x.fillText(f.d.nom, b.x + pad, y); }
-    x.font = police(t2, false); x.fillStyle = sombre ? "#eee" : "#444";
-    if (f.d.couleur && b.g < 4) { y += t2 * 1.25; x.fillText(f.d.couleur, b.x + pad, y); }
-    const t3 = Math.max(14, Math.round(t1 * 0.7));
-    x.font = police(t3, false); x.fillStyle = encre;
-    const lignes = coupeLignes(x, f.d.texte_pedigree || "", b.l - 2 * pad);
-    for (const l of lignes) {
-      y += t3 * 1.22;
-      if (y > b.y + b.h - 4) break;
-      x.fillText(l, b.x + pad, y);
-    }
-    x.restore();
-  });
-  // en-tête
-  x.fillStyle = "#0b1830"; x.font = police(40, true);
-  x.fillText("PEDIGREE", M, 52);
-  // coordonnées de l'éleveur sous le sujet
-  const s = boites[0];
-  let y = s.y + s.h + 70;
-  if (prof.titre) { x.font = police(34, true); x.fillStyle = "#111"; x.fillText(prof.titre, s.x, y); y += 44; }
-  x.font = police(26, false); x.fillStyle = "#333";
-  for (const l of prof.lignes || []) { x.fillText(l, s.x, y); y += 34; if (y > PED_H - bas - 10) break; }
-  // pied de page
-  let pied = prof.pied || "";
-  if (prof.etat !== "licence") pied = (pied ? pied + "   —   " : "") + t("version_essai");
-  x.font = police(20, false); x.fillStyle = "#666";
-  x.fillText(pied, M, PED_H - 28);
-  x.textAlign = "right"; x.fillText("StamDuif", PED_L - M, PED_H - 28); x.textAlign = "left";
+  x.setTransform(1, 0, 0, 1, 0, 0);
   return c;
 }
+function imageProfil(u) { const f = D.profil && D.profil.get(u); return f && f.d && f.d.donnee ? f.d.donnee : ""; }
 
-// PDF minimal : une page A4 paysage contenant l'image JPEG du pedigree
+// PDF minimal : une page A4 portrait contenant l'image JPEG du pedigree
 function pdfDepuisJpeg(octets, l, h) {
-  const W = 841.89, H = 595.28;
+  const W = 595.28, H = 841.89;
   const enc = new TextEncoder();
   const morceaux = [], decalages = [];
   let taille = 0;
@@ -205,11 +444,12 @@ async function fichierPedigree(u, gens, format) {
 function ecranPartage(u) {
   const p = D.pigeons.get(u);
   if (!p) { location.hash = "#/pigeons"; return; }
-  const g5 = idsArbre(u, 5).slice(15).some(Boolean);
+  const g5 = cinquiemeConnue(u) && (profil() || {}).generations !== 4;
+  const fixe = generationsModele(modelePedigree(5));
   vue().innerHTML = titre(`${t("partager")} · ${esc(p.d.bague)}`, true) + `
     <div class="carte"><canvas id="apercu" class="apercu"></canvas></div>
     <form id="f" class="form">
-      ${champ(t("generations_n"), selection("gens", [["4", "4"], ["5", "5"]], g5 ? "5" : "4"))}
+      <div ${fixe ? "hidden" : ""}>${champ(t("generations_n"), selection("gens", [["4", "4"], ["5", "5"]], g5 ? "5" : "4"))}</div>
       ${champ(t("format"), selection("format", [["pdf", "PDF"], ["image", t("image")]], "pdf"))}
       <div class="actions"><button class="bouton" type="submit">📤 ${t("partager")}</button>
       <button class="bouton second" type="button" id="dl">⬇️ ${t("telecharger")}</button></div>
