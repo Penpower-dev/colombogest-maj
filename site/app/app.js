@@ -310,7 +310,7 @@ function ecranPigeon(u) {
       <div class="kv"><span>${t("pere")}</span><b>${lienPigeon(d.pere_id)}</b></div>
       <div class="kv"><span>${t("mere")}</span><b>${lienPigeon(d.mere_id)}</b></div></div>
     <div class="actions"><a class="bouton" href="#/pedigree/${u}">🌳 ${t("pedigree")}</a><a class="bouton" href="#/partage/${u}">📤 ${t("partager")}</a></div>
-    <div class="actions"><a class="bouton second" href="#/pigeon-modif/${u}">✏️ ${t("modifier")}</a><a class="bouton second" href="#/soin-nouveau?pigeon=${u}">💉 ${t("sante")}</a><a class="bouton second" href="#/mouvement-nouveau?pigeon=${u}">🤝 ${t("vente")}</a></div>
+    <div class="actions trois"><a class="bouton second" href="#/pigeon-modif/${u}">✏️ ${t("modifier")}</a><a class="bouton second" href="#/soin-nouveau?pigeon=${u}">💉 ${t("sante")}</a><a class="bouton second" href="#/mouvement-nouveau?pigeon=${u}">🤝 ${t("vente")}</a></div>
     ${d.texte_pedigree ? `<h2>${t("texte_pedigree")}</h2><div class="carte pre">${esc(d.texte_pedigree)}</div>` : ""}
     ${d.notes ? `<h2>${t("notes")}</h2><div class="carte pre">${esc(d.notes)}</div>` : ""}
     ${enfants.length ? `<h2>${t("enfants")} (${enfants.length})</h2><div class="liste">${enfants.map((e) => `<a class="ligne" href="#/pigeon/${e.u}">${sexeIcone(e.d.sexe)}<span class="txt">${nomPigeon(e)}</span><span class="chev">›</span></a>`).join("")}</div>` : ""}

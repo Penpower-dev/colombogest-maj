@@ -1,0 +1,6 @@
+Composants du moteur de lecture (scan) de l'application mobile StamDuif
+
+- onnxruntime-web 1.31.1 (ort.wasm.min.mjs, ort-wasm-simd-threaded.mjs, ort-wasm-simd-threaded.wasm)
+  Copyright (c) Microsoft Corporation. Licence MIT.
+- Modèles PP-OCRv6 (det.onnx, rec.onnx, cles.txt) : PaddleOCR, Copyright (c) PaddlePaddle Authors.
+  Licence Apache 2.0. Conversion ONNX : RapidOCR (Apache 2.0).

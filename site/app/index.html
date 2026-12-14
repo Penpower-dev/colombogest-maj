@@ -99,6 +99,20 @@ details.carte .form{margin-top:10px}
 .apercu{width:100%;height:auto;display:block;border:1px solid var(--ligne)}
 .puces{display:flex;flex-wrap:wrap;gap:6px}
 .puce{background:#eef3fb;color:var(--navy2);border-radius:8px;padding:4px 8px;font-size:13px;font-weight:600}
+.jauge{height:10px;background:#eee8dc;border-radius:6px;overflow:hidden;margin-top:8px}
+.jauge div{height:100%;width:0;background:var(--bleu);transition:width .3s}
+.casescan.vide{opacity:.85}
+#vue>.carte,#vue>details.carte{margin-bottom:12px}
+.actions.trois .bouton{font-size:14px;padding:10px 6px;gap:4px}
+img.apercu.scan{max-height:48vh;object-fit:contain;background:#fff}
+details.casescan>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer}
+details.casescan>summary::-webkit-details-marker{display:none}
+details.casescan>summary .txt{flex:1;min-width:0}
+details.casescan>summary small{display:block;color:var(--gris);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+details.casescan>summary b{color:var(--navy)}
+details.casescan>summary .nom{color:var(--gris);font-weight:400}
+details.casescan[open]>summary{margin-bottom:10px}
+details.casescan .champ{margin-top:8px}
 </style>
 </head>
 <body>
