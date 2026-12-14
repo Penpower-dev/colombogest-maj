@@ -1,20 +1,20 @@
 {
- "version": "1.19.2",
- "nom": "StamDuif-Installation-1.19.2-mac.dmg",
- "taille": 280753464,
- "sha256": "23376935b3acdfed683df174e224a68e4f9ce0ae7b589a616e99af1128e449a1",
+ "version": "1.20.0",
+ "nom": "StamDuif-Installation-1.20.0-mac.dmg",
+ "taille": 280264908,
+ "sha256": "5dde315308a30fd900577390e9518fa5464187f4d1f1e9b38779cb9bb794c564",
  "parts": [
-  "/dl-mac/1.19.2/part00.bin",
-  "/dl-mac/1.19.2/part01.bin",
-  "/dl-mac/1.19.2/part02.bin",
-  "/dl-mac/1.19.2/part03.bin",
-  "/dl-mac/1.19.2/part04.bin",
-  "/dl-mac/1.19.2/part05.bin",
-  "/dl-mac/1.19.2/part06.bin",
-  "/dl-mac/1.19.2/part07.bin",
-  "/dl-mac/1.19.2/part08.bin",
-  "/dl-mac/1.19.2/part09.bin",
-  "/dl-mac/1.19.2/part10.bin",
-  "/dl-mac/1.19.2/part11.bin"
+  "/dl-mac/1.20.0/part00.bin",
+  "/dl-mac/1.20.0/part01.bin",
+  "/dl-mac/1.20.0/part02.bin",
+  "/dl-mac/1.20.0/part03.bin",
+  "/dl-mac/1.20.0/part04.bin",
+  "/dl-mac/1.20.0/part05.bin",
+  "/dl-mac/1.20.0/part06.bin",
+  "/dl-mac/1.20.0/part07.bin",
+  "/dl-mac/1.20.0/part08.bin",
+  "/dl-mac/1.20.0/part09.bin",
+  "/dl-mac/1.20.0/part10.bin",
+  "/dl-mac/1.20.0/part11.bin"
  ]
 }
