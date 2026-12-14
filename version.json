@@ -8,23 +8,23 @@
     "en": "Guided tour and “Link my phone” tutorial for the mobile app."
   },
   "mac_arm64": {
-    "version": "1.19.0",
+    "version": "1.19.1",
     "url": "https://stamduif.com/telecharger-mac",
-    "sha256": "8c6255eeb5a028ebc2e78232f4b0c138e197fe62231850e47349c2653eb35c35",
-    "taille": 281633030,
+    "sha256": "23a889bfadd889b07dbc230309976ccfaa38b4bfe12b47742c405c5e7ca28492",
+    "taille": 280809564,
     "notes": {
-      "fr": "Nouvelle application mobile : vos pigeons, pedigrees, couples et carnet de bord sur votre téléphone, synchronisés avec le logiciel (menu « 📱 Application mobile »).",
-      "en": "New mobile app: your pigeons, pedigrees, pairs and logbook on your phone, synced with the software (“📱 Mobile app” menu)."
+      "fr": "Visite guidée et tutoriel « Relier mon téléphone » pour l'application mobile.",
+      "en": "Guided tour and “Link my phone” tutorial for the mobile app."
     }
   },
   "mac_x86_64": {
-    "version": "1.19.0",
+    "version": "1.19.1",
     "url": "https://stamduif.com/telecharger-mac-intel",
-    "sha256": "431d5658392e0412ef54d88d8b67148a6789ac32a98e83f19e3d0ba2274d3950",
-    "taille": 322176283,
+    "sha256": "991ae8ca275a2029edc79d048b1250a02d3c48e91227cd20f60b34e788cd6940",
+    "taille": 319152099,
     "notes": {
-      "fr": "Nouvelle application mobile : vos pigeons, pedigrees, couples et carnet de bord sur votre téléphone, synchronisés avec le logiciel (menu « 📱 Application mobile »).",
-      "en": "New mobile app: your pigeons, pedigrees, pairs and logbook on your phone, synced with the software (“📱 Mobile app” menu)."
+      "fr": "Visite guidée et tutoriel « Relier mon téléphone » pour l'application mobile.",
+      "en": "Guided tour and “Link my phone” tutorial for the mobile app."
     }
   }
 }
