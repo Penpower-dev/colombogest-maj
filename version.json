@@ -8,23 +8,23 @@
     "en": "The phone draws your pedigrees exactly like the software (chosen template, logo, watermark). Improved scan."
   },
   "mac_arm64": {
-    "version": "1.20.0",
+    "version": "1.20.1",
     "url": "https://stamduif.com/telecharger-mac",
-    "sha256": "5dde315308a30fd900577390e9518fa5464187f4d1f1e9b38779cb9bb794c564",
-    "taille": 280264908,
+    "sha256": "2ae6bdd0a223ebffd7a418480bb3083693e774a9a1c582424a9d2028a4ab5bc2",
+    "taille": 279040797,
     "notes": {
-      "fr": "Application mobile : partage des pedigrees (WhatsApp, e-mail), jeunes, bagues, concours, santé, ventes et contacts sur le téléphone.",
-      "en": "Mobile app: share pedigrees (WhatsApp, e-mail), youngsters, rings, races, health, sales and contacts on the phone."
+      "fr": "Le téléphone dessine vos pedigrees exactement comme le logiciel (modèle choisi, logo, filigrane). Scan amélioré.",
+      "en": "The phone draws your pedigrees exactly like the software (chosen template, logo, watermark). Improved scan."
     }
   },
   "mac_x86_64": {
-    "version": "1.20.0",
+    "version": "1.20.1",
     "url": "https://stamduif.com/telecharger-mac-intel",
-    "sha256": "5b8a53670a3075570e541986558ab34b13cb1c4419ada3548d343c2a5d13d794",
-    "taille": 323906857,
+    "sha256": "bd2c65da2cdd4d9946bf6ab447eabdf1472daa7430eb45205cee759462946f58",
+    "taille": 319497799,
     "notes": {
-      "fr": "Application mobile : partage des pedigrees (WhatsApp, e-mail), jeunes, bagues, concours, santé, ventes et contacts sur le téléphone.",
-      "en": "Mobile app: share pedigrees (WhatsApp, e-mail), youngsters, rings, races, health, sales and contacts on the phone."
+      "fr": "Le téléphone dessine vos pedigrees exactement comme le logiciel (modèle choisi, logo, filigrane). Scan amélioré.",
+      "en": "The phone draws your pedigrees exactly like the software (chosen template, logo, watermark). Improved scan."
     }
   }
 }
