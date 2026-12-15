@@ -109,7 +109,8 @@ nav .in{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);max-
 .pc .socle::before{content:"";position:absolute;left:42%;right:42%;top:0;height:40%;background:#7f8a99;border-radius:0 0 8px 8px}
 @media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.pc .socle{margin:0 -4%}}
 /* carte à propos qui chevauche */
-.apropos{margin-top:clamp(-170px,-14vw,-120px);position:relative;z-index:2;padding-block:0 clamp(40px,6vw,72px)}
+.haut{margin-top:clamp(-170px,-14vw,-120px);position:relative;z-index:2}
+.apropos{margin-top:clamp(30px,4vw,50px);position:relative;z-index:2;padding-block:0 clamp(40px,6vw,72px)}
 .carte{background:var(--card);border-radius:22px;box-shadow:0 30px 70px -30px #0b183055,0 0 0 1px var(--line);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:clamp(24px,4vw,56px);align-items:center}
 .carte .intro{font-size:17px}
 .atouts{display:grid;gap:16px;margin-top:22px}
@@ -284,6 +285,7 @@ footer .onde{position:absolute;left:0;right:0;top:calc(-1 * clamp(50px,7vw,100px
   </div>
  </div>
 </nav>
+<div class="defile" aria-hidden="true"><div class="piste"><span data-t="wm1">Nouveau dans le monde colombophile</span><span data-t="wm2">Le logiciel complet que chaque amateur doit avoir</span><span data-t="wm3">À ne pas manquer</span><span data-t="wm4">Démarquez-vous</span><span data-t="wm5">Moderne, simple, complet</span><span data-t="wm6">Prix de lancement : dépêchez-vous !</span><span data-t="wm1">Nouveau dans le monde colombophile</span><span data-t="wm2">Le logiciel complet que chaque amateur doit avoir</span><span data-t="wm3">À ne pas manquer</span><span data-t="wm4">Démarquez-vous</span><span data-t="wm5">Moderne, simple, complet</span><span data-t="wm6">Prix de lancement : dépêchez-vous !</span></div></div>
 <aside id="menug" aria-label="Menu">
  <div class="mtete"><span data-t="m_menu">Menu</span><button type="button" id="menuf" aria-label="Fermer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <button data-go="top" data-sec="top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="m_top">Accueil</span></button>
@@ -319,6 +321,21 @@ footer .onde{position:absolute;left:0;right:0;top:calc(-1 * clamp(50px,7vw,100px
  </div>
  <svg class="vague" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 120 480 20 720 50s480 70 720 10V120H0z" fill="var(--bg)"/><path d="M0 90C260 40 520 120 760 80s440-50 680 0V120H0z" fill="var(--bg)" opacity=".5"/></svg>
 </header>
+<section class="band haut" style="padding-block:0 clamp(16px,2vw,24px)">
+ <div class="in"><div class="promo">
+  <div style="position:relative;z-index:1"><span class="ruban" data-t="wp_tag">À découvrir</span><h2 data-t="wp_t">Nouveau dans le monde colombophile</h2><p data-t="wp_i">Le logiciel complet que chaque amateur doit avoir : pedigrees, reproduction, concours, santé, ventes… et l'application mobile offerte.</p>
+   <div class="puces"><b data-t="wp_c1">Moderne</b><b data-t="wp_c2">Complet</b><b data-t="wp_c3">Sans abonnement</b></div></div>
+  <div class="droite"><span class="gros">30</span><span data-t="c3" style="color:#d6e2f3;font-weight:600">jours d'essai gratuit</span><a class="btn p" href="https://stamduif.com/telecharger" data-t="wp_btn">Je l'essaie gratuitement</a></div>
+ </div></div>
+</section>
+
+<section class="band" style="padding-block:0">
+ <div class="in"><div class="demarque">
+  <div style="position:relative;z-index:1"><span class="tag2" data-t="wd_tag">À ne pas manquer</span><h2 data-t="wd_t">Démarquez-vous au colombier !</h2><p data-t="wd_i">Des pedigrees dignes des plus grands élevages et un suivi moderne de tous vos pigeons. Le prix de lancement ne durera pas : dépêchez-vous.</p></div>
+  <a class="btn" href="#prix" data-go="prix" data-t="wd_btn">Profiter du prix de lancement</a>
+ </div></div>
+</section>
+
 
 <section class="band apropos" id="video">
  <div class="in">
@@ -344,15 +361,6 @@ footer .onde{position:absolute;left:0;right:0;top:calc(-1 * clamp(50px,7vw,100px
    <div><b>0 €</b><span data-t="c4">d'abonnement</span></div>
   </div>
  </div>
-</section>
-
-<div class="defile" aria-hidden="true"><div class="piste"><span data-t="wm1">Nouveau dans le monde colombophile</span><span data-t="wm2">Le logiciel complet que chaque amateur doit avoir</span><span data-t="wm3">À ne pas manquer</span><span data-t="wm4">Démarquez-vous</span><span data-t="wm5">Moderne, simple, complet</span><span data-t="wm6">Prix de lancement : dépêchez-vous !</span><span data-t="wm1">Nouveau dans le monde colombophile</span><span data-t="wm2">Le logiciel complet que chaque amateur doit avoir</span><span data-t="wm3">À ne pas manquer</span><span data-t="wm4">Démarquez-vous</span><span data-t="wm5">Moderne, simple, complet</span><span data-t="wm6">Prix de lancement : dépêchez-vous !</span></div></div>
-<section class="band" style="padding-block:clamp(20px,3vw,36px) 0">
- <div class="in"><div class="promo">
-  <div style="position:relative;z-index:1"><span class="ruban" data-t="wp_tag">À découvrir</span><h2 data-t="wp_t">Nouveau dans le monde colombophile</h2><p data-t="wp_i">Le logiciel complet que chaque amateur doit avoir : pedigrees, reproduction, concours, santé, ventes… et l'application mobile offerte.</p>
-   <div class="puces"><b data-t="wp_c1">Moderne</b><b data-t="wp_c2">Complet</b><b data-t="wp_c3">Sans abonnement</b></div></div>
-  <div class="droite"><span class="gros">30</span><span data-t="c3" style="color:#d6e2f3;font-weight:600">jours d'essai gratuit</span><a class="btn p" href="https://stamduif.com/telecharger" data-t="wp_btn">Je l'essaie gratuitement</a></div>
- </div></div>
 </section>
 
 <section class="band" id="fonctions" style="padding-top:clamp(30px,4vw,50px)">
@@ -412,13 +420,6 @@ footer .onde{position:absolute;left:0;right:0;top:calc(-1 * clamp(50px,7vw,100px
   </div>
   <div class="gal" id="gal"></div>
  </div>
-</section>
-
-<section class="band" style="padding-block:0 clamp(30px,4vw,50px)">
- <div class="in"><div class="demarque">
-  <div style="position:relative;z-index:1"><span class="tag2" data-t="wd_tag">À ne pas manquer</span><h2 data-t="wd_t">Démarquez-vous au colombier !</h2><p data-t="wd_i">Des pedigrees dignes des plus grands élevages et un suivi moderne de tous vos pigeons. Le prix de lancement ne durera pas : dépêchez-vous.</p></div>
-  <a class="btn" href="#prix" data-go="prix" data-t="wd_btn">Profiter du prix de lancement</a>
- </div></div>
 </section>
 
 <section class="band" id="prix" style="padding-top:0">
