@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /telecharger
+Disallow: /stats
+Disallow: /app/
 
 Sitemap: https://stamduif.com/sitemap.xml
