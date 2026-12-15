@@ -8,7 +8,7 @@
     "directory": "./site",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/telecharger", "/telecharger/", "/contact", "/telecharger-mac", "/telecharger-mac/", "/telecharger-mac-intel", "/telecharger-mac-intel/", "/api/*"]
+    "run_worker_first": ["/telecharger", "/telecharger/", "/contact", "/telecharger-mac", "/telecharger-mac/", "/telecharger-mac-intel", "/telecharger-mac-intel/", "/api/*", "/stats", "/stats/"]
   },
   // e-mails du formulaire de contact (destinataire = secret CONTACT_DEST, réglé dans le tableau de bord)
   "send_email": [{ "name": "EMAIL" }],

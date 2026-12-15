@@ -1,4 +1,5 @@
 import { api } from "./cloud.js";
+import { noter, pageStats } from "./stats.js";
 // StamDuif : site statique + téléchargement de l'installateur.
 // Source 1 : morceaux dans les fichiers du site (dl/manifest.json), publiés avec git.
 // Source 2 (secours) : fichier StamDuif-Installation.exe dans R2.
@@ -93,7 +94,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/telecharger" || url.pathname === "/telecharger/") {
-      if (request.method === "GET") ctx.waitUntil(compter(env));
+      if (request.method === "GET") { ctx.waitUntil(compter(env)); ctx.waitUntil(noter(request, env, "windows")); }
       let rep = null;
       try { rep = await depuisMorceaux(request, env, ctx); } catch (e) { rep = null; }
       if (!rep) rep = await depuisR2(env);
@@ -104,11 +105,12 @@ export default {
     const chemin = url.pathname.replace(/\/$/, "");
     if (MAC[chemin]) {
       // version Mac : puces Apple (dl-mac/) ou Intel (dl-mac-intel/), en morceaux
-      if (request.method === "GET") ctx.waitUntil(compter(env, `compteur_telechargements_${MAC[chemin].replace(/-/g, "_")}.txt`));
+      if (request.method === "GET") { ctx.waitUntil(compter(env, `compteur_telechargements_${MAC[chemin].replace(/-/g, "_")}.txt`)); ctx.waitUntil(noter(request, env, MAC[chemin] === "dl-mac" ? "mac" : "mac-intel")); }
       let rep = null;
       try { rep = await depuisMorceaux(request, env, ctx, `/${MAC[chemin]}/manifest.json`); } catch (e) { rep = null; }
       return rep || new Response("Version Mac bientôt disponible.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
     }
+    if (chemin === "/stats") return pageStats(request, env);
     if (url.pathname.startsWith("/api/")) return api(request, env, url);
     if (url.pathname === "/contact") {
       if (request.method !== "POST") return json({ ok: false }, 405);
