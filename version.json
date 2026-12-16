@@ -1,11 +1,11 @@
 {
-  "version": "1.21.0",
+  "version": "1.22.0",
   "url": "https://stamduif.com/telecharger",
-  "sha256": "e7d23caeb9f21be288f6bdbb7dd6c48bc2f26396d9dfe4c3c153031aefcc7d52",
-  "taille": 117859644,
+  "sha256": "1b3ff45524c7ff9d1fe5d6c75d934cc00eab996d250cf200cc8b5dce31b8f34f",
+  "taille": 117896681,
   "notes": {
-    "fr": "Nouveau : le scanner lit les pedigrees écrits à la main, le taux de consanguinité s'affiche sur la fiche et les couples (aussi sur le téléphone), et vous pouvez importer votre liste de pigeons depuis Excel ou CSV.",
-    "en": "New: the scanner reads handwritten pedigrees, the inbreeding coefficient is shown on the pigeon card and pairs (also on the phone), and you can import your pigeon list from Excel or CSV."
+    "fr": "Nouveau : 77 pays de bagues en plus (Maghreb, Moyen-Orient, Asie…), le logiciel en chinois, et l'import Excel reconnaît plus de titres de colonnes.",
+    "en": "New: 77 more ring countries (North Africa, Middle East, Asia…), the software in Chinese, and the Excel import recognises more column titles."
   },
   "mac_arm64": {
     "version": "1.21.0",

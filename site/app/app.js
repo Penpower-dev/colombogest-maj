@@ -206,7 +206,8 @@ async function synchroniser() {
 const PAYS_AN = new Set(["FR", "BE", "NL", "DE", "PL", "PT", "ES", "IT", "CZ", "SK", "HU", "RO", "AT", "CH",
   "LU", "DK", "SE", "NO", "FI", "SI", "HR", "BG", "LT", "LV", "EE", "UA", "RU", "BY", "IE", "US", "CN", "TW", "ZA",
   "GR", "TR", "RS", "BA", "MK", "AL", "ME", "MT", "CY", "IL", "AU", "NZ", "CA", "BR", "AR", "MX", "JP", "KR", "TH",
-  "PH", "VN", "IN", "PK", "MA", "DZ", "TN", "EG", "IR", "IQ", "SA", "AE", "KW", "QA"]);
+  "PH", "VN", "IN", "PK", "MA", "DZ", "TN", "EG", "IR", "IQ", "SA", "AE", "KW", "QA",
+  "LY", "BH", "OM", "YE", "JO", "LB", "SY", "MD", "CL", "CO", "CU", "AUS", "SN", "CI", "NG", "HK", "MO", "MY", "SG", "ID", "KH", "MM", "BD", "LK", "NP", "AF", "KZ", "UZ", "KG", "TJ", "TM", "AZ", "GE", "AM", "MN"]);
 function normaliserBague(s) {
   let x = String(s || "").trim().toUpperCase();
   const m = /^([A-Z]{1,3})[\s.\-/]*(\d{2}|\d{4})[\s.\-/]+0*(\d+)$/.exec(x)
