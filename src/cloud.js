@@ -5,7 +5,7 @@ import { autoriser, ip, tropDeDemandes } from "./limites.js";
 // (le secret n'est jamais stocké, seulement son empreinte SHA-256).
 
 const TABLES = new Set(["pigeons", "couples", "nichees", "bagues", "concours", "lieux", "resultats",
-  "sante", "mouvements", "codes", "journal", "contacts", "profil"]);
+  "sante", "mouvements", "codes", "journal", "contacts", "profil", "photo"]);
 const MAX_ENVOI = 500;      // changements reçus par requête
 const MAX_RETOUR = 1000;    // changements renvoyés par requête
 const MAX_TAILLE = 100000;  // octets par fiche
