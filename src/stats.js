@@ -1,3 +1,4 @@
+import { autoriser, bloque, ip } from "./limites.js";
 // Statistiques de téléchargement (page privée /stats, mot de passe = secret STATS_MDP)
 // Chaque téléchargement (GET) est noté dans D1 : jour, plateforme, type (installation / mise à jour / robot),
 // pays, et une empreinte de l'adresse IP salée avec le jour (8 caractères) pour compter les personnes
@@ -64,10 +65,15 @@ h1{font-size:24px;margin:.2em 0}h2{font-size:18px;margin:1.6em 0 .5em}.cartes{di
 .c{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 2px 8px #0b183012}.c b{display:block;font-size:30px;color:#0b1830}.c span{color:#56657a;font-size:14px}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}th,td{padding:7px 9px;text-align:right;border-bottom:1px solid #e3e9f1}
 th:first-child,td:first-child{text-align:left}th{background:#0b1830;color:#fff;font-weight:600}.n{color:#56657a;font-size:14px}.v{color:#1a8f55;font-weight:700}</style></head>
-<body><main>${corps}</main></body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...extra } });
+<body><main>${corps}</main></body></html>`, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-frame-options": "DENY", "x-content-type-options": "nosniff", "strict-transport-security": "max-age=31536000", ...extra } });
 
   if (!env.STATS_MDP) return page(`<h1>Statistiques</h1><p>Page pas encore activée : ajoute le secret <b>STATS_MDP</b> (ton mot de passe) dans Cloudflare, Worker « stamduif » &gt; Paramètres &gt; Variables et secrets.</p>`, 503);
-  if (!autorise(request, env)) return page(`<h1>Accès réservé</h1><p>Mot de passe nécessaire.</p>`, 401, { "www-authenticate": 'Basic realm="Statistiques StamDuif", charset="UTF-8"' });
+  // 10 essais de mot de passe ratés par heure et par adresse, ensuite blocage 1 heure
+  if (await bloque(env, "stats", ip(request), 10)) return page(`<h1>Trop d'essais</h1><p>Réessayez dans une heure.</p>`, 429, { "retry-after": "3600" });
+  if (!autorise(request, env)) {
+    if (request.headers.get("authorization")) await autoriser(env, "stats", ip(request), 10, 3600000);
+    return page(`<h1>Accès réservé</h1><p>Mot de passe nécessaire.</p>`, 401, { "www-authenticate": 'Basic realm="Statistiques StamDuif", charset="UTF-8"' });
+  }
 
   await table(env);
   const db = env.CLOUD;

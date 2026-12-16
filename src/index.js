@@ -1,5 +1,6 @@
 import { api } from "./cloud.js";
 import { noter, pageStats } from "./stats.js";
+import { autoriser, ip, tropDeDemandes } from "./limites.js";
 // StamDuif : site statique + téléchargement de l'installateur.
 // Source 1 : morceaux dans les fichiers du site (dl/manifest.json), publiés avec git.
 // Source 2 (secours) : fichier StamDuif-Installation.exe dans R2.
@@ -60,12 +61,15 @@ function json(o, status = 200) {
 async function contact(request, env) {
   let d;
   try { d = await request.json(); } catch (e) { return json({ ok: false }, 400); }
-  const nom = String(d.nom || "").trim().slice(0, 200);
-  const mail = String(d.mail || "").trim().slice(0, 200);
+  const nom = String(d.nom || "").replace(/[\r\n\t\u0000-\u001f\u007f]+/g, " ").trim().slice(0, 200);  // une seule ligne (sujet de l'e-mail)
+  const mail = String(d.mail || "").replace(/[\r\n\t]+/g, "").trim().slice(0, 200);
   const msg = String(d.msg || "").trim().slice(0, 10000);
   const langue = String(d.langue || "").slice(0, 5);
   if (d.site) return json({ ok: true });                       // robot (champ caché rempli)
   if (!nom || !msg || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(mail)) return json({ ok: false }, 400);
+  // anti-spam : 5 messages par heure et par adresse, 60 par heure pour tout le site
+  if (!(await autoriser(env, "contact", ip(request), 5, 3600000))) return tropDeDemandes(60);
+  if (!(await autoriser(env, "contact", "tout-le-site", 60, 3600000))) return tropDeDemandes(60);
   const quand = new Date().toISOString();
   let garde = false, envoye = false;
   try {

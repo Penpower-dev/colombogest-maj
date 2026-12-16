@@ -1,3 +1,4 @@
+import { autoriser, ip, tropDeDemandes } from "./limites.js";
 // StamDuif Cloud : synchronisation entre le logiciel (PC/Mac) et l'application mobile.
 // Base D1 "stamduif-cloud" (binding CLOUD), tables comptes + enreg (voir cloud/schema.sql).
 // Un compte = un colombier. Accès par « clé » : Authorization: Bearer <compte>.<secret>
@@ -8,6 +9,8 @@ const TABLES = new Set(["pigeons", "couples", "nichees", "bagues", "concours", "
 const MAX_ENVOI = 500;      // changements reçus par requête
 const MAX_RETOUR = 1000;    // changements renvoyés par requête
 const MAX_TAILLE = 100000;  // octets par fiche
+const MAX_FICHES = 100000;     // fiches par compte (un très grand colombier en a quelques milliers)
+const MAX_OCTETS = 200000000;  // 200 Mo par compte
 
 function json(o, status = 200) {
   return new Response(JSON.stringify(o), {
@@ -62,6 +65,11 @@ async function synchroniser(request, env, compte) {
     const d = c.s ? null : JSON.stringify(c.d ?? {});
     if (d && d.length > MAX_TAILLE) continue;
     valides.push({ t: c.t, u: c.u, d, m: Math.floor(m), s: c.s ? 1 : 0 });
+  }
+  // quota par compte (protège la base contre un remplissage abusif ; les mises à jour restent possibles)
+  if (valides.length) {
+    const q = await env.CLOUD.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(LENGTH(d)), 0) AS o FROM enreg WHERE compte = ?").bind(compte).first();
+    if (q && (q.n + valides.length > MAX_FICHES || q.o > MAX_OCTETS)) return json({ ok: false, erreur: "quota" }, 413);
   }
   // 1) ce qui a changé ailleurs depuis la dernière synchronisation de cet appareil
   const { results } = await env.CLOUD.prepare(
@@ -135,8 +143,14 @@ export async function api(request, env, url) {
   if (request.method !== "POST" && request.method !== "DELETE") return json({ ok: false }, 405);
   const route = url.pathname.replace(/\/$/, "");
   try {
-    if (route === "/api/compte" && request.method === "POST") return await creerCompte(env);
-    if (route === "/api/code/utiliser") return await utiliserCode(request, env);
+    if (route === "/api/compte" && request.method === "POST") {
+      if (!(await autoriser(env, "compte", ip(request), 10, 3600000))) return tropDeDemandes(60);  // 10 comptes par heure et par adresse
+      return await creerCompte(env);
+    }
+    if (route === "/api/code/utiliser") {
+      if (!(await autoriser(env, "code", ip(request), 20, 600000))) return tropDeDemandes(10);  // 20 essais de code par 10 minutes
+      return await utiliserCode(request, env);
+    }
     const compte = await authentifier(request, env);
     if (!compte) return json({ ok: false, erreur: "cle" }, 401);
     if (route === "/api/sync") return await synchroniser(request, env, compte);
