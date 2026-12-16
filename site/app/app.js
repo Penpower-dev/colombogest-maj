@@ -297,7 +297,7 @@ function ligneConsang(m, f, cle = "consang") {
   if (!m || !f || typeof CONSANG === "undefined") return "";
   const c = CONSANG.calcul(D.pigeons), taux = c.couple(m, f), niv = CONSANG.niveau(taux);
   const anc = c.ancetresCommuns(m, f).slice(0, 6);
-  const det = anc.length ? `<small class="cs-det">${t("cs_communs")} ${anc.map(([a, v]) => `${esc(D.pigeons.get(a)?.d.bague || "?")} (${CONSANG.texte(v, LANGUE)})`).join(", ")}</small>` : "";
+  const det = anc.length ? `<small class="cs-det">${t("cs_communs")} ${anc.map(([a, v]) => `<bdi dir="ltr" style="white-space:nowrap">${esc(D.pigeons.get(a)?.d.bague || "?")} (${CONSANG.texte(v, LANGUE)})</bdi>`).join(", ")}</small>` : "";
   return `<div class="kv"><span>${t(cle)}</span><b style="color:${CONSANG.COULEURS[niv]}">${CONSANG.texte(taux, LANGUE)} · ${t("cs_" + niv)}</b></div>${det}`;
 }
 
@@ -567,7 +567,7 @@ async function ecranPlus() {
     <div class="actions"><button class="bouton danger" id="deco">${t("deconnecter")}</button></div>
     <p class="pied">StamDuif · <a href="https://stamduif.com" target="_blank" rel="noopener">stamduif.com</a></p>`;
   $("#sync").onclick = async () => { await synchroniser(); ecranPlus(); };
-  $("#langue").onchange = () => { LANGUE = $("#langue").value; localStorage.setItem("sd_langue", LANGUE); document.documentElement.lang = LANGUE; dessinerOnglets(); ecranPlus(); majBandeau(); };
+  $("#langue").onchange = () => { LANGUE = $("#langue").value; localStorage.setItem("sd_langue", LANGUE); document.documentElement.lang = LANGUE; document.documentElement.dir = LANGUE === "ar" ? "rtl" : "ltr"; dessinerOnglets(); ecranPlus(); majBandeau(); };
   if (installation) $("#inst").onclick = () => { installation.prompt(); installation = null; };
   $("#deco").onclick = async () => {
     if (!confirm(t("confirmer_deco"))) return;
@@ -611,7 +611,7 @@ function ecranAccueil() {
     if (await lireCleDansLien(v("lien"))) relie();
     else message(t("lien_invalide"));
   };
-  $("#langue").onchange = () => { LANGUE = $("#langue").value; localStorage.setItem("sd_langue", LANGUE); ecranAccueil(); };
+  $("#langue").onchange = () => { LANGUE = $("#langue").value; localStorage.setItem("sd_langue", LANGUE); document.documentElement.dir = LANGUE === "ar" ? "rtl" : "ltr"; ecranAccueil(); };
 }
 
 // ------------------------------------------------------------------ navigation
@@ -637,6 +637,7 @@ function majBandeau() {
 
 function rafraichir() {
   document.documentElement.lang = LANGUE;
+  document.documentElement.dir = LANGUE === "ar" ? "rtl" : "ltr";
   dessinerOnglets();
   if (!cleSync()) { ecranAccueil(); return; }
   const [, ecran, arg] = location.hash.split("?")[0].split("/");

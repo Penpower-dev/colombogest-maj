@@ -1,13 +1,13 @@
 {
- "version": "1.22.0",
+ "version": "1.23.0",
  "fichier": "StamDuif-Installation.exe",
- "taille": 117896681,
- "sha256": "1b3ff45524c7ff9d1fe5d6c75d934cc00eab996d250cf200cc8b5dce31b8f34f",
+ "taille": 118014797,
+ "sha256": "cd668a3f3a9659a8c74a70fbd36c0abb15df0c54a24fa2fe7a8350e13cc4208f",
  "parts": [
-  "/dl/1.22.0/part00.bin",
-  "/dl/1.22.0/part01.bin",
-  "/dl/1.22.0/part02.bin",
-  "/dl/1.22.0/part03.bin",
-  "/dl/1.22.0/part04.bin"
+  "/dl/1.23.0/part00.bin",
+  "/dl/1.23.0/part01.bin",
+  "/dl/1.23.0/part02.bin",
+  "/dl/1.23.0/part03.bin",
+  "/dl/1.23.0/part04.bin"
  ]
 }

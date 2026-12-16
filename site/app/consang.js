@@ -75,7 +75,7 @@ function calcul(pigeons) {
 function niveau(t) { return t < 6.25 ? "faible" : t < 12.5 ? "surveiller" : "eleve"; }
 const COULEURS = { faible: "#1a8f55", surveiller: "#d98a00", eleve: "#c62828" };
 function texte(t, langue = "fr") {
-  return t.toLocaleString(langue, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %";
+  return t.toLocaleString(langue === "ar" ? "en" : langue, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " %";
 }
 return { calcul, niveau, COULEURS, texte };
 })();
