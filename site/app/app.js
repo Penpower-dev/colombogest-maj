@@ -292,6 +292,14 @@ function ecranPigeons() {
   $("#ft").onclick = () => { filtreTous = true; sessionStorage.setItem("sd_tous", "1"); ecranPigeons(); };
 }
 
+function ligneConsang(m, f, cle = "consang") {
+  if (!m || !f || typeof CONSANG === "undefined") return "";
+  const c = CONSANG.calcul(D.pigeons), taux = c.couple(m, f), niv = CONSANG.niveau(taux);
+  const anc = c.ancetresCommuns(m, f).slice(0, 6);
+  const det = anc.length ? `<small class="cs-det">${t("cs_communs")} ${anc.map(([a, v]) => `${esc(D.pigeons.get(a)?.d.bague || "?")} (${CONSANG.texte(v, LANGUE)})`).join(", ")}</small>` : "";
+  return `<div class="kv"><span>${t(cle)}</span><b style="color:${CONSANG.COULEURS[niv]}">${CONSANG.texte(taux, LANGUE)} · ${t("cs_" + niv)}</b></div>${det}`;
+}
+
 function ecranPigeon(u) {
   const p = D.pigeons.get(u);
   if (!p) { location.hash = "#/pigeons"; return; }
@@ -308,7 +316,7 @@ function ecranPigeon(u) {
   vue().innerHTML = titre(nomPigeon(p), true) + `
     <div class="carte">${info.map(([a, b]) => `<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}
       <div class="kv"><span>${t("pere")}</span><b>${lienPigeon(d.pere_id)}</b></div>
-      <div class="kv"><span>${t("mere")}</span><b>${lienPigeon(d.mere_id)}</b></div></div>
+      <div class="kv"><span>${t("mere")}</span><b>${lienPigeon(d.mere_id)}</b></div>${ligneConsang(d.pere_id, d.mere_id)}</div>
     <div class="actions"><a class="bouton" href="#/pedigree/${u}">🌳 ${t("pedigree")}</a><a class="bouton" href="#/partage/${u}">📤 ${t("partager")}</a></div>
     <div class="actions trois"><a class="bouton second" href="#/pigeon-modif/${u}">✏️ ${t("modifier")}</a><a class="bouton second" href="#/soin-nouveau?pigeon=${u}">💉 ${t("sante")}</a><a class="bouton second" href="#/mouvement-nouveau?pigeon=${u}">🤝 ${t("vente")}</a></div>
     ${d.texte_pedigree ? `<h2>${t("texte_pedigree")}</h2><div class="carte pre">${esc(d.texte_pedigree)}</div>` : ""}
@@ -422,6 +430,7 @@ function ecranCouple(u) {
   vue().innerHTML = titre(`${t("couples")} ${esc(c.d.saison || "")}`, true) + `
     <div class="carte"><div class="kv"><span>${t("male")}</span><b>${lienPigeon(c.d.male_id)}</b></div>
       <div class="kv"><span>${t("femelle")}</span><b>${lienPigeon(c.d.femelle_id)}</b></div>
+      ${ligneConsang(c.d.male_id, c.d.femelle_id, "consang_j")}
       ${[[t("case_nid"), c.d.case_nid], [t("debut"), c.d.date_debut], [t("fin"), c.d.date_fin]].filter((x) => x[1]).map(([a, b]) => `<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}
       ${c.d.notes ? `<div class="pre">${esc(c.d.notes)}</div>` : ""}</div>
     <div class="actions"><a class="bouton second" href="#/couple-modif/${u}">✏️ ${t("modifier")}</a><a class="bouton" href="#/nichee-nouvelle/${u}">+ ${t("nouvelle_nichee")}</a></div>

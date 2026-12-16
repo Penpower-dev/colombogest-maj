@@ -42,6 +42,43 @@ function trouverBague(texte) {
   return [`${g[0]}${g[1]}-${g[2]}`, m];
 }
 
+// bague écrite sans pays devant (pedigrees manuscrits) : « 4292137-13 », « 1098437/18 », « 5680882-96 NL »
+const RE_BAGUE_NUM = /^\s*(\d{5,8})\s*\.?\s*[-\/]\s*(\d{2})(?!\d)\s*\.?\s*([A-Z]{1,3}\b)?/;
+// « / » lu comme un « 1 » : 4061771114 = 4061771/14
+const RE_BAGUE_NUM_COLLEE = /^\s*(\d{7})1(\d{2})(?![\d\/])\s*([A-Z]{1,3}\b)?/;
+const INDICES_PAYS = [[/BELG|KBDB|RFCB|DUIVENLIEFHEBBERSBOND/, "BE"], [/\bNPO\b|NEDERLAND/, "NL"],
+  [/\bFCF\b|FRANCAISE|FRANÇAISE/, "FR"], [/\bVDT\b|DEUTSCH/, "DE"]];
+function paysDuDocument(lignes) {
+  const t = lignes.map((l) => l.texte.toUpperCase()).join(" ");
+  for (const [rx, c] of INDICES_PAYS) if (rx.test(t)) return c;
+  return null;
+}
+function trouverBagueNum(texte, paysDefaut) {
+  const u = texte.toUpperCase();
+  for (const rx of [RE_BAGUE_NUM, RE_BAGUE_NUM_COLLEE]) {
+    const m = rx.exec(u);
+    if (m) {
+      let p = m[3] ? (PAYS_COURTS[m[3]] || m[3]) : paysDefaut;
+      p = (p && codePays(p)) || paysDefaut || "BE";
+      return [`${p}${m[2]}-${m[1]}`, m];
+    }
+  }
+  return null;
+}
+// pays le plus fréquent des pigeons du colombier (comme feuilles.pays_habituel)
+function paysHabituel() {
+  const n = {};
+  try {
+    for (const p of D.pigeons.values()) {
+      if ((p.d.statut || "") === "externe") continue;
+      const m = /^[A-Z]+/.exec(String(p.d.bague || "").toUpperCase());
+      if (m) n[m[0]] = (n[m[0]] || 0) + 1;
+    }
+  } catch (e) { /* pas de base */ }
+  const k = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+  return k || "FR";
+}
+
 // ------------------------------------------------------------------ lignes de texte
 function L(x0, y0, x1, y1, texte) { return { x0, y0, x1, y1, texte: String(texte).replace(/\s+$/, ""), get h() { return this.y1 - this.y0; } }; }
 function mediane(v) {
@@ -146,7 +183,7 @@ function casesParArbre(parCol, gen0) {
 }
 
 // Range les lignes dans les cases. Retourne { chemin ("", "p", "m", "pp"…) : {bague, nom, sexe, texte} }
-function analyserPedigree(brutes, largeur, hauteur) {
+function analyserPedigree(brutes, largeur, hauteur, paysDefaut) {
   const res = {};
   let lignes = [];
   // le nom en « gras » est parfois imprimé deux fois, légèrement décalé
@@ -160,6 +197,13 @@ function analyserPedigree(brutes, largeur, hauteur) {
   lignes = completerPays(lignes, largeur);
   let ancres = lignes.map((l) => [l, trouverBague(l.texte)])
     .filter(([l, b]) => b && l.texte.toUpperCase().indexOf(b[1][0]) <= 3);
+  let trouver = trouverBague, manuscrit = false;
+  if (ancres.length < 3) {
+    // presque aucune bague avec pays : pedigree manuscrit « 4292137-13 » ?
+    const pays = paysDuDocument(lignes) || paysDefaut || "BE";
+    const num = lignes.map((l) => [l, trouverBagueNum(l.texte, pays)]).filter(([, b]) => b);
+    if (num.length >= 3) { ancres = num; manuscrit = true; trouver = (t) => trouverBagueNum(t, pays); }
+  }
   if (!ancres.length) return res;
   // petit signe lu devant la bague (« Q », « * ») : la ligne commence à la bague
   const nouv = new Map();
@@ -169,7 +213,7 @@ function analyserPedigree(brutes, largeur, hauteur) {
   }
   if (nouv.size) {
     lignes = lignes.map((l) => nouv.get(l) || l);
-    ancres = ancres.map(([l, b]) => (nouv.has(l) ? [nouv.get(l), trouverBague(nouv.get(l).texte)] : [l, b])).filter(([, b]) => b);
+    ancres = ancres.map(([l, b]) => (nouv.has(l) ? [nouv.get(l), trouver(nouv.get(l).texte)] : [l, b])).filter(([, b]) => b);
   }
   const inverse = ancres.filter(([, b]) => RE_BAGUE_INV_DEBUT.test(b[1][0])).length >= 0.5 * ancres.length;
   if (inverse) lignes = lignes.filter((l) => !/^\s*[*★☆kKxX]\s*$/.test(l.texte));
@@ -194,7 +238,9 @@ function analyserPedigree(brutes, largeur, hauteur) {
   const ecarts = ysDer.slice(1).map((y, i) => y - ysDer[i]).filter((e) => e > 2);
   const pasDer = ecarts.length ? mediane(ecarts) : 0;
   const basDer = lignes.filter((l) => colonne(l.x0) === derniere).map((l) => l.y1);
-  const bas = pasDer ? ysDer[ysDer.length - 1] + pasDer : (basDer.length ? Math.max(...basDer) : hauteur);
+  let bas = pasDer ? ysDer[ysDer.length - 1] + pasDer : (basDer.length ? Math.max(...basDer) : hauteur);
+  // manuscrit : une bague illisible en bas de la dernière colonne ne doit pas raccourcir la zone
+  if (manuscrit && basDer.length) bas = Math.max(bas, Math.max(...basDer));
   const H = Math.max(bas - haut, 1);
   const hl = mediane(lignes.map((l) => l.h)) || 10;
   // 3) une bague par case
@@ -410,7 +456,7 @@ async function lireImage(fichier) {
     localStorage.setItem("sd_ocr_pret", "1");
     // scripts du moteur gardés aussi sur le téléphone : le scan marche ensuite sans internet
     caches.open("stamduif-ocr-1").then((c) => c.addAll(["ocr/moteur.js", "ocr/ort.wasm.min.mjs", "ocr/ort-wasm-simd-threaded.mjs"])).catch(() => {});
-    const cases = analyserPedigree(r.lignes, r.largeur, r.hauteur);
+    const cases = analyserPedigree(r.lignes, r.largeur, r.hauteur, paysHabituel());
     if (!Object.keys(cases).length) {
       montrer("scan_rien", null);
       document.querySelectorAll("#vue label.bouton").forEach((b) => { b.style.pointerEvents = ""; b.style.opacity = ""; });
