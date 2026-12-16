@@ -8,23 +8,23 @@
     "en": "New: the scanner reads handwritten pedigrees, the inbreeding coefficient is shown on the pigeon card and pairs (also on the phone), and you can import your pigeon list from Excel or CSV."
   },
   "mac_arm64": {
-    "version": "1.20.1",
+    "version": "1.21.0",
     "url": "https://stamduif.com/telecharger-mac",
-    "sha256": "2ae6bdd0a223ebffd7a418480bb3083693e774a9a1c582424a9d2028a4ab5bc2",
-    "taille": 279040797,
+    "sha256": "13fb29b7c17f37a3dab40dc17e5ae35d5d8a5e2cb49e980d6099fb86edb4e2a6",
+    "taille": 281026258,
     "notes": {
-      "fr": "Le téléphone dessine vos pedigrees exactement comme le logiciel (modèle choisi, logo, filigrane). Scan amélioré.",
-      "en": "The phone draws your pedigrees exactly like the software (chosen template, logo, watermark). Improved scan."
+      "fr": "Nouveau : le scanner lit les pedigrees écrits à la main, le taux de consanguinité s'affiche sur la fiche et les couples (aussi sur le téléphone), et vous pouvez importer votre liste de pigeons depuis Excel ou CSV.",
+      "en": "New: the scanner reads handwritten pedigrees, the inbreeding coefficient is shown on the pigeon card and pairs (also on the phone), and you can import your pigeon list from Excel or CSV."
     }
   },
   "mac_x86_64": {
-    "version": "1.20.1",
+    "version": "1.21.0",
     "url": "https://stamduif.com/telecharger-mac-intel",
-    "sha256": "bd2c65da2cdd4d9946bf6ab447eabdf1472daa7430eb45205cee759462946f58",
-    "taille": 319497799,
+    "sha256": "a05445b0353ca7b09e34cafb314cd8073af2e78c87421f9819d0ab5b396de915",
+    "taille": 322043527,
     "notes": {
-      "fr": "Le téléphone dessine vos pedigrees exactement comme le logiciel (modèle choisi, logo, filigrane). Scan amélioré.",
-      "en": "The phone draws your pedigrees exactly like the software (chosen template, logo, watermark). Improved scan."
+      "fr": "Nouveau : le scanner lit les pedigrees écrits à la main, le taux de consanguinité s'affiche sur la fiche et les couples (aussi sur le téléphone), et vous pouvez importer votre liste de pigeons depuis Excel ou CSV.",
+      "en": "New: the scanner reads handwritten pedigrees, the inbreeding coefficient is shown on the pigeon card and pairs (also on the phone), and you can import your pigeon list from Excel or CSV."
     }
   }
 }
