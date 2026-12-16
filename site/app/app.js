@@ -3,7 +3,7 @@
 
 const API = (localStorage.getItem("sd_api") || (location.origin + "/api")).replace(/\/$/, "");
 const TABLES = ["pigeons", "couples", "nichees", "bagues", "concours", "lieux", "resultats", "sante",
-  "mouvements", "codes", "journal", "contacts", "profil"];
+  "mouvements", "codes", "journal", "contacts", "profil", "photo"];
 const STATUTS = ["actif", "externe", "vendu", "perdu", "mort", "donne"];
 const CATEGORIES = [["Entraînement", "c_entrainement"], ["Vaccination", "c_vaccination"], ["Cure", "c_cure"],
   ["Soins", "c_soins"], ["Alimentation", "c_alimentation"], ["Accouplement", "c_accouplement"],
@@ -301,6 +301,55 @@ function ligneConsang(m, f, cle = "consang") {
   return `<div class="kv"><span>${t(cle)}</span><b style="color:${CONSANG.COULEURS[niv]}">${CONSANG.texte(taux, LANGUE)} · ${t("cs_" + niv)}</b></div>${det}`;
 }
 
+// ------------------------------------------------------------------ photo du pigeon
+// Fiche « photo » (uid = celui du pigeon) : {donnee: "data:image/jpeg;base64,…"} ; donnee vide = pas de photo.
+function photoDe(u) {
+  const f = D.photo.get(u);
+  const x = f && f.d && f.d.donnee;
+  return typeof x === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x) ? x : "";
+}
+function blocPhoto(u) {
+  const ph = photoDe(u);
+  return `${ph ? `<div class="carte photo-p"><img src="${ph}" alt="${esc(t("photo"))}"></div>` : ""}
+    <div class="actions"><label class="bouton second">📷 ${t(ph ? "photo_changer" : "photo_ajouter")}<input id="photo-choix" type="file" accept="image/*" hidden></label>${ph ? `<button class="bouton second" id="photo-retirer" type="button">🗑️ ${t("photo_retirer")}</button>` : ""}</div>`;
+}
+// réduit la photo (côté le plus long 1000 px, JPEG) pour rester sous la taille maximale d'une fiche du cloud
+async function photoReduite(fichier) {
+  const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = URL.createObjectURL(fichier); });
+  let cote = 1000, q = 0.82, sortie = "";
+  for (let essai = 0; essai < 12; essai++) {
+    const k = Math.min(1, cote / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    sortie = c.toDataURL("image/jpeg", q);
+    if (sortie.length <= 90000) break;
+    if (q > 0.55) q -= 0.1; else cote = Math.round(cote * 0.8);
+  }
+  URL.revokeObjectURL(img.src);
+  return sortie.length <= 90000 ? sortie : "";
+}
+function brancherPhoto(u) {
+  const ch = $("#photo-choix");
+  if (ch) ch.onchange = async () => {
+    const f = ch.files && ch.files[0];
+    if (!f) return;
+    if (lectureSeuleBloque()) return;
+    let d = "";
+    try { d = await photoReduite(f); } catch (e) { d = ""; }
+    if (!d) { message(t("photo_erreur")); return; }
+    await enregistrer("photo", u, { donnee: d });
+    ecranPigeon(u);
+  };
+  const r = $("#photo-retirer");
+  if (r) r.onclick = async () => {
+    if (lectureSeuleBloque()) return;
+    if (!confirm(t("photo_confirmer"))) return;
+    await enregistrer("photo", u, { donnee: "" });
+    ecranPigeon(u);
+  };
+}
+
 function ecranPigeon(u) {
   const p = D.pigeons.get(u);
   if (!p) { location.hash = "#/pigeons"; return; }
@@ -318,6 +367,7 @@ function ecranPigeon(u) {
     <div class="carte">${info.map(([a, b]) => `<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}
       <div class="kv"><span>${t("pere")}</span><b>${lienPigeon(d.pere_id)}</b></div>
       <div class="kv"><span>${t("mere")}</span><b>${lienPigeon(d.mere_id)}</b></div>${ligneConsang(d.pere_id, d.mere_id)}</div>
+    ${blocPhoto(u)}
     <div class="actions"><a class="bouton" href="#/pedigree/${u}">🌳 ${t("pedigree")}</a><a class="bouton" href="#/partage/${u}">📤 ${t("partager")}</a></div>
     <div class="actions trois"><a class="bouton second" href="#/pigeon-modif/${u}">✏️ ${t("modifier")}</a><a class="bouton second" href="#/soin-nouveau?pigeon=${u}">💉 ${t("sante")}</a><a class="bouton second" href="#/mouvement-nouveau?pigeon=${u}">🤝 ${t("vente")}</a></div>
     ${d.texte_pedigree ? `<h2>${t("texte_pedigree")}</h2><div class="carte pre">${esc(d.texte_pedigree)}</div>` : ""}
@@ -326,6 +376,7 @@ function ecranPigeon(u) {
     ${res.length ? `<h2>${t("resultats")} (${res.length})</h2><div class="liste">${res.map(({ r, c }) => `<a class="ligne" href="#/resultat/${r.u}"><span class="txt"><b>${esc(c ? c.d.lieu || "" : "")}</b><small>${esc(c ? c.d.date || "" : "")}</small></span><b>${r.d.place ? `${esc(r.d.place)}${r.d.nb_pigeons ? ` ${t("sur")} ${esc(r.d.nb_pigeons)}` : ""}` : ""}</b></a>`).join("")}</div>` : ""}
     ${sante.length ? `<h2>${t("sante")}</h2><div class="liste">${sante.map((s) => `<a class="ligne" href="#/soin/${s.u}"><span class="txt"><b>${esc(tv("ts_", s.d.type))}${s.d.produit ? " · " + esc(s.d.produit) : ""}</b><small>${esc(s.d.date)}${s.d.rappel ? ` · ${t("rappel")} ${esc(s.d.rappel)}` : ""}</small></span><span class="chev">›</span></a>`).join("")}</div>` : ""}
     ${mouv.length ? `<h2>${t("mouvements")}</h2><div class="liste">${mouv.map((m) => `<a class="ligne" href="#/mouvement/${m.u}"><span class="txt"><b>${esc(tv("tm_", m.d.type))}</b><small>${esc([m.d.date, m.d.tiers, m.d.prix != null ? m.d.prix + " €" : ""].filter(Boolean).join(" · "))}</small></span><span class="chev">›</span></a>`).join("")}</div>` : ""}`;
+  brancherPhoto(u);
 }
 
 function formPigeon(u) {

@@ -1,11 +1,11 @@
 {
-  "version": "1.23.0",
+  "version": "1.24.0",
   "url": "https://stamduif.com/telecharger",
-  "sha256": "cd668a3f3a9659a8c74a70fbd36c0abb15df0c54a24fa2fe7a8350e13cc4208f",
-  "taille": 118014797,
+  "sha256": "d9af54c77ab5eff2ec2195f3aa9d3ee35b42044e579133cff69dd8d48ae20786",
+  "taille": 118102936,
   "notes": {
-    "fr": "Nouveau : StamDuif parle arabe (logiciel, PDF, application téléphone et site), avec une mise en page de droite à gauche.",
-    "en": "New: StamDuif now speaks Arabic (software, PDFs, phone app and website), with a right-to-left layout."
+    "fr": "QR code sur les fiches de nichoir, export complet de vos données (Excel, CSV, JSON), photo des pigeons sur le téléphone synchronisée avec le PC.",
+    "en": "QR code on nest cards, full data export (Excel, CSV, JSON), pigeon photos on the phone synced with the PC."
   },
   "mac_arm64": {
     "version": "1.23.0",
