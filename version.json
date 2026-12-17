@@ -8,23 +8,23 @@
     "en": "Blank pedigree you fill in yourself (Free editing), breeder details always printed at the bottom of the page, pigeon form fits small screens, year filled in automatically from the ring."
   },
   "mac_arm64": {
-    "version": "1.24.0",
+    "version": "1.25.0",
     "url": "https://stamduif.com/telecharger-mac",
-    "sha256": "e38037fc74c14fb828373a14bf4759f307b51665fbf0559e48576aa678d772be",
-    "taille": 280949977,
+    "sha256": "91a93104abfda23a12b83c2df0261f723c1926482d3b2845f4e494c0d8b61680",
+    "taille": 279566599,
     "notes": {
-      "fr": "QR code sur les fiches de nichoir, export complet de vos données (Excel, CSV, JSON), photo des pigeons sur le téléphone synchronisée avec le PC.",
-      "en": "QR code on nest cards, full data export (Excel, CSV, JSON), pigeon photos on the phone synced with the PC."
+      "fr": "Pedigree vierge à remplir au clavier (Édition libre), coordonnées de l'éleveur toujours imprimées et placées en bas de la page, fiche pigeon qui s'adapte aux petits écrans, année remplie automatiquement depuis la bague.",
+      "en": "Blank pedigree you fill in yourself (Free editing), breeder details always printed at the bottom of the page, pigeon form fits small screens, year filled in automatically from the ring."
     }
   },
   "mac_x86_64": {
-    "version": "1.24.0",
+    "version": "1.25.0",
     "url": "https://stamduif.com/telecharger-mac-intel",
-    "sha256": "bb7e3cab1be1977cf32330ae1a6bb71dc269a7d9beacbd1869984f9c3495632c",
-    "taille": 323549291,
+    "sha256": "1f2d9bc6aa6478c582340d97300a5b43c15c00db33007f0ad677c26a33cb93e1",
+    "taille": 321774612,
     "notes": {
-      "fr": "QR code sur les fiches de nichoir, export complet de vos données (Excel, CSV, JSON), photo des pigeons sur le téléphone synchronisée avec le PC.",
-      "en": "QR code on nest cards, full data export (Excel, CSV, JSON), pigeon photos on the phone synced with the PC."
+      "fr": "Pedigree vierge à remplir au clavier (Édition libre), coordonnées de l'éleveur toujours imprimées et placées en bas de la page, fiche pigeon qui s'adapte aux petits écrans, année remplie automatiquement depuis la bague.",
+      "en": "Blank pedigree you fill in yourself (Free editing), breeder details always printed at the bottom of the page, pigeon form fits small screens, year filled in automatically from the ring."
     }
   }
 }
