@@ -3,5 +3,7 @@ Allow: /
 Disallow: /telecharger
 Disallow: /stats
 Disallow: /app/
+Disallow: /contact
+Disallow: /api/
 
 Sitemap: https://stamduif.com/sitemap.xml

@@ -97,6 +97,11 @@ async function contact(request, env) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // www.stamduif.com -> stamduif.com (une seule adresse pour Google)
+    if (url.hostname === "www.stamduif.com") {
+      url.hostname = "stamduif.com";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/telecharger" || url.pathname === "/telecharger/") {
       if (request.method === "GET") { ctx.waitUntil(compter(env)); ctx.waitUntil(noter(request, env, "windows")); }
       let rep = null;
