@@ -34,6 +34,9 @@ function marquesRepetees(ids) {
 }
 
 // ------------------------------------------------------------------ dessin identique au logiciel
+// Bas de la feuille (coordonnées + pied de page), comme BAS_PAGE de colombo/pedigree_pdf.py
+const BAS_PAGE = 812;
+
 // Port de colombo/pedigree_pdf.py : modèle « classique » (generer) et modèles libres (generer_modele).
 // Coordonnées en points A4 portrait (595 x 842), mesurées depuis le haut, comme sur le PC.
 const PT = PED_L / 595.28;
@@ -181,7 +184,7 @@ class PagePed {
   }
   coordonnees(coord) {
     const lignes = coord.lignes || [];
-    let y = 683 - 13 * (lignes.length - 1);
+    let y = BAS_PAGE - 13 * (lignes.length - 1);
     if (coord.titre) this.texte(36, y - 15, coord.titre, "ArialBold", 11);
     for (const l of lignes) { this.texte(36, y, l, "Mono", 10, 0.375); y += 13; }
   }
@@ -194,13 +197,13 @@ class PagePed {
   logo(img, coord, xMax) {
     if (!img) return;
     const lignes = coord.lignes || [];
-    const hautBloc = 683 - 13 * (lignes.length - 1) - (coord.titre ? 15 : 0);
+    const hautBloc = BAS_PAGE - 13 * (lignes.length - 1) - (coord.titre ? 15 : 0);
     const bas = hautBloc - 14, dh = Math.min(bas - 458, 110), dw = xMax - 6 - 36;
     if (dh < 20 || dw < 20) return;
     const e = Math.min(dw / img.width, dh / img.height);
     this.x.drawImage(img, 36, bas - img.height * e, img.width * e, img.height * e);
   }
-  pied(s) { this.texte(566 - this.largeur(s, "Sans", 8), 683, s, "Sans", 8); }
+  pied(s) { this.texte(566 - this.largeur(s, "Sans", 8), BAS_PAGE, s, "Sans", 8); }
   // ---- modèles libres
   caseLibre(x, y, w, h, pig, st, cle) {
     const c = this.x, vedette = !!(pig && pig.vedette);
@@ -280,9 +283,17 @@ class PagePed {
     }
     this.texte(x, y + 24 * t1 / 22, pig.nom || "", "SansBold", t2);
   }
-  coordLibre(x, y, coord) {
-    if (coord.titre) { this.texte(x, y, coord.titre, "ArialBold", 11); y += 15; }
-    for (const l of coord.lignes || []) { this.texte(x, y, l, "Mono", 10, 0.375); y += 13; }
+  coordLibre(x, y, coord, largeurMax) {
+    // réduit le bloc si besoin pour ne pas déborder sur une case voisine
+    const lignes = coord.lignes || [];
+    let e = 1;
+    if (largeurMax) {
+      const larg = Math.max(this.largeur(coord.titre || "", "ArialBold", 11),
+        ...lignes.map((l) => this.largeur(l, "Mono", 10) + 0.375 * l.length));
+      if (larg > largeurMax && largeurMax > 0) e = Math.max(largeurMax / larg, 0.6);
+    }
+    if (coord.titre) { this.texte(x, y, coord.titre, "ArialBold", 11 * e); y += 15 * e; }
+    for (const l of lignes) { this.texte(x, y, l, "Mono", 10 * e, 0.375 * e); y += 13 * e; }
   }
   texteLibre(t) {
     const taille = parseFloat(t.taille || 12);
@@ -392,7 +403,12 @@ async function dessinerPedigree(u, gensVoulues) {
       pg.enteteLibre(ex, ey, sujet, Math.max(lim, 80));
     }
     if (m.logo && imgLogo) pg.image(imgLogo, ...m.logo);
-    if (m.coord) pg.coordLibre(m.coord[0], m.coord[1], coord);
+    if (m.coord) {
+      const [qx, qy] = m.coord;
+      const haut = (coord.titre ? 15 : 0) + 13 * (coord.lignes || []).length;
+      const voisins = Object.values(cases).filter(([cx, cy, , ch]) => cx > qx && cy < qy + haut && cy + ch > qy - 12).map((v) => v[0]);
+      pg.coordLibre(qx, qy, coord, voisins.length ? Math.min(...voisins) - 6 - qx : null);
+    }
     for (const tx of m.textes || []) pg.texteLibre(tx);
     if (m.pied && pied) { const [xr, py] = m.pied; pg.texte(xr - pg.largeur(pied, "Sans", 8), py, pied, "Sans", 8); }
   }
