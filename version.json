@@ -1,11 +1,11 @@
 {
-  "version": "1.24.0",
+  "version": "1.25.0",
   "url": "https://stamduif.com/telecharger",
-  "sha256": "d9af54c77ab5eff2ec2195f3aa9d3ee35b42044e579133cff69dd8d48ae20786",
-  "taille": 118102936,
+  "sha256": "d5ad89ba634d51076fd4e5582d0fa15d840ccfde752ce08f3072a16aefe02512",
+  "taille": 118209784,
   "notes": {
-    "fr": "QR code sur les fiches de nichoir, export complet de vos données (Excel, CSV, JSON), photo des pigeons sur le téléphone synchronisée avec le PC.",
-    "en": "QR code on nest cards, full data export (Excel, CSV, JSON), pigeon photos on the phone synced with the PC."
+    "fr": "Pedigree vierge à remplir au clavier (Édition libre), coordonnées de l'éleveur toujours imprimées et placées en bas de la page, fiche pigeon qui s'adapte aux petits écrans, année remplie automatiquement depuis la bague.",
+    "en": "Blank pedigree you fill in yourself (Free editing), breeder details always printed at the bottom of the page, pigeon form fits small screens, year filled in automatically from the ring."
   },
   "mac_arm64": {
     "version": "1.24.0",
