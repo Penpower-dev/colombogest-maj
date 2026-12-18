@@ -1,5 +1,6 @@
 import { api } from "./cloud.js";
 import { noter, pageStats } from "./stats.js";
+import { visite, ajouterSignal } from "./visites.js";
 import { autoriser, ip, tropDeDemandes } from "./limites.js";
 // StamDuif : site statique + téléchargement de l'installateur.
 // Source 1 : morceaux dans les fichiers du site (dl/manifest.json), publiés avec git.
@@ -120,11 +121,12 @@ export default {
       return rep || new Response("Version Mac bientôt disponible.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
     }
     if (chemin === "/stats") return pageStats(request, env);
+    if (chemin === "/api/vu") return visite(request, env);
     if (url.pathname.startsWith("/api/")) return api(request, env, url);
     if (url.pathname === "/contact") {
       if (request.method !== "POST") return json({ ok: false }, 405);
       return contact(request, env);
     }
-    return env.ASSETS.fetch(request);
+    return ajouterSignal(await env.ASSETS.fetch(request), url);
   },
 };
