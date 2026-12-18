@@ -1,11 +1,11 @@
 {
-  "version": "1.25.0",
+  "version": "1.27.0",
   "url": "https://stamduif.com/telecharger",
-  "sha256": "d5ad89ba634d51076fd4e5582d0fa15d840ccfde752ce08f3072a16aefe02512",
-  "taille": 118209784,
+  "sha256": "93cfb752b6e81325d6f59f5c734ceaf227e4886fce443432030ec27612eb12ca",
+  "taille": 118357702,
   "notes": {
-    "fr": "Pedigree vierge à remplir au clavier (Édition libre), coordonnées de l'éleveur toujours imprimées et placées en bas de la page, fiche pigeon qui s'adapte aux petits écrans, année remplie automatiquement depuis la bague.",
-    "en": "Blank pedigree you fill in yourself (Free editing), breeder details always printed at the bottom of the page, pigeon form fits small screens, year filled in automatically from the ring."
+    "fr": "Protection renforcée du logiciel (démarrage sécurisé, mises à jour vérifiées) et quelques améliorations internes.",
+    "en": "Stronger software protection (secure startup, verified updates) and internal improvements."
   },
   "mac_arm64": {
     "version": "1.25.0",
@@ -26,5 +26,6 @@
       "fr": "Pedigree vierge à remplir au clavier (Édition libre), coordonnées de l'éleveur toujours imprimées et placées en bas de la page, fiche pigeon qui s'adapte aux petits écrans, année remplie automatiquement depuis la bague.",
       "en": "Blank pedigree you fill in yourself (Free editing), breeder details always printed at the bottom of the page, pigeon form fits small screens, year filled in automatically from the ring."
     }
-  }
+  },
+  "signe": "{\"charge\":\"eyJtYWNfYXJtNjQiOnsibm90ZXMiOnsiZW4iOiJCbGFuayBwZWRpZ3JlZSB5b3UgZmlsbCBpbiB5b3Vyc2VsZiAoRnJlZSBlZGl0aW5nKSwgYnJlZWRlciBkZXRhaWxzIGFsd2F5cyBwcmludGVkIGF0IHRoZSBib3R0b20gb2YgdGhlIHBhZ2UsIHBpZ2VvbiBmb3JtIGZpdHMgc21hbGwgc2NyZWVucywgeWVhciBmaWxsZWQgaW4gYXV0b21hdGljYWxseSBmcm9tIHRoZSByaW5nLiIsImZyIjoiUGVkaWdyZWUgdmllcmdlIMOgIHJlbXBsaXIgYXUgY2xhdmllciAow4lkaXRpb24gbGlicmUpLCBjb29yZG9ubsOpZXMgZGUgbCfDqWxldmV1ciB0b3Vqb3VycyBpbXByaW3DqWVzIGV0IHBsYWPDqWVzIGVuIGJhcyBkZSBsYSBwYWdlLCBmaWNoZSBwaWdlb24gcXVpIHMnYWRhcHRlIGF1eCBwZXRpdHMgw6ljcmFucywgYW5uw6llIHJlbXBsaWUgYXV0b21hdGlxdWVtZW50IGRlcHVpcyBsYSBiYWd1ZS4ifSwic2hhMjU2IjoiOTFhOTMxMDRhYmZkYTIzYTEyYjgzYzJkZjAyNjFmNzIzYzE5MjY0ODJkM2IyODQ1ZjRlNDk0YzBkOGI2MTY4MCIsInRhaWxsZSI6Mjc5NTY2NTk5LCJ1cmwiOiJodHRwczovL3N0YW1kdWlmLmNvbS90ZWxlY2hhcmdlci1tYWMiLCJ2ZXJzaW9uIjoiMS4yNS4wIn0sIm1hY194ODZfNjQiOnsibm90ZXMiOnsiZW4iOiJCbGFuayBwZWRpZ3JlZSB5b3UgZmlsbCBpbiB5b3Vyc2VsZiAoRnJlZSBlZGl0aW5nKSwgYnJlZWRlciBkZXRhaWxzIGFsd2F5cyBwcmludGVkIGF0IHRoZSBib3R0b20gb2YgdGhlIHBhZ2UsIHBpZ2VvbiBmb3JtIGZpdHMgc21hbGwgc2NyZWVucywgeWVhciBmaWxsZWQgaW4gYXV0b21hdGljYWxseSBmcm9tIHRoZSByaW5nLiIsImZyIjoiUGVkaWdyZWUgdmllcmdlIMOgIHJlbXBsaXIgYXUgY2xhdmllciAow4lkaXRpb24gbGlicmUpLCBjb29yZG9ubsOpZXMgZGUgbCfDqWxldmV1ciB0b3Vqb3VycyBpbXByaW3DqWVzIGV0IHBsYWPDqWVzIGVuIGJhcyBkZSBsYSBwYWdlLCBmaWNoZSBwaWdlb24gcXVpIHMnYWRhcHRlIGF1eCBwZXRpdHMgw6ljcmFucywgYW5uw6llIHJlbXBsaWUgYXV0b21hdGlxdWVtZW50IGRlcHVpcyBsYSBiYWd1ZS4ifSwic2hhMjU2IjoiMWYyZDliYzZhYTY0NzhjNTgyMzQwZDk3MzAwYTViNDNjMTVjMDBkYjMzMDA3ZjBhZDY3N2MyNmEzM2NiOTNlMSIsInRhaWxsZSI6MzIxNzc0NjEyLCJ1cmwiOiJodHRwczovL3N0YW1kdWlmLmNvbS90ZWxlY2hhcmdlci1tYWMtaW50ZWwiLCJ2ZXJzaW9uIjoiMS4yNS4wIn0sIm5vdGVzIjp7ImVuIjoiU3Ryb25nZXIgc29mdHdhcmUgcHJvdGVjdGlvbiAoc2VjdXJlIHN0YXJ0dXAsIHZlcmlmaWVkIHVwZGF0ZXMpIGFuZCBpbnRlcm5hbCBpbXByb3ZlbWVudHMuIiwiZnIiOiJQcm90ZWN0aW9uIHJlbmZvcmPDqWUgZHUgbG9naWNpZWwgKGTDqW1hcnJhZ2Ugc8OpY3VyaXPDqSwgbWlzZXMgw6Agam91ciB2w6lyaWZpw6llcykgZXQgcXVlbHF1ZXMgYW3DqWxpb3JhdGlvbnMgaW50ZXJuZXMuIn0sInJldm9xdWVlcyI6W10sInNoYTI1NiI6IjkzY2ZiNzUyYjZlODEzMjVkNmY1OWY1YzczNGNlYWYyMjdlNDg4NmZjZTQ0MzQzMjAzMGVjMjc2MTJlYjEyY2EiLCJ0YWlsbGUiOjExODM1NzcwMiwidXJsIjoiaHR0cHM6Ly9zdGFtZHVpZi5jb20vdGVsZWNoYXJnZXIiLCJ2ZXJzaW9uIjoiMS4yNy4wIn0\",\"sig\":\"zYyrRjzCJyRoR8lPaS0HxRxJuxJmhyHH7QAWyJQPwoLjgSmwvDuk3aIeg8C3pu3PiWIlis95tyFXlFGhnHCeBQ\"}"
 }
