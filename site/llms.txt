@@ -1,0 +1,28 @@
+# StamDuif
+
+> StamDuif is racing pigeon software for Windows (10, 11) and macOS, made in France by JSDIA Solutions Tech. It scans pedigrees (PDF, photo, handwritten), prints professional 4 or 5-generation pedigrees, and manages breeding pairs, nests, races, health, sales and inbreeding. It works offline, in 10 languages, with a free mobile app synced with the computer.
+
+- Free trial: 30 days, all features (trial pedigrees carry a "trial version" mention)
+- Price: lifetime licence, 59 EUR, one payment, no subscription, one computer
+- Languages: French, English, Dutch, German, Spanish, Portuguese, Italian, Polish, Chinese, Arabic
+- Contact: contact@stamduif.com
+
+## Pages
+
+- [Home (French)](https://stamduif.com/): full presentation, features, pricing, FAQ
+- [English](https://stamduif.com/en/)
+- [Nederlands](https://stamduif.com/nl/)
+- [Deutsch](https://stamduif.com/de/)
+- [Español](https://stamduif.com/es/)
+- [Português](https://stamduif.com/pt/)
+- [Italiano](https://stamduif.com/it/)
+- [Polski](https://stamduif.com/pl/)
+- [中文](https://stamduif.com/zh/)
+- [العربية](https://stamduif.com/ar/)
+- [Legal information, terms of sale, privacy](https://stamduif.com/legal)
+
+## Downloads
+
+- [Windows installer](https://stamduif.com/telecharger)
+- [Mac, Apple silicon](https://stamduif.com/telecharger-mac)
+- [Mac, Intel](https://stamduif.com/telecharger-mac-intel)
