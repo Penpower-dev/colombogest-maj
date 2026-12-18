@@ -1,4 +1,5 @@
 import { autoriser, bloque, ip } from "./limites.js";
+import { sectionVisites } from "./visites.js";
 // Statistiques de téléchargement (page privée /stats, mot de passe = secret STATS_MDP)
 // Chaque téléchargement (GET) est noté dans D1 : jour, plateforme, type, pays, une empreinte de l'adresse IP
 // salée avec le jour (8 caractères, l'adresse n'est jamais gardée), et depuis le 17/12/2026 :
@@ -32,7 +33,7 @@ export function typeDe(request) {
   return "installation";
 }
 
-function raisonArrivee(request) {
+export function raisonArrivee(request) {
   const ua = request.headers.get("user-agent") || "";
   if (!ua || ROBOT.test(ua)) return "nom";
   const org = (request.cf && request.cf.asOrganization) || "";
@@ -45,10 +46,10 @@ async function sha(texte, n) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texte));
   return [...new Uint8Array(d).slice(0, n)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
-const empreinte = (ip, jour) => sha(`stamduif|${jour}|${ip}`, 4);
+export const empreinte = (ip, jour) => sha(`stamduif|${jour}|${ip}`, 4);
 // Témoin « c'est moi » : posé quand Jibril ouvre /stats avec le bon mot de passe ; ne peut pas être deviné sans le mot de passe.
 const jetonMoi = env => sha(`stamduif-moi|${env.STATS_MDP}`, 12);
-async function estMoi(request, env) {
+export async function estMoi(request, env) {
   if (!env.STATS_MDP) return false;
   const m = /(?:^|;\s*)sd_moi=([0-9a-f]{24})/.exec(request.headers.get("cookie") || "");
   return !!m && m[1] === await jetonMoi(env);
@@ -113,7 +114,7 @@ export function classer(lignes) {
   return lignes;
 }
 
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+export const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const NOMS = { windows: "Windows", mac: "Mac (puce Apple)", "mac-intel": "Mac Intel" };
 const RAISONS = {
   nom: "Se présente comme un robot",
@@ -190,6 +191,7 @@ th:first-child,td:first-child{text-align:left}th{background:#0b1830;color:#fff;f
   const debut = lignes.length ? lignes[0].jour : "";
   const jeton = await jetonMoi(env);
   const dejaMoi = await estMoi(request, env);
+  const visites = await sectionVisites(env, inst);
   return page(`<h1>Statistiques de téléchargement</h1>
 <p class="n">Détail depuis le ${fr(debut) || "aujourd'hui"}.</p>
 <p class="ok">${dejaMoi ? "Cet appareil est reconnu comme le tien : tes téléchargements ne sont pas comptés." : "Cet appareil est maintenant reconnu comme le tien : tes téléchargements ne seront plus comptés."}</p>
@@ -210,6 +212,7 @@ ${jours.map(j => `<tr><td>${fr(j.jour)}</td><td class="v">${j.pers}</td><td>${j.
 <table><tr><th>Pays</th><th>Personnes</th></tr>${pays.map(([p, n]) => `<tr><td>${esc(p)}</td><td>${n}</td></tr>`).join("") || `<tr><td colspan="2">—</td></tr>`}</table>
 <h2>Robots écartés : pourquoi</h2>
 <table><tr><th>Raison</th><th>Téléchargements</th></tr>${parRaison.map(([r, n]) => `<tr><td>${RAISONS[r]}</td><td>${n}</td></tr>`).join("") || `<tr><td colspan="2">—</td></tr>`}</table>
+${visites}
 <p class="n">« Personnes » = appareils différents par jour (adresse IP rendue anonyme). Les mises à jour en 1 clic du logiciel sont reconnues et mises à part.
 Ouvre cette page une fois sur chacun de tes appareils (téléphone, PC) pour que tes propres téléchargements ne soient pas comptés.</p>`,
     200, { "set-cookie": `sd_moi=${jeton}; Path=/; Max-Age=63072000; Secure; HttpOnly; SameSite=Lax` });
