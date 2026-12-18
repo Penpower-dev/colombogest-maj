@@ -138,11 +138,96 @@ async function utiliserCode(request, env) {
   return json({ ok: true, cle: r.cle });
 }
 
+// ---- Protection du logiciel : essai inviolable + activation limitée (points payants) -------
+// Clé PUBLIQUE des licences (même valeur que colombo/licence.py). Sert à vérifier qu'une clé
+// présentée est bien une vraie licence signée par l'éditeur, côté serveur.
+const CLE_LICENCE = "36ftsiaVTrFY1iR7vGDx8O5ukgSxXmBeEpSk8W1HfFU";
+const MAX_PC = 2;  // nombre d'ordinateurs autorisés par licence vendue
+
+function b64urlOctets(s) {
+  s = String(s).replace(/-/g, "+").replace(/_/g, "/");
+  s += "=".repeat((4 - (s.length % 4)) % 4);
+  const bin = atob(s);
+  const b = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+  return b;
+}
+
+export async function verifierLicence(cle) {
+  // Rend le contenu {n,m,x,...} si la clé est une licence valablement signée, sinon null.
+  try {
+    const p = String(cle).trim().split(".");
+    if (p.length !== 3 || p[0] !== "CG1") return null;
+    const charge = b64urlOctets(p[1]), sig = b64urlOctets(p[2]);
+    const k = await crypto.subtle.importKey("raw", b64urlOctets(CLE_LICENCE), { name: "Ed25519" }, false, ["verify"]);
+    if (!(await crypto.subtle.verify({ name: "Ed25519" }, k, sig, charge))) return null;
+    return JSON.parse(new TextDecoder().decode(charge));
+  } catch (e) { return null; }
+}
+
+export async function empreinteCle(cle) {  // même calcul que colombo/securite.empreinte_cle (16 hex)
+  const p = String(cle).trim().split(".");
+  if (p.length !== 3) return null;
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(p[1] + "." + p[2]));
+  return [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 16);
+}
+
+// Premier lancement enregistré par machine : une réinstallation retrouve la date d'origine,
+// donc l'essai de 30 jours ne se remet pas à zéro (tant que l'ordinateur voit internet).
+export async function essai(request, env) {
+  let c;
+  try { c = await request.json(); } catch (e) { return json({ ok: false, erreur: "json" }, 400); }
+  const machine = String(c.machine || "").slice(0, 80);
+  if (machine.length < 8) return json({ ok: false, erreur: "machine" }, 400);
+  await env.CLOUD.prepare("CREATE TABLE IF NOT EXISTS essais(mh TEXT PRIMARY KEY, debut TEXT NOT NULL, maj INTEGER NOT NULL)").run();
+  const mh = await empreinte(machine);
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  const propose = /^\d{4}-\d{2}-\d{2}$/.test(c.debut || "") ? c.debut : aujourdhui;
+  const existant = await env.CLOUD.prepare("SELECT debut FROM essais WHERE mh = ?").bind(mh).first();
+  // la date retenue ne peut que RECULER vers le passé, jamais être repoussée dans le futur
+  let debut = existant ? existant.debut : (propose < aujourdhui ? propose : aujourdhui);
+  if (propose < debut) debut = propose;
+  await env.CLOUD.prepare("INSERT INTO essais(mh, debut, maj) VALUES(?,?,?) ON CONFLICT(mh) DO UPDATE SET debut=excluded.debut, maj=excluded.maj")
+    .bind(mh, debut, Date.now()).run();
+  return json({ ok: true, debut });
+}
+
+// Activation en ligne : une licence vendue ne marche que sur MAX_PC ordinateurs.
+export async function activer(request, env) {
+  let c;
+  try { c = await request.json(); } catch (e) { return json({ ok: false, erreur: "json" }, 400); }
+  const d = await verifierLicence(c.cle);
+  if (!d) return json({ ok: false, erreur: "cle" }, 400);
+  if (d.m === "*") return json({ ok: true, illimite: true });  // clés « tous PC » de l'éditeur
+  const machine = String(c.machine || "").slice(0, 80);
+  if (machine.length < 8) return json({ ok: false, erreur: "machine" }, 400);
+  const fp = await empreinteCle(c.cle);
+  const mh = await empreinte(machine);
+  await env.CLOUD.prepare("CREATE TABLE IF NOT EXISTS activations(fp TEXT NOT NULL, mh TEXT NOT NULL, vu INTEGER NOT NULL, PRIMARY KEY(fp, mh))").run();
+  const connue = await env.CLOUD.prepare("SELECT 1 FROM activations WHERE fp = ? AND mh = ?").bind(fp, mh).first();
+  if (!connue) {
+    const n = await env.CLOUD.prepare("SELECT COUNT(*) AS n FROM activations WHERE fp = ?").bind(fp).first();
+    if (n && n.n >= MAX_PC) return json({ ok: false, erreur: "trop_de_pc", max: MAX_PC });
+  }
+  await env.CLOUD.prepare("INSERT INTO activations(fp, mh, vu) VALUES(?,?,?) ON CONFLICT(fp, mh) DO UPDATE SET vu=excluded.vu")
+    .bind(fp, mh, Date.now()).run();
+  const n = await env.CLOUD.prepare("SELECT COUNT(*) AS n FROM activations WHERE fp = ?").bind(fp).first();
+  return json({ ok: true, pc: n ? n.n : 1, max: MAX_PC });
+}
+
 export async function api(request, env, url) {
   if (!env.CLOUD) return json({ ok: false, erreur: "cloud indisponible" }, 503);
   if (request.method !== "POST" && request.method !== "DELETE") return json({ ok: false }, 405);
   const route = url.pathname.replace(/\/$/, "");
   try {
+    if (route === "/api/essai" && request.method === "POST") {
+      if (!(await autoriser(env, "essai", ip(request), 30, 3600000))) return tropDeDemandes(60);
+      return await essai(request, env);
+    }
+    if (route === "/api/activer" && request.method === "POST") {
+      if (!(await autoriser(env, "activer", ip(request), 30, 3600000))) return tropDeDemandes(60);
+      return await activer(request, env);
+    }
     if (route === "/api/compte" && request.method === "POST") {
       if (!(await autoriser(env, "compte", ip(request), 10, 3600000))) return tropDeDemandes(60);  // 10 comptes par heure et par adresse
       return await creerCompte(env);
