@@ -4,10 +4,10 @@
  "taille": 118357702,
  "sha256": "93cfb752b6e81325d6f59f5c734ceaf227e4886fce443432030ec27612eb12ca",
  "parts": [
-  "/site/dl/1.27.0/part00.bin",
-  "/site/dl/1.27.0/part01.bin",
-  "/site/dl/1.27.0/part02.bin",
-  "/site/dl/1.27.0/part03.bin",
-  "/site/dl/1.27.0/part04.bin"
+  "/dl/1.27.0/part00.bin",
+  "/dl/1.27.0/part01.bin",
+  "/dl/1.27.0/part02.bin",
+  "/dl/1.27.0/part03.bin",
+  "/dl/1.27.0/part04.bin"
  ]
 }
