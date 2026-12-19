@@ -1,4 +1,4 @@
-import { autoriser, ip, tropDeDemandes } from "./limites.js";
+import { autoriser, ip, tropDeDemandes, bloque } from "./limites.js";
 // StamDuif Cloud : synchronisation entre le logiciel (PC/Mac) et l'application mobile.
 // Base D1 "stamduif-cloud" (binding CLOUD), tables comptes + enreg (voir cloud/schema.sql).
 // Un compte = un colombier. Accès par « clé » : Authorization: Bearer <compte>.<secret>
@@ -261,6 +261,41 @@ export async function activer(request, env) {
     .bind(fp, mh, Date.now()).run();
   const n = await env.CLOUD.prepare("SELECT COUNT(*) AS n FROM activations WHERE fp = ?").bind(fp).first();
   return json({ ok: true, pc: n ? n.n : 1, max: MAX_PC });
+}
+
+// ---- Console du vendeur (StamDuif Gestion) : vue des clients, activations et essais --------
+// Lecture seule, protégée par le mot de passe STATS_MDP (le même que la page /stats).
+function autoriseAdmin(request, env) {
+  if (!env.STATS_MDP) return false;
+  const h = request.headers.get("authorization") || "";
+  if (!h.startsWith("Basic ")) return false;
+  let mdp = "";
+  try { mdp = atob(h.slice(6)).split(":").slice(1).join(":"); } catch (e) { return false; }
+  const a = new TextEncoder().encode(mdp), b = new TextEncoder().encode(env.STATS_MDP);
+  if (a.length !== b.length) return false;
+  let diff = 0; for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+export async function adminClients(request, env) {
+  if (!env.CLOUD) return json({ ok: false, erreur: "cloud indisponible" }, 503);
+  if (request.method !== "GET") return json({ ok: false }, 405);
+  if (!env.STATS_MDP) return json({ ok: false, erreur: "admin_desactive" }, 503);
+  // 10 mots de passe ratés par heure et par adresse, puis blocage 1 heure (anti-force brute)
+  if (await bloque(env, "admin", ip(request), 10)) return json({ ok: false, erreur: "trop" }, 429);
+  if (!autoriseAdmin(request, env)) {
+    if (request.headers.get("authorization")) await autoriser(env, "admin", ip(request), 10, 3600000);
+    return new Response(JSON.stringify({ ok: false, erreur: "mdp" }), {
+      status: 401, headers: { "content-type": "application/json; charset=utf-8",
+        "www-authenticate": 'Basic realm="StamDuif Gestion", charset="UTF-8"' } });
+  }
+  await env.CLOUD.prepare("CREATE TABLE IF NOT EXISTS activations(fp TEXT NOT NULL, mh TEXT NOT NULL, vu INTEGER NOT NULL, PRIMARY KEY(fp, mh))").run();
+  await env.CLOUD.prepare("CREATE TABLE IF NOT EXISTS essais(mh TEXT PRIMARY KEY, debut TEXT NOT NULL, maj INTEGER NOT NULL)").run();
+  const activations = (await env.CLOUD.prepare(
+    "SELECT fp, COUNT(*) AS pc, MAX(vu) AS vu FROM activations GROUP BY fp ORDER BY vu DESC LIMIT 2000").all()).results || [];
+  const essais = (await env.CLOUD.prepare(
+    "SELECT debut, maj FROM essais ORDER BY maj DESC LIMIT 2000").all()).results || [];
+  return json({ ok: true, max_pc: MAX_PC, activations, essais });
 }
 
 export async function api(request, env, url) {

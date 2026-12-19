@@ -1,4 +1,4 @@
-import { api } from "./cloud.js";
+import { api, adminClients } from "./cloud.js";
 import { noter, pageStats } from "./stats.js";
 import { visite, ajouterSignal } from "./visites.js";
 import { autoriser, ip, tropDeDemandes } from "./limites.js";
@@ -122,6 +122,7 @@ export default {
     }
     if (chemin === "/stats") return pageStats(request, env);
     if (chemin === "/api/vu") return visite(request, env);
+    if (chemin === "/api/admin/clients") return adminClients(request, env);
     if (url.pathname.startsWith("/api/")) return api(request, env, url);
     if (url.pathname === "/contact") {
       if (request.method !== "POST") return json({ ok: false }, 405);
