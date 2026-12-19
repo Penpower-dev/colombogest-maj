@@ -122,7 +122,15 @@ async function lireCleDansLien(texte) {
   const m = /cle=([A-Za-z0-9_-]{8,40}\.[A-Za-z0-9_-]{20,100})/.exec(texte || "");
   if (!m) return false;
   const nouvelle = m[1], ancienne = cleSync();
-  if (ancienne && ancienne.split(".")[0] !== nouvelle.split(".")[0]) await toutEffacer();  // autre colombier
+  if (ancienne === nouvelle) return true;
+  if (ancienne && ancienne.split(".")[0] !== nouvelle.split(".")[0]) {
+    // Lien vers un AUTRE colombier (peut venir d'un inconnu) : jamais sans accord.
+    // On envoie d'abord ce qui est en attente, pour ne rien perdre.
+    try { await synchroniser(); } catch (e) {}
+    const reste = (await tout("attente")).length;
+    if (!confirm(t("changer_colombier") + (reste ? "\n\n" + t("changer_perte").replace("{n}", reste) : ""))) return false;
+    await toutEffacer();
+  }
   localStorage.setItem("sd_cle", nouvelle);
   return true;
 }
@@ -252,7 +260,7 @@ function selection(id, options, val) {
 function v(id) { const e = document.getElementById(id); return e ? e.value.trim() : ""; }
 function nombre(id) { const x = parseInt(v(id), 10); return Number.isFinite(x) ? x : null; }
 function titre(txt, retour) {
-  return `<header class="haut">${retour ? `<button class="retour" onclick="history.back()" aria-label="${t("retour")}">‹</button>` : ""}<h1>${txt}</h1></header>`;
+  return `<header class="haut">${retour ? `<button class="retour" type="button" aria-label="${t("retour")}">‹</button>` : ""}<h1>${txt}</h1></header>`;
 }
 function message(txt) {
   const m = $("#toast"); m.textContent = txt; m.classList.add("vu");
@@ -747,11 +755,12 @@ function demarrerSync() {
 
 async function demarrer() {
   idb = await ouvrirBase();
-  if (location.hash.includes("cle=")) {
-    await lireCleDansLien(location.hash);
-    history.replaceState(null, "", location.pathname + "#/pigeons");
-  }
   await chargerTout();
+  if (location.hash.includes("cle=")) {
+    const lien = location.hash;
+    history.replaceState(null, "", location.pathname + "#/pigeons");  // la clé ne reste pas dans l'adresse
+    await lireCleDansLien(lien);
+  }
   window.addEventListener("hashchange", rafraichir);
   window.addEventListener("online", () => synchroniser());
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") synchroniser(); });
@@ -760,4 +769,6 @@ async function demarrer() {
   if (cleSync()) demarrerSync();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
+// bouton « retour » des en-têtes (sans code dans le HTML : compatible avec la protection CSP)
+document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("button.retour")) history.back(); });
 window.addEventListener("load", demarrer);

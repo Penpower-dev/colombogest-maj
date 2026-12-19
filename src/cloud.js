@@ -172,6 +172,46 @@ export async function empreinteCle(cle) {  // même calcul que colombo/securite.
   return [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 16);
 }
 
+const PREMIER_JOUR = "2026-12-10";  // sortie du logiciel : aucune date d'essai ne peut être plus ancienne
+
+export function dateValide(x) {
+  if (typeof x !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(x)) return false;
+  const d = new Date(x + "T00:00:00Z");
+  return !isNaN(d) && d.toISOString().slice(0, 10) === x;
+}
+
+// ---- Clés révoquées : la liste SIGNÉE publiée dans version.json (même document que le logiciel)
+// Clé PUBLIQUE des publications (même valeur que colombo/securite.CLE_MAJ).
+const CLE_MAJ = "IhRMAI1oFsSa-UPVO1UG-O_LymUxbIq1ATBQlm_jmTY";
+const URL_VERSION = "https://raw.githubusercontent.com/Penpower-dev/colombogest-maj/main/version.json";
+let revoqueesCache = null, revoqueesDate = 0;
+
+export async function lireRevoquees(signe) {
+  // Rend la liste des empreintes révoquées d'un document signé {charge, sig}, ou null si la
+  // signature n'est pas valable.
+  try {
+    const d = typeof signe === "string" ? JSON.parse(signe) : signe;
+    const charge = b64urlOctets(d.charge), sig = b64urlOctets(d.sig);
+    const k = await crypto.subtle.importKey("raw", b64urlOctets(CLE_MAJ), { name: "Ed25519" }, false, ["verify"]);
+    if (!(await crypto.subtle.verify({ name: "Ed25519" }, k, sig, charge))) return null;
+    const c = JSON.parse(new TextDecoder().decode(charge));
+    return Array.isArray(c.revoquees) ? c.revoquees.map(String) : [];
+  } catch (e) { return null; }
+}
+
+async function revoquees() {
+  // rafraîchie toutes les 5 minutes ; en cas de panne on garde la dernière liste connue
+  if (revoqueesCache && Date.now() - revoqueesDate < 300000) return revoqueesCache;
+  try {
+    const r = await fetch(URL_VERSION, { cf: { cacheTtl: 60 }, headers: { "user-agent": "stamduif-worker" } });
+    if (r.ok) {
+      const l = await lireRevoquees((await r.json()).signe);
+      if (l) { revoqueesCache = new Set(l); revoqueesDate = Date.now(); }
+    }
+  } catch (e) {}
+  return revoqueesCache || new Set();
+}
+
 // Premier lancement enregistré par machine : une réinstallation retrouve la date d'origine,
 // donc l'essai de 30 jours ne se remet pas à zéro (tant que l'ordinateur voit internet).
 export async function essai(request, env) {
@@ -182,14 +222,21 @@ export async function essai(request, env) {
   await env.CLOUD.prepare("CREATE TABLE IF NOT EXISTS essais(mh TEXT PRIMARY KEY, debut TEXT NOT NULL, maj INTEGER NOT NULL)").run();
   const mh = await empreinte(machine);
   const aujourdhui = new Date().toISOString().slice(0, 10);
-  const propose = /^\d{4}-\d{2}-\d{2}$/.test(c.debut || "") ? c.debut : aujourdhui;
   const existant = await env.CLOUD.prepare("SELECT debut FROM essais WHERE mh = ?").bind(mh).first();
-  // la date retenue ne peut que RECULER vers le passé, jamais être repoussée dans le futur
-  let debut = existant ? existant.debut : (propose < aujourdhui ? propose : aujourdhui);
-  if (propose < debut) debut = propose;
-  await env.CLOUD.prepare("INSERT INTO essais(mh, debut, maj) VALUES(?,?,?) ON CONFLICT(mh) DO UPDATE SET debut=excluded.debut, maj=excluded.maj")
+  if (existant) {
+    // Date FIGÉE dès le premier enregistrement : personne (même en connaissant le code machine
+    // d'un client) ne peut ensuite la reculer pour raccourcir son essai, ni la repousser.
+    await env.CLOUD.prepare("UPDATE essais SET maj = ? WHERE mh = ?").bind(Date.now(), mh).run();
+    return json({ ok: true, debut: existant.debut });
+  }
+  // Premier enregistrement : on reprend la date locale (installations d'avant la 1.27),
+  // seulement si c'est une vraie date entre la sortie du logiciel et aujourd'hui.
+  let debut = aujourdhui;
+  if (dateValide(c.debut) && c.debut >= PREMIER_JOUR && c.debut < aujourdhui) debut = c.debut;
+  await env.CLOUD.prepare("INSERT INTO essais(mh, debut, maj) VALUES(?,?,?) ON CONFLICT(mh) DO NOTHING")
     .bind(mh, debut, Date.now()).run();
-  return json({ ok: true, debut });
+  const r = await env.CLOUD.prepare("SELECT debut FROM essais WHERE mh = ?").bind(mh).first();
+  return json({ ok: true, debut: r ? r.debut : debut });
 }
 
 // Activation en ligne : une licence vendue ne marche que sur MAX_PC ordinateurs.
@@ -198,10 +245,11 @@ export async function activer(request, env) {
   try { c = await request.json(); } catch (e) { return json({ ok: false, erreur: "json" }, 400); }
   const d = await verifierLicence(c.cle);
   if (!d) return json({ ok: false, erreur: "cle" }, 400);
+  const fp = await empreinteCle(c.cle);
+  if ((await revoquees()).has(fp)) return json({ ok: false, erreur: "revoquee" }, 403);  // clé bloquée par l'éditeur
   if (d.m === "*") return json({ ok: true, illimite: true });  // clés « tous PC » de l'éditeur
   const machine = String(c.machine || "").slice(0, 80);
   if (machine.length < 8) return json({ ok: false, erreur: "machine" }, 400);
-  const fp = await empreinteCle(c.cle);
   const mh = await empreinte(machine);
   await env.CLOUD.prepare("CREATE TABLE IF NOT EXISTS activations(fp TEXT NOT NULL, mh TEXT NOT NULL, vu INTEGER NOT NULL, PRIMARY KEY(fp, mh))").run();
   const connue = await env.CLOUD.prepare("SELECT 1 FROM activations WHERE fp = ? AND mh = ?").bind(fp, mh).first();
