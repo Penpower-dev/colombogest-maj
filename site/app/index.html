@@ -115,6 +115,21 @@ details.casescan>summary b{color:var(--navy)}
 details.casescan>summary .nom{color:var(--gris);font-weight:400}
 details.casescan[open]>summary{margin-bottom:10px}
 details.casescan .champ{margin-top:8px}
+.carte-osm{position:relative;height:340px;border-radius:14px;overflow:hidden;background:#e9e4dc;touch-action:none;box-shadow:0 1px 3px #0002;margin-bottom:8px;user-select:none;-webkit-user-select:none}
+.carte-osm .tuiles img{position:absolute;width:256px;height:256px;pointer-events:none}
+.carte-osm .dessin{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.carte-osm .zoom{position:absolute;top:10px;inset-inline-end:10px;display:flex;flex-direction:column;gap:6px}
+.carte-osm .zoom button{width:38px;height:38px;border:0;border-radius:10px;background:#fff;font-size:22px;color:var(--navy);box-shadow:0 1px 3px #0003}
+.carte-osm .osm{position:absolute;bottom:4px;inset-inline-end:6px;background:#fffc;padding:1px 6px;border-radius:4px;font-size:11px;color:#333}
+.aide.alerte{color:var(--rouge)}
+.ligne.lacher .txt small{display:block}
+.ligne.eclaire{outline:2px solid var(--or)}
+.deux{display:flex;gap:10px;align-items:flex-end}.deux>*{flex:1}.deux .bouton{min-height:46px;margin-bottom:2px}
+.chrono-grand{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;margin:6px 0 10px}
+.chrono-grand small{display:block;color:#c8cfdd;font-size:13px}.chrono-grand b{display:block;font-size:34px;line-height:1.2;color:var(--or);font-variant-numeric:tabular-nums}
+.chrono-trois{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chrono-trois>div{background:var(--carte);border-radius:12px;padding:10px;box-shadow:0 1px 3px #0001}
+.chrono-trois small{display:block;color:var(--gris);font-size:12px}.chrono-trois b{display:block;font-size:18px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -129,6 +144,7 @@ details.casescan .champ{margin-top:8px}
 <script src="ped_constantes.js"></script>
 <script src="pedigree.js"></script>
 <script src="rubriques.js"></script>
+<script src="carte.js"></script>
 <script src="scan.js"></script>
 </body>
 </html>

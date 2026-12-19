@@ -373,7 +373,7 @@ function ecranPigeon(u) {
     ${d.texte_pedigree ? `<h2>${t("texte_pedigree")}</h2><div class="carte pre">${esc(d.texte_pedigree)}</div>` : ""}
     ${d.notes ? `<h2>${t("notes")}</h2><div class="carte pre">${esc(d.notes)}</div>` : ""}
     ${enfants.length ? `<h2>${t("enfants")} (${enfants.length})</h2><div class="liste">${enfants.map((e) => `<a class="ligne" href="#/pigeon/${e.u}">${sexeIcone(e.d.sexe)}<span class="txt">${nomPigeon(e)}</span><span class="chev">›</span></a>`).join("")}</div>` : ""}
-    ${res.length ? `<h2>${t("resultats")} (${res.length})</h2><div class="liste">${res.map(({ r, c }) => `<a class="ligne" href="#/resultat/${r.u}"><span class="txt"><b>${esc(c ? c.d.lieu || "" : "")}</b><small>${esc(c ? c.d.date || "" : "")}</small></span><b>${r.d.place ? `${esc(r.d.place)}${r.d.nb_pigeons ? ` ${t("sur")} ${esc(r.d.nb_pigeons)}` : ""}` : ""}</b></a>`).join("")}</div>` : ""}
+    ${res.length ? `<h2>${t("resultats")} (${res.length})</h2>${(() => { const g = typeof regularite === "function" ? regularite(u) : null; return g && g.constates ? `<p class="aide">${esc(t("regularite"))} : ${esc(t("fois_premier").replace("{p}", g.premiers).replace("{n}", g.constates))} · ${esc(t("vitesse_moy"))} ${Math.round(g.moy)} m/min</p>` : ""; })()}<div class="liste">${res.map(({ r, c }) => `<a class="ligne" href="#/resultat/${r.u}"><span class="txt"><b>${esc(c ? c.d.lieu || "" : "")}</b><small>${esc(c ? c.d.date || "" : "")}</small></span><b>${r.d.place ? `${esc(r.d.place)}${r.d.nb_pigeons ? ` ${t("sur")} ${esc(r.d.nb_pigeons)}` : ""}` : ""}</b></a>`).join("")}</div>` : ""}
     ${sante.length ? `<h2>${t("sante")}</h2><div class="liste">${sante.map((s) => `<a class="ligne" href="#/soin/${s.u}"><span class="txt"><b>${esc(tv("ts_", s.d.type))}${s.d.produit ? " · " + esc(s.d.produit) : ""}</b><small>${esc(s.d.date)}${s.d.rappel ? ` · ${t("rappel")} ${esc(s.d.rappel)}` : ""}</small></span><span class="chev">›</span></a>`).join("")}</div>` : ""}
     ${mouv.length ? `<h2>${t("mouvements")}</h2><div class="liste">${mouv.map((m) => `<a class="ligne" href="#/mouvement/${m.u}"><span class="txt"><b>${esc(tv("tm_", m.d.type))}</b><small>${esc([m.d.date, m.d.tiers, m.d.prix != null ? m.d.prix + " €" : ""].filter(Boolean).join(" · "))}</small></span><span class="chev">›</span></a>`).join("")}</div>` : ""}`;
   brancherPhoto(u);
@@ -715,6 +715,8 @@ function rafraichir() {
     case "jeune-nouveau": return formJeune();
     case "bagues-ajout": return formBagues();
     case "concours": return ecranConcours();
+    case "carte": return ecranCarte();
+    case "chrono": return ecranChrono(arg);
     case "concours-fiche": return ecranUnConcours(arg);
     case "concours-nouveau": return formConcours(null);
     case "concours-modif": return formConcours(arg);

@@ -36,6 +36,8 @@ function ecranMenu() {
   const entrees = [
     ["#/jeunes", "🐣", t("jeunes_bagues"), `${n("pigeons", (p) => Number(p.d.annee) === an)} ${t("jeunes").toLowerCase()} ${an}`],
     ["#/concours", "🏆", t("concours"), `${n("concours")}`],
+    ["#/carte", "🗺", t("carte_lachers"), t("vt_arriere") + " / " + t("vt_face").toLowerCase()],
+    ["#/chrono", "⏱", t("chrono"), "m/min"],
     ["#/sante", "💉", t("sante"), `${n("sante")}`],
     ["#/contacts", "📇", t("contacts"), `${n("contacts")}`],
     ["#/mouvements", "🤝", t("mouvements"), `${n("mouvements")}`],
@@ -125,7 +127,7 @@ function formBagues() {
 function ecranConcours() {
   const liste = [...D.concours.values()].sort((a, b) => (b.d.date || "").localeCompare(a.d.date || ""));
   const nbRes = (u) => [...D.resultats.values()].filter((r) => r.d.concours_id === u).length;
-  vue().innerHTML = titre(t("concours"), true) + `<div class="liste">${liste.map((c) => `<a class="ligne" href="#/concours-fiche/${c.u}"><span class="sx">🏁</span>
+  vue().innerHTML = titre(t("concours"), true) + `<div class="actions"><a class="bouton second" href="#/carte">🗺 ${t("carte_lachers")}</a><a class="bouton" href="#/chrono">⏱ ${t("chrono")}</a></div><div class="liste">${liste.map((c) => `<a class="ligne" href="#/concours-fiche/${c.u}"><span class="sx">🏁</span>
     <span class="txt"><b>${esc(c.d.lieu || "?")}</b><small>${esc([c.d.date, c.d.distance_km ? c.d.distance_km + " km" : "", c.d.categorie, `${nbRes(c.u)} ${t("resultats").toLowerCase()}`].filter(Boolean).join(" · "))}</small></span><span class="chev">›</span></a>`).join("") || `<p class="vide">${t("aucun")}</p>`}</div>
     <a class="fab" href="#/concours-nouveau" aria-label="${esc(t("nouveau_concours"))}">+</a>`;
 }
@@ -139,6 +141,7 @@ function ecranUnConcours(u) {
       [t("engages"), c.d.nb_engages], [t("lacher"), c.d.heure_lacher], [t("meteo"), [c.d.meteo, c.d.vent].filter(Boolean).join(" · ")]]
       .filter((x) => x[1]).map(([a, b]) => `<div class="kv"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>
     <div class="actions"><a class="bouton second" href="#/concours-modif/${u}">✏️ ${t("modifier")}</a><a class="bouton" href="#/resultat-nouveau/${u}">+ ${t("ajouter_resultat")}</a></div>
+    <div class="actions"><a class="bouton" href="#/chrono/${u}">⏱ ${t("chrono")}</a></div>
     <h2>${t("resultats")} (${res.length})</h2>
     <div class="liste">${res.map((r) => { const p = D.pigeons.get(r.d.pigeon_id); return `<a class="ligne" href="#/resultat/${r.u}"><span class="sx">${esc(r.d.place ?? "–")}</span>
       <span class="txt">${p ? nomPigeon(p) : "?"}<small>${esc([r.d.heure_constat, r.d.vitesse ? Math.round(r.d.vitesse) + " m/min" : ""].filter(Boolean).join(" · "))}</small></span><span class="chev">›</span></a>`; }).join("") || `<p class="vide">${t("aucun")}</p>`}</div>`;
