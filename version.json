@@ -1,0 +1,41 @@
+{
+  "version": "1.30.0",
+  "url": "https://stamduif.com/telecharger",
+  "sha256": "e68dd86f09b16447dbd5cf9715fa40cf3397c39f8c4eec535f81b59690383151",
+  "taille": 118831843,
+  "notes": {
+    "fr": "Sauvegarde complète dans votre propre cloud (Google Drive, OneDrive, iCloud, Dropbox…) et restauration facile sur un nouvel ordinateur. Pedigrees : numéros de bague en rouge et plus de fond par défaut (au choix dans les Réglages). Mac Intel : compatible dès macOS 11.",
+    "en": "Full backup to your own cloud (Google Drive, OneDrive, iCloud, Dropbox…) and easy restore on a new computer. Pedigrees: ring numbers in red and no background by default (optional in Settings). Intel Mac: works from macOS 11."
+  },
+  "mac_arm64": {
+    "version": "1.30.0",
+    "url": "https://stamduif.com/telecharger-mac",
+    "sha256": "ccb222029a4e7bc62b7dda27338a6186f76a4ae50d078077a1bcc1b30f940eb8",
+    "taille": 284146046,
+    "notes": {
+      "fr": "Sauvegarde complète dans votre propre cloud (Google Drive, OneDrive, iCloud, Dropbox…) et restauration facile sur un nouvel ordinateur. Pedigrees : numéros de bague en rouge et plus de fond par défaut (au choix dans les Réglages). Mac Intel : compatible dès macOS 11.",
+      "en": "Full backup to your own cloud (Google Drive, OneDrive, iCloud, Dropbox…) and easy restore on a new computer. Pedigrees: ring numbers in red and no background by default (optional in Settings). Intel Mac: works from macOS 11."
+    }
+  },
+  "mac_x86_64": {
+    "version": "1.30.0",
+    "url": "https://stamduif.com/telecharger-mac-intel",
+    "sha256": "e3ce22dfb4cf4628f68117fdb02f1169b7e8c5bf1ce170d3506f5a64419125a9",
+    "taille": 318507572,
+    "notes": {
+      "fr": "Sauvegarde complète dans votre propre cloud (Google Drive, OneDrive, iCloud, Dropbox…) et restauration facile sur un nouvel ordinateur. Pedigrees : numéros de bague en rouge et plus de fond par défaut (au choix dans les Réglages). Mac Intel : compatible dès macOS 11.",
+      "en": "Full backup to your own cloud (Google Drive, OneDrive, iCloud, Dropbox…) and easy restore on a new computer. Pedigrees: ring numbers in red and no background by default (optional in Settings). Intel Mac: works from macOS 11."
+    }
+  },
+  "mac": {
+    "version": "1.30.0",
+    "url": "https://stamduif.com/telecharger-mac",
+    "sha256": "ccb222029a4e7bc62b7dda27338a6186f76a4ae50d078077a1bcc1b30f940eb8",
+    "taille": 284146046,
+    "notes": {
+      "fr": "Sauvegarde complète dans votre propre cloud (Google Drive, OneDrive, iCloud, Dropbox…) et restauration facile sur un nouvel ordinateur. Pedigrees : numéros de bague en rouge et plus de fond par défaut (au choix dans les Réglages). Mac Intel : compatible dès macOS 11.",
+      "en": "Full backup to your own cloud (Google Drive, OneDrive, iCloud, Dropbox…) and easy restore on a new computer. Pedigrees: ring numbers in red and no background by default (optional in Settings). Intel Mac: works from macOS 11."
+    }
+  },
+  "signe": "{\"charge\":\"eyJtYWNfYXJtNjQiOnsibm90ZXMiOnsiZW4iOiJGdWxsIGJhY2t1cCB0byB5b3VyIG93biBjbG91ZCAoR29vZ2xlIERyaXZlLCBPbmVEcml2ZSwgaUNsb3VkLCBEcm9wYm944oCmKSBhbmQgZWFzeSByZXN0b3JlIG9uIGEgbmV3IGNvbXB1dGVyLiBQZWRpZ3JlZXM6IHJpbmcgbnVtYmVycyBpbiByZWQgYW5kIG5vIGJhY2tncm91bmQgYnkgZGVmYXVsdCAob3B0aW9uYWwgaW4gU2V0dGluZ3MpLiBJbnRlbCBNYWM6IHdvcmtzIGZyb20gbWFjT1MgMTEuIiwiZnIiOiJTYXV2ZWdhcmRlIGNvbXBsw6h0ZSBkYW5zIHZvdHJlIHByb3ByZSBjbG91ZCAoR29vZ2xlIERyaXZlLCBPbmVEcml2ZSwgaUNsb3VkLCBEcm9wYm944oCmKSBldCByZXN0YXVyYXRpb24gZmFjaWxlIHN1ciB1biBub3V2ZWwgb3JkaW5hdGV1ci4gUGVkaWdyZWVzIDogbnVtw6lyb3MgZGUgYmFndWUgZW4gcm91Z2UgZXQgcGx1cyBkZSBmb25kIHBhciBkw6lmYXV0IChhdSBjaG9peCBkYW5zIGxlcyBSw6lnbGFnZXMpLiBNYWMgSW50ZWwgOiBjb21wYXRpYmxlIGTDqHMgbWFjT1MgMTEuIn0sInNoYTI1NiI6ImNjYjIyMjAyOWE0ZTdiYzYyYjdkZGEyNzMzOGE2MTg2Zjc2YTRhZTUwZDA3ODA3N2ExYmNjMWIzMGY5NDBlYjgiLCJ0YWlsbGUiOjI4NDE0NjA0NiwidXJsIjoiaHR0cHM6Ly9zdGFtZHVpZi5jb20vdGVsZWNoYXJnZXItbWFjIiwidmVyc2lvbiI6IjEuMzAuMCJ9LCJtYWNfeDg2XzY0Ijp7Im5vdGVzIjp7ImVuIjoiRnVsbCBiYWNrdXAgdG8geW91ciBvd24gY2xvdWQgKEdvb2dsZSBEcml2ZSwgT25lRHJpdmUsIGlDbG91ZCwgRHJvcGJveOKApikgYW5kIGVhc3kgcmVzdG9yZSBvbiBhIG5ldyBjb21wdXRlci4gUGVkaWdyZWVzOiByaW5nIG51bWJlcnMgaW4gcmVkIGFuZCBubyBiYWNrZ3JvdW5kIGJ5IGRlZmF1bHQgKG9wdGlvbmFsIGluIFNldHRpbmdzKS4gSW50ZWwgTWFjOiB3b3JrcyBmcm9tIG1hY09TIDExLiIsImZyIjoiU2F1dmVnYXJkZSBjb21wbMOodGUgZGFucyB2b3RyZSBwcm9wcmUgY2xvdWQgKEdvb2dsZSBEcml2ZSwgT25lRHJpdmUsIGlDbG91ZCwgRHJvcGJveOKApikgZXQgcmVzdGF1cmF0aW9uIGZhY2lsZSBzdXIgdW4gbm91dmVsIG9yZGluYXRldXIuIFBlZGlncmVlcyA6IG51bcOpcm9zIGRlIGJhZ3VlIGVuIHJvdWdlIGV0IHBsdXMgZGUgZm9uZCBwYXIgZMOpZmF1dCAoYXUgY2hvaXggZGFucyBsZXMgUsOpZ2xhZ2VzKS4gTWFjIEludGVsIDogY29tcGF0aWJsZSBkw6hzIG1hY09TIDExLiJ9LCJzaGEyNTYiOiJlM2NlMjJkZmI0Y2Y0NjI4ZjY4MTE3ZmRiMDJmMTE2OWI3ZThjNWJmMWNlMTcwZDM1MDZmNWE2NDQxOTEyNWE5IiwidGFpbGxlIjozMTg1MDc1NzIsInVybCI6Imh0dHBzOi8vc3RhbWR1aWYuY29tL3RlbGVjaGFyZ2VyLW1hYy1pbnRlbCIsInZlcnNpb24iOiIxLjMwLjAifSwibm90ZXMiOnsiZW4iOiJGdWxsIGJhY2t1cCB0byB5b3VyIG93biBjbG91ZCAoR29vZ2xlIERyaXZlLCBPbmVEcml2ZSwgaUNsb3VkLCBEcm9wYm944oCmKSBhbmQgZWFzeSByZXN0b3JlIG9uIGEgbmV3IGNvbXB1dGVyLiBQZWRpZ3JlZXM6IHJpbmcgbnVtYmVycyBpbiByZWQgYW5kIG5vIGJhY2tncm91bmQgYnkgZGVmYXVsdCAob3B0aW9uYWwgaW4gU2V0dGluZ3MpLiBJbnRlbCBNYWM6IHdvcmtzIGZyb20gbWFjT1MgMTEuIiwiZnIiOiJTYXV2ZWdhcmRlIGNvbXBsw6h0ZSBkYW5zIHZvdHJlIHByb3ByZSBjbG91ZCAoR29vZ2xlIERyaXZlLCBPbmVEcml2ZSwgaUNsb3VkLCBEcm9wYm944oCmKSBldCByZXN0YXVyYXRpb24gZmFjaWxlIHN1ciB1biBub3V2ZWwgb3JkaW5hdGV1ci4gUGVkaWdyZWVzIDogbnVtw6lyb3MgZGUgYmFndWUgZW4gcm91Z2UgZXQgcGx1cyBkZSBmb25kIHBhciBkw6lmYXV0IChhdSBjaG9peCBkYW5zIGxlcyBSw6lnbGFnZXMpLiBNYWMgSW50ZWwgOiBjb21wYXRpYmxlIGTDqHMgbWFjT1MgMTEuIn0sInJldm9xdWVlcyI6W10sInNoYTI1NiI6ImU2OGRkODZmMDliMTY0NDdkYmQ1Y2Y5NzE1ZmE0MGNmMzM5N2MzOWY4YzRlZWM1MzVmODFiNTk2OTAzODMxNTEiLCJ0YWlsbGUiOjExODgzMTg0MywidXJsIjoiaHR0cHM6Ly9zdGFtZHVpZi5jb20vdGVsZWNoYXJnZXIiLCJ2ZXJzaW9uIjoiMS4zMC4wIn0\",\"sig\":\"EQguE_ybW4PUGiUXM_MjGUh3eZJho1V8cLKotN1Y3xzXnsHX1ernJkE58MTth9pOYmmb9yzI-Iug6VCX__IyAg\"}"
+}
